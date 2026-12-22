@@ -1,0 +1,3 @@
+[submodule ".instructions/Codex-Instructions"]
+	path = .instructions/Codex-Instructions
+	url = https://github.com/1312Bravo/Codex-Instructions.git

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "execution_mode": "chatgpt_cloud_tools",
+  "connectors": [
+    { "id": "github", "enabled": true, "definition": "github/connector.json" },
+    { "id": "research", "enabled": true, "definition": "research/connector.json" },
+    { "id": "scheduling", "enabled": true, "definition": "scheduling/connector.json" }
+  ]
+}

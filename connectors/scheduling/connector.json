@@ -1,0 +1,25 @@
+{
+  "id": "scheduling",
+  "provider": "chatgpt_scheduled_cloud_tasks",
+  "report_schedule": null,
+  "operations": {
+    "create_task": {
+      "inputs": ["title", "self_contained_prompt", "schedule", "timezone"],
+      "outputs": ["task_reference", "next_run_time", "enabled"],
+      "tools": ["automations_create"],
+      "notes": "Create a schedule only when requested. Use the user's confirmed timezone."
+    },
+    "inspect_task": {
+      "inputs": ["task_reference"],
+      "outputs": ["schedule_state", "latest_run", "latest_result"],
+      "tools": ["automations_peek"],
+      "notes": "Match the result's run ID to the run being assessed. Read completed output, not just status."
+    },
+    "update_task": {
+      "inputs": ["task_reference", "requested_changes"],
+      "outputs": ["task_reference", "schedule_state"],
+      "tools": ["automations_update"],
+      "notes": "Preserve fields outside the requested change. Update an existing task rather than duplicate it."
+    }
+  }
+}

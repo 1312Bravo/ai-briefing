@@ -1,0 +1,20 @@
+{
+  "id": "research",
+  "provider": "cloud_research_tools",
+  "operations": {
+    "search": {
+      "inputs": ["query", "date_range_if_relevant"],
+      "outputs": ["results_with_title_url_and_available_dates"],
+      "tools": ["available_web_search_or_cloud_browser_search"],
+      "notes": "Use the research capability available in this run. Report unavailable if none exists."
+    },
+    "read_source": {
+      "inputs": ["url"],
+      "outputs": ["url", "title", "published_at", "event_date", "accessed_at", "supported_claims"],
+      "tools": ["available_web_reader_or_cloud_browser"],
+      "notes": "Use null for dates not established by the source. Do not invent dates."
+    }
+  },
+  "claim_types": ["published_fact", "benchmark_result", "recommendation"],
+  "paid_search_api_required": false
+}

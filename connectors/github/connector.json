@@ -1,0 +1,36 @@
+{
+  "id": "github",
+  "provider": "connected_github_app",
+  "repository": "1312Bravo/ai-briefing",
+  "default_read_ref": "main",
+  "write_target": null,
+  "test_target": {
+    "branch": "cloud-workflow-test",
+    "paths": ["CLOUD-TEST.md", "SCHEDULED-TEST.md"]
+  },
+  "operations": {
+    "check_access": {
+      "inputs": ["repository"],
+      "outputs": ["authenticated_account", "installation_visible", "repository_visible"],
+      "tools": ["get_profile", "list_installations", "search_installed_repositories_v2"],
+      "notes": "Read-only metadata cannot prove write access. Verify writes through a requested test."
+    },
+    "read_file": {
+      "inputs": ["repository", "path", "ref"],
+      "outputs": ["content", "sha", "url"],
+      "tools": ["fetch_file"]
+    },
+    "create_branch": {
+      "inputs": ["repository", "branch", "base_ref_or_commit_sha"],
+      "outputs": ["branch"],
+      "tools": ["search_branches", "create_branch"],
+      "notes": "Supply exactly one base ref or commit SHA. Check an existing branch before reuse."
+    },
+    "write_file": {
+      "inputs": ["repository", "branch", "path", "content", "commit_message", "expected_sha_if_updating"],
+      "outputs": ["commit_sha", "verified_content_sha", "url"],
+      "tools": ["fetch_file", "create_file", "update_file"],
+      "notes": "Read before updating. Use the current blob SHA, then fetch the file again to verify."
+    }
+  }
+}
