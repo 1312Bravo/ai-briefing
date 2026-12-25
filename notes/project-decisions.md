@@ -1,9 +1,9 @@
 # Project decisions
 
 - Keep dated Markdown reports in GitHub as the source for the site. The build uses the newest structurally valid report and keeps previous valid editions in Archive.
-- Cover Python and Apache Flink in Java under Coding. Include Conversations for planning work, explanations and reasoning through trade-offs.
+- Group the issue into an overview, What's New by provider, and Current State by area of work. Include practical tasks such as planning, programming, analysis, modeling and design when relevant.
 
-- Design the overview for a 5–10 minute morning read. Lead with the most useful findings and let readers open deeper analysis for topics that interest them. Refine the layout after reviewing real reports.
+- Use newspaper-style section pages with a shared issue date and masthead. Provide Latest and Archive navigation.
 
 - Use plain text labels throughout the interface. Avoid pill and bubble styling for categories.
 
@@ -15,8 +15,8 @@
 - Keep agent prompts under `prompts/`, separate from connector definitions and future application code.
 - Use Python for executable project logic and JSON for configuration. Initial connectors use Python 3.11+ and the standard library.
 - Python handles public source fetching, public GitHub reads, and configuration loading. The cloud agent performs research search, GitHub writes, and scheduling through its connected tools.
-- Keep the existing local folder name for now. The remote repository is `1312Bravo/ai-briefing`.
+- The project is named AI Newsletter. The existing remote repository remains `1312Bravo/ai-briefing`.
 - Hosting, production publishing branch, notification channel, report cadence, and data storage design remain open decisions.
-- Reports use English, with a 5–10 minute overview and optional deeper sections organized by task and provider.
+- Reports use English. A substantial complete issue may take roughly 10–20 minutes to read. Let the material determine the length.
 - Prioritize accuracy and reliability, then usage and cost. Include reasoning effort, confidence, practical examples and meaningful changes from previous reports.
 - Start the report generator with GPT-6.2 Sol at Medium reasoning and Standard speed where the scheduler offers those settings. Validate quality and allowance consumption before enabling recurring reports.

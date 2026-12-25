@@ -23,7 +23,7 @@ def get(url: str, *, accept="text/html, text/plain", timeout=20, max_bytes=2_000
     if address.scheme != "https" or not address.hostname or address.username or address.password:
         raise ConnectorError("Use an HTTPS URL without embedded credentials.", status="invalid_input")
 
-    request = Request(url, headers={"User-Agent": "AI-Briefing/0.1", "Accept": accept})
+    request = Request(url, headers={"User-Agent": "AI-Newsletter/0.1", "Accept": accept})
     try:
         with urlopen(request, timeout=timeout) as response:
             if urlsplit(response.url).scheme != "https":

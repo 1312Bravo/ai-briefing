@@ -1,4 +1,4 @@
-# Check AI Briefing connections
+# Check AI Newsletter connections
 
 Check the connections for GitHub repository `1312Bravo/ai-briefing` using the tools available in this cloud run.
 

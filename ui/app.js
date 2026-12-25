@@ -1,17 +1,13 @@
-const pages = [
-  ['overview', 'Overview'], ['model-guide', 'Model guide'], ['pricing', 'Pricing'],
-  ['news', 'News'], ['workflows', 'Tools & workflows'], ['archive', 'Archive'],
-];
-const editionDate = new URLSearchParams(location.search).get('edition');
-const report = editions.find(edition => edition.date === editionDate) ?? editions[0];
+const params = new URLSearchParams(location.search);
+const datedIssue = editions.find(edition => edition.date === params.get('edition'));
+const report = datedIssue ?? editions[0];
 const main = document.querySelector('#main');
-const navigation = document.querySelector('#navigation');
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
 
 function escapeText(value) {
-  return value.replace(/[&<>"']/g, character => ({
+  return String(value).replace(/[&<>"']/g, character => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[character]);
 }
@@ -20,157 +16,112 @@ function formatDate(value) {
   return dateFormat.format(new Date(value));
 }
 
-function slug(label) {
-  return label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function issueLink(edition, page = 'overview', anchor = '') {
+  const query = new URLSearchParams();
+  if (edition) query.set('edition', edition.date);
+  if (page !== 'overview') query.set('section', page);
+  const path = query.size ? '?' + query.toString() : 'index.html';
+  return anchor ? path + '#' + encodeURIComponent(anchor) : path;
 }
 
-const tasks = report.tasks.map(([label, model, effort, cost, reason, alternative, confidence], index) => ({
-  id: slug(label) + '-' + (index + 1),
-  label, model, effort, cost, reason, alternative, confidence,
-}));
-
-function layout(content, sidebar) {
-  return `<div class="reading-layout"><div class="reading-column">${content}</div>
-    <aside class="sidebar" aria-label="Edition notes">${sidebar}</aside></div>`;
+function issueNavigation() {
+  const index = editions.indexOf(report);
+  const older = editions[index + 1];
+  const newer = editions[index - 1];
+  if (!older && !newer) return '';
+  return `<nav class="issue-navigation" aria-label="Adjacent issues">
+    ${older ? `<a href="${issueLink(older)}">← Older issue</a>` : '<span></span>'}
+    ${newer ? `<a href="${issueLink(newer)}">Newer issue →</a>` : '<span></span>'}
+  </nav>`;
 }
 
-function sectionNotes(content, heading) {
-  if (!content) return '';
-  return `<section class="sidebar-section"><h2 class="sidebar-title">${heading}</h2>
-    <div class="report-prose">${content}</div></section>`;
+function showIssue() {
+  const sections = issueSections(report);
+  const defaultPage = sectionForBookmark(target);
+  const active = sections.find(item => item.id === params.get('section'))
+    ?? sections.find(item => item.id === defaultPage) ?? sections[0];
+  main.innerHTML = renderIssue(report, sections, active, page => issueLink(datedIssue, page),
+    report !== editions[0]) + issueNavigation();
+  const words = [...main.querySelectorAll('.issue .article-section :is(p, li, blockquote, td)')]
+    .map(element => element.textContent.trim()).join(' ').trim().split(/\s+/).length;
+  document.querySelector('#reading-time').textContent = ` · ${Math.max(1, Math.ceil(words / 200))} min read`;
+  document.title = `${active.label} · ${report.title} · AI Newsletter`;
 }
 
-function overview() {
-  const recommendations = tasks.map(task => `
-    <tr><th scope="row"><a href="#model-guide/${task.id}">${escapeText(task.label)}</a></th>
-      <td>${task.model}</td><td>${task.effort}</td><td>${task.cost}</td></tr>`).join('');
-  return layout(`
-    <section class="lead report-prose" id="developments"><h2>This edition</h2>${report.overview}
-      <a class="text-link" href="#news">Read the developments</a>
-    </section>
-    <section class="section" id="recommendations">
-      <div class="section-heading"><h2 id="choices-heading">What to choose</h2><a class="text-link" href="#model-guide">Full model guide</a></div>
-      <div class="table-scroll" role="region" aria-labelledby="choices-heading" tabindex="0">
-        <table class="choices-table"><thead><tr><th scope="col">Task</th><th scope="col">Recommended model</th>
-          <th scope="col">Effort</th><th scope="col">Cost level</th></tr></thead><tbody>${recommendations}</tbody></table>
-      </div>
-    </section>
-    <section class="section" id="try-this">
-      <div class="section-heading"><h2>Tools & workflows</h2><a class="text-link" href="#workflows">All workflows</a></div>
-      <article class="panel workflow-feature"><h3>${escapeText(report.workflows[0].title)}</h3>
-        <a class="text-link" href="#workflows/1">Read the prompt</a>
-      </article>
-    </section>`, `
-    <section class="sidebar-section"><h2 class="sidebar-title">In this briefing</h2>
-      <nav class="contents" aria-label="On this page"><a href="#developments">This edition</a>
-      <a href="#recommendations">Task recommendations</a><a href="#try-this">Tools & workflows</a></nav>
-    </section>
-    ${sectionNotes(report.intro, 'The edition')}${sectionNotes(report.sources, 'Sources')}`);
-}
-
-function guideCards(filter) {
-  return tasks.filter(task => filter === 'all' || task.id === filter).map(task => `
-    <article class="guide-card"><div class="guide-topline"><h2>${escapeText(task.label)}</h2>
-      <span class="model-label">${task.model} · ${task.effort}</span></div>
-      <p>${task.reason}</p><details><summary>When to try an alternative</summary><p>${task.alternative}</p></details>
-      <div class="confidence">Confidence: ${task.confidence}</div>
-    </article>`).join('');
-}
-
-function modelGuide(filter) {
-  const selected = tasks.some(task => task.id === filter) ? filter : 'all';
-  return layout(`<div class="toolbar"><label class="field" for="task-filter">Your task
-    <select id="task-filter"><option value="all">All tasks</option>${tasks.map(task =>
-      `<option value="${task.id}" ${selected === task.id ? 'selected' : ''}>${escapeText(task.label)}</option>`).join('')}
-    </select></label></div><div class="panel" id="guide-cards">${guideCards(selected)}</div>`,
-    sectionNotes(report.taskNotes, 'Recommendation notes') + sectionNotes(report.sources, 'Sources'));
-}
-
-function pricing() {
-  const headings = ['Provider', 'Model', 'Input / output', 'Where to check access'];
-  return layout(`<div class="table-scroll" role="region" aria-label="Model price comparison" tabindex="0">
-    <table><caption>Public API prices</caption><thead><tr>${headings.map(heading =>
-      `<th scope="col">${heading}</th>`).join('')}</tr></thead><tbody>${report.prices.map(row =>
-      `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    </div><div class="pricing-note report-prose">${report.priceNotes}</div>`, sectionNotes(report.sources, 'Sources'));
-}
-
-function news() {
-  return layout(`<div class="panel"><article class="news-story report-prose">${report.news}</article></div>`,
-    sectionNotes(report.sources, 'Sources'));
-}
-
-function workflowPage() {
-  return `<div class="panel">${report.workflows.map((workflow, index) =>
-    `<article class="workflow-card" id="workflow-${index + 1}"><h2>${escapeText(workflow.title)}</h2>
-      <blockquote>${escapeText(workflow.prompt)}</blockquote>
-      <button class="copy-button" data-copy="${index}"><span>Copy prompt</span></button>
-      <p class="copy-help" hidden></p>
-    </article>`).join('')}</div>`;
-}
-
-function archive() {
+function renderArchive() {
   const years = [...new Set(editions.map(edition => edition.date.slice(0, 4)))];
-  return years.map(year => `<p class="archive-year">${year}</p><div class="panel">${editions
-    .filter(edition => edition.date.startsWith(year)).map(edition =>
-      `<a class="archive-entry" href="?edition=${edition.date}#overview"><h2>${escapeText(edition.title)}</h2>
-        <time class="archive-date" datetime="${edition.date}">${formatDate(edition.date)}</time></a>`).join('')}</div>`).join('');
+  main.innerHTML = `<h1>Issue archive</h1>${years.map(year =>
+    `<section class="article-section"><h2>${year}</h2><ul class="archive-list">${editions
+      .filter(edition => edition.date.startsWith(year)).map(edition =>
+        `<li><a href="${issueLink(edition)}" aria-describedby="archive-date-${edition.date}">${escapeText(edition.title)}</a>
+        <span class="archive-date" id="archive-date-${edition.date}"><time datetime="${edition.date}">${formatDate(edition.date)}</time>
+        ${edition === editions[0] ? '<span>Latest issue</span>' : ''}</span></li>`).join('')}</ul></section>`).join('')}`;
+  document.title = 'Archive · AI Newsletter';
 }
-
-const renderers = { overview, 'model-guide': modelGuide, pricing, news, workflows: workflowPage, archive };
-navigation.innerHTML = pages.map(([id, label]) => `<a href="#${id}" data-page="${id}">${label}</a>`).join('');
-const editionTime = document.querySelector('.edition time');
-editionTime.dateTime = report.date;
-editionTime.textContent = formatDate(report.date);
-let currentPage;
-
-function render() {
-  const [requested, detail] = location.hash.slice(1).split('/');
-  const anchors = ['main', 'developments', 'recommendations', 'try-this'];
-  if (requested === 'main' && currentPage) return;
-  if (anchors.includes(requested) && currentPage === 'overview') return;
-  const [id, label] = pages.find(([page]) => page === requested) ?? pages[0];
-  navigation.querySelectorAll('a').forEach(link => {
-    if (link.dataset.page === id) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
-  main.innerHTML = `<div class="page-heading"><div>${id === 'archive' ? '' :
-    `<div class="eyebrow">${formatDate(report.date)}</div>`}<h1>${label}</h1></div></div>${renderers[id](detail)}`;
-  document.title = `${label} · AI Briefing`;
-  document.querySelector('#announcement').textContent = '';
-  if (currentPage) main.focus({ preventScroll: true });
-  currentPage = id;
-  const anchor = id === 'workflows' && detail ? document.getElementById(`workflow-${detail}`) :
-    anchors.includes(requested) ? document.getElementById(requested) : null;
-  if (anchor) anchor.scrollIntoView();
-  else window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-main.addEventListener('change', event => {
-  if (event.target.id !== 'task-filter') return;
-  const filter = event.target.value;
-  document.querySelector('#guide-cards').innerHTML = guideCards(filter);
-  history.replaceState(null, '', `#model-guide${filter === 'all' ? '' : `/${filter}`}`);
-  const task = tasks.find(item => item.id === filter);
-  document.querySelector('#announcement').textContent = `Showing ${task?.label ?? 'all tasks'}.`;
-});
 
 main.addEventListener('click', async event => {
+  const announcement = document.querySelector('#announcement');
+  const provider = event.target.closest('[data-provider]');
+  if (provider) {
+    announcement.textContent = filterProvider(provider.closest('#news'), provider.dataset.provider);
+    return;
+  }
   const button = event.target.closest('[data-copy]');
   if (!button) return;
-  const help = button.nextElementSibling;
   try {
     await navigator.clipboard.writeText(report.workflows[Number(button.dataset.copy)].prompt);
-    button.querySelector('span').textContent = 'Copied';
-    help.hidden = true;
-    document.querySelector('#announcement').textContent = 'Prompt copied to clipboard.';
-    setTimeout(() => { button.querySelector('span').textContent = 'Copy prompt'; }, 2200);
+    button.textContent = 'Copied';
+    announcement.textContent = 'Prompt copied to clipboard.';
+    setTimeout(() => { button.textContent = 'Copy prompt'; }, 2200);
   } catch {
-    help.textContent = 'Select the prompt above and copy it with your keyboard.';
-    help.hidden = false;
-    document.querySelector('#announcement').textContent = help.textContent;
+    announcement.textContent = 'Copy unavailable. Select the prompt text to copy it.';
+    button.textContent = 'Select text to copy';
   }
 });
 
-window.addEventListener('hashchange', render);
-render();
+main.addEventListener('change', event => {
+  const picker = event.target.closest('[data-provider-picker]');
+  if (picker) {
+    document.querySelector('#announcement').textContent = filterProvider(picker.closest('#news'), picker.value);
+  }
+});
+
+// Keep links from the previous layout usable when opening a saved issue.
+function sectionForBookmark(id) {
+  if (/^(story-\d+-\d+|news-provider-\d+)$/.test(id)) return 'news';
+  if (/^(pricing|recommendations|workflows|area-\d+|task-\d+-\d+|legacy-task-\d+|workflow-\d+)$/.test(id)) {
+    return 'current-state';
+  }
+  return id;
+}
+
+const legacySections = { developments: 'overview', 'model-guide': 'recommendations', 'try-this': 'workflows' };
+function bookmarkTarget(hash) {
+  const [anchor, detail] = hash.slice(1).split('/');
+  return anchor === 'workflows' && detail ? `workflow-${detail}` : legacySections[anchor] ?? anchor;
+}
+
+function showBookmark() {
+  const id = bookmarkTarget(location.hash);
+  if (!id || id === 'top' || id === 'main') return;
+  const bookmark = document.getElementById(id);
+  if (!bookmark) return;
+  const provider = bookmark.closest('[data-news-provider]');
+  if (provider?.hidden) filterProvider(provider.closest('#news'), provider.dataset.newsProvider);
+  bookmark.scrollIntoView({ behavior: 'instant' });
+}
+
+const target = bookmarkTarget(location.hash);
+const anchor = location.hash.slice(1);
+const isArchive = params.has('archive') || anchor === 'archive';
+
+if (isArchive) renderArchive();
+else showIssue();
+
+const activeShelf = isArchive || report !== editions[0] ? '?archive=1' : 'index.html';
+document.querySelector(`.issue-tabs a[href="${activeShelf}"]`).setAttribute('aria-current', isArchive ? 'page' : 'location');
+
+if (!isArchive) {
+  showBookmark();
+  window.addEventListener('hashchange', showBookmark);
+}

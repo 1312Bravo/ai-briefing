@@ -11,7 +11,7 @@ from connectors.research.client import read_source
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="AI Briefing public connector checks")
+    parser = argparse.ArgumentParser(description="AI Newsletter public connector checks")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check-config", help="Validate and print connector settings")
     github = commands.add_parser("github-read", help="Read a public repository file")

@@ -1,4 +1,4 @@
-# AI Briefing instructions
+# AI Newsletter instructions
 
 ## Shared guidance
 

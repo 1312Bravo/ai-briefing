@@ -1,4 +1,4 @@
-# Test AI Briefing GitHub writes
+# Test AI Newsletter GitHub writes
 
 Run only when the user requests a write test. Use GitHub repository `1312Bravo/ai-briefing` and branch `cloud-workflow-test`.
 

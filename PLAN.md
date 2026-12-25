@@ -1,15 +1,15 @@
-# AI Briefing plan
+# AI Newsletter plan
 
 ## Goal
 
-Build a structured AI briefing for news, model comparisons, prices, and task recommendations, with cloud generation using existing account allowance.
+Build an AI newsletter for a broad audience. Each issue covers what changed and gives readers a practical guide to the models, tools, and workflows they can use.
 
 ## Decisions
 
 - Develop collaboratively, one agreed part at a time.
 - Organize integrations under `connectors/` and keep prompts separate.
 - Keep connectors independent of the eventual interface.
-- Use Python for executable logic and JSON for configuration, with the interface design still open.
+- Use Python for executable logic and JSON for configuration.
 
 ## Progress
 
@@ -30,15 +30,25 @@ Build a structured AI briefing for news, model comparisons, prices, and task rec
 - [ ] Agree on report cadence and notification preferences before scheduling recurring work.
 - [x] Refine the interface preview following the agreed visual direction.
 
-## Interface refinement
+## Newsletter interface
 
-Maintain the interface under `ui/` using the agreed neutral palette, restrained blue accents, plain labels, and content-first reading experience. Build the site from dated reports for local preview.
+- [x] Present each dated report as a newspaper-style issue with a separate page for each major section.
+- [x] Open the latest issue by default and link to older issues through the archive.
+- [x] Show an estimated reading time and keep the overview concise.
+- [x] Add front-page headlines that link directly to dated stories and workflow tasks.
+- [x] Add compact mobile provider controls for longer lists and clearer orientation in archived issues.
+- Keep the issue readable on mobile and in print. Review the design after publishing more editions.
 
-- [x] Establish clearer typography, hierarchy, spacing, and responsive navigation.
-- [x] Refine all six sections and add useful reading interactions.
-- [x] Check the interface and document local preview instructions.
+## Editorial and navigation
 
-The original design preview was checked in Chrome on desktop and at 390px. The site now builds from Markdown and includes a four-column model choice table on Overview. Hosting remains a separate step.
+- Start with a brief editor’s overview, then **What’s New** and **Current State**. Each archived issue should show what changed and what was recommended at the time.
+- **What’s New** covers developments since the previous issue, including model releases, tool updates, and meaningful changes to price, availability, or recommendations.
+- Cover relevant model providers broadly, including open-weight developers. Use provider names for model releases and cover tools such as Cursor and Codex where readers use them.
+- Use a compact tab row within What’s New. Start with **All providers** so readers can scan the issue, then let them switch to one provider.
+- **Current State** organizes model and workflow recommendations by broad areas of work. Example areas include Everyday Use, Programming, Data Science, and Design & Styling.
+- Within each area, group recommendations by task. For example, Data Science can include analysis, modeling, and evaluation. Design & Styling can include visual exploration, layout, and refinement.
+- For each task, give a suggested model or tool, why it fits, and a practical workflow. Include pricing or access details where they affect the choice.
+- [x] Update the Markdown format, editorial prompts, and pilot preview. Keep the older report format readable in the archive.
 
 ## Scope note
 

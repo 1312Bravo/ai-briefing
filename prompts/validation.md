@@ -2,7 +2,13 @@
 
 Before publishing, check that dates, model versions, prices, units, availability and links match the cited sources. Check that benchmarks identify the task and source and that recommendations are clearly identified as judgments.
 
+Check that links appear near the references they support and lead directly to relevant pages. Where a passage has several links, check that each one adds useful evidence or context.
+
+Check that each Worth Your Time pick points to the specific piece and explains what a reader will get out of it. Verify the title, format, creator and any stated access requirements.
+
 Check that the overview agrees with the deeper sections. Verify that changes are compared with the actual previous report when available. Keep unknown prices and access limits explicit. Confirm that examples fit the reader's tools.
+
+Check that What's New uses consistent provider names and includes only developments relevant to the issue's period. Check that the dated Current State guide makes sense on its own and that its workflow areas contain concrete tasks and examples.
 
 Check that benchmark figures identify the tested model and effort. Keep benchmark cost, public API prices and actual plan charges distinct. Calibrate confidence to the evidence for the reader's task.
 

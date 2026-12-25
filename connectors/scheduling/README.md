@@ -1,6 +1,6 @@
 # Cloud scheduling connector
 
-AI Briefing's tested executor is ChatGPT Scheduled Tasks with connected GitHub tools. The scheduled cloud write test completed on 2026-12-22 and created `SCHEDULED-TEST.md` on the test branch. A weekly report schedule has not been agreed or created.
+AI Newsletter's tested executor is ChatGPT Scheduled Tasks with connected GitHub tools. The scheduled cloud write test completed on 2026-12-22 and created `SCHEDULED-TEST.md` on the test branch. A weekly report schedule has not been agreed or created.
 
 Scheduling remains a cloud agent operation. There is no Python scheduler client because these account tools are not directly callable from the project's Python process.
 

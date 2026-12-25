@@ -1,1 +1,1 @@
-"""External data access for AI Briefing."""
+"""External data access for AI Newsletter."""

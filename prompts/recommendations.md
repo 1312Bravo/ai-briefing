@@ -2,9 +2,9 @@
 
 For each useful task, give a default model, an alternative, the reason for the choice and when to switch. Include a confidence level and the evidence behind it. Recommend reasoning effort when the product supports it, with a brief explanation.
 
-Prioritize SQL and analytics, ML training and evaluation, Coding, Conversations, and app development. Cover Python and Apache Flink in Java under Coding. Give separate recommendations when the language or runtime changes the choice. Cover work conversations such as planning, explaining technical concepts or code, and reasoning through trade-offs. For app development, distinguish implementation, debugging, review and visual work when those distinctions change the recommendation.
+Organize the guide by broad areas of work. Everyday Use can cover planning, explanations and decisions. Programming can cover implementation, debugging and review, including Python or Apache Flink in Java when relevant. Data Science can cover analysis, modeling and evaluation. Design & Styling can cover exploration, layout and refinement. Choose tasks readers can recognize and use other areas when the material warrants them.
 
-Include practical prompts or workflows for Cursor and Codex. Mark models requiring another tool. Offer a lower usage option where evidence supports it.
+Include practical workflows and copyable prompts for tools that fit the task, such as Cursor or Codex for coding. State access requirements where known. Offer a lower usage option where evidence supports it.
 
 When recommending a trial, suggest one representative task with a checkable answer. Compare correctness, rework and observed usage when available. Escalate reasoning effort or model strength when a specific check fails or the task warrants deeper analysis.
 

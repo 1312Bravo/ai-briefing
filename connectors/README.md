@@ -1,6 +1,6 @@
 # Connectors
 
-This directory defines the external operations available to AI Briefing. The current executor is a ChatGPT scheduled cloud task using its connected tools and account allowance.
+This directory defines the external operations available to AI Newsletter. The current executor is a ChatGPT scheduled cloud task using its connected tools and account allowance.
 
 Python implements public data reads and configuration loading. JSON files hold settings and document the full cloud tool contracts. Cloud agent tools perform authenticated writes, search, and scheduling.
 

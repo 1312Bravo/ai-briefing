@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = ("Overview", "Model recommendations", "Pricing", "News", "Tools & workflows")
+LEGACY_SECTIONS = ("Overview", "Model recommendations", "Pricing", "News", "Tools & workflows")
 TASK_COLUMNS = ("Task", "Recommended model", "Effort", "Cost level", "Why this choice", "Alternative and when to switch", "Confidence")
 PRICE_COLUMNS = ("Provider", "Model", "Input / output", "Where to check access")
 INLINE = re.compile(r"\[([^\[\]\n]+)\]\(([^\s()]+)\)|\*\*(.+?)\*\*|`([^`]+)`")
@@ -53,17 +53,20 @@ def table(lines, columns):
         re.fullmatch(r":?-{3,}:?", cell) for cell in rows[1]
     ):
         raise ValueError(f"expected a header, separator and rows for {', '.join(columns)}")
-    return rows[2:], lines[:start] + lines[end:]
+    return rows[2:], lines[:start], lines[end:]
 
 
 def prose(lines):
-    """Render paragraphs, level-three headings and simple bullet lists."""
+    """Render paragraphs, subheadings and simple bullet lists."""
     blocks = []
     for block in re.split(r"\n\s*\n", "\n".join(lines).strip()):
         if not block:
             continue
-        if block.startswith("### ") and "\n" not in block:
-            blocks.append(f"<h3>{inline(block[4:])}</h3>")
+        heading = re.fullmatch(r"(#{3,4}) (.+)", block)
+        if heading:
+            marks, title = heading.groups()
+            level = len(marks)
+            blocks.append(f"<h{level}>{inline(title)}</h{level}>")
         elif all(line.startswith("- ") for line in block.splitlines()):
             items = "".join(f"<li>{inline(line[2:])}</li>" for line in block.splitlines())
             blocks.append(f"<ul>{items}</ul>")
@@ -72,31 +75,161 @@ def prose(lines):
     return "".join(blocks)
 
 
-def parse_report(path):
-    published = date.fromisoformat(path.stem.removeprefix("pilot-"))
-    if path.stem not in {published.isoformat(), f"pilot-{published.isoformat()}"}:
-        raise ValueError("expected a YYYY-MM-DD filename")
-    lines = path.read_text(encoding="utf-8-sig").splitlines()
-    if not lines or not lines[0].startswith("# ") or not lines[0][2:].strip():
-        raise ValueError("missing report title")
+# ----------------------------------------------------------
+# Issue formats
+# ----------------------------------------------------------
 
+
+def heading_groups(lines, level):
+    """Split a section into named groups and any leading prose."""
+    prefix = "#" * level + " "
     intro = []
-    sections = {}
+    groups = {}
     current = intro
-    for line in lines[1:]:
-        if line.startswith("## "):
-            name = line[3:].strip()
-            if name in sections:
-                raise ValueError(f"duplicate section: {name}")
-            current = sections[name] = []
+    names = set()
+    for line in lines:
+        if line.startswith(prefix):
+            name = line[len(prefix):].strip()
+            if not name or name.casefold() in names:
+                raise ValueError(f"empty or duplicate heading at level {level}: {name!r}")
+            names.add(name.casefold())
+            current = groups[name] = []
         else:
             current.append(line)
-    for name in SECTIONS:
+    return intro, groups
+
+
+def required_prose(lines, title):
+    content = prose(lines)
+    if not content:
+        raise ValueError(f"missing content under {title}")
+    return content
+
+
+def parse_task(title, lines):
+    """Keep model details and an optional prompt separate from the task prose."""
+    task = {"title": title}
+    body = []
+    prompt = None
+    for line in lines:
+        detail = re.fullmatch(r"\*\*(Model|Confidence)\*\*(?:[ \t]+(.*))?", line)
+        if detail:
+            label, value = detail.groups()
+            name = label.lower()
+            if not value or not value.strip() or name in task:
+                raise ValueError(f"use one non-empty {label} line under {title}")
+            task[name] = inline(value.strip())
+        elif line.startswith("> "):
+            if prompt is not None or not line[2:].strip():
+                raise ValueError(f"use one non-empty prompt line under {title}")
+            prompt = line[2:].strip()
+        else:
+            body.append(line)
+    task["content"] = required_prose(body, title)
+    return task, prompt
+
+
+def parse_provider(name, lines):
+    intro, stories = heading_groups(lines, 4)
+    if not stories:
+        return {"name": name, "content": required_prose(intro, name), "stories": []}
+    return {
+        "name": name,
+        "content": prose(intro),
+        "stories": [
+            {"title": title, "content": required_prose(body, title)}
+            for title, body in stories.items()
+        ],
+    }
+
+
+def parse_front_page(lines, issue):
+    """Keep overview prose and validate the edition's internal headline links."""
+    overview = []
+    headlines = []
+    in_headlines = False
+    valid_targets = {
+        f"story-{provider_index}-{story_index}"
+        for provider_index, provider in enumerate(issue.get("newsGroups", []), 1)
+        for story_index, _ in enumerate(provider["stories"], 1)
+    } | {
+        f"task-{area_index}-{task_index}"
+        for area_index, area in enumerate(issue.get("areas", []), 1)
+        for task_index, _ in enumerate(area["tasks"], 1)
+    }
+    for line in lines:
+        if line == "### Headlines":
+            if in_headlines:
+                raise ValueError("use one Headlines subsection under Overview")
+            in_headlines = True
+        elif not in_headlines:
+            overview.append(line)
+        elif line.strip():
+            entry = re.fullmatch(r"- \[([^\[\]]+)\]\(#([a-z0-9-]+)\) (.+)", line)
+            if not entry or entry[2] not in valid_targets:
+                raise ValueError(f"headline must link to an existing story or task: {line}")
+            title, target, summary = entry.groups()
+            if not title.strip() or not summary.strip():
+                raise ValueError("headline title and summary must be non-empty")
+            headlines.append({"title": title, "target": target, "summary": inline(summary)})
+    if in_headlines and not headlines:
+        raise ValueError("Headlines must contain a linked story or task")
+    return required_prose(overview, "Overview"), headlines
+
+
+def parse_current_issue(sections):
+    news_intro, providers = heading_groups(sections.get("What's New", []), 3)
+    if not providers and not any(line.strip() for line in news_intro):
+        raise ValueError("What's New must include provider stories or a note about the coverage period")
+    news_groups = [parse_provider(name, lines) for name, lines in providers.items()]
+
+    guide_intro, areas = heading_groups(sections.get("Current State", []), 3)
+    guide = []
+    workflows = []
+    prices = []
+    price_intro = ""
+    price_notes = ""
+    for area, lines in areas.items():
+        if area == "Pricing & value":
+            prices, context, notes = table(lines, PRICE_COLUMNS)
+            price_intro = prose(context)
+            price_notes = prose(notes)
+            continue
+
+        area_intro, tasks = heading_groups(lines, 4)
+        if not tasks:
+            raise ValueError(f"missing task headings under {area}")
+        entries = []
+        for task, task_lines in tasks.items():
+            entry, prompt = parse_task(task, task_lines)
+            if prompt is not None:
+                entry["workflow"] = len(workflows)
+                workflows.append({"prompt": prompt})
+            entries.append(entry)
+        guide.append({"name": area, "intro": prose(area_intro), "tasks": entries})
+
+    if not guide:
+        raise ValueError("Current State must include at least one workflow area")
+    return {
+        "news": prose(news_intro),
+        "newsGroups": news_groups,
+        "guideIntro": prose(guide_intro),
+        "areas": guide,
+        "prices": [[inline(cell) for cell in row] for row in prices],
+        "priceIntro": price_intro,
+        "priceNotes": price_notes,
+        "workflows": workflows,
+    }
+
+
+def parse_legacy_issue(sections):
+    # Older issues keep their original recommendation and workflow entries.
+    for name in LEGACY_SECTIONS:
         if not any(line.strip() for line in sections.get(name, [])):
             raise ValueError(f"missing or empty section: {name}")
 
-    tasks, task_notes = table(sections["Model recommendations"], TASK_COLUMNS)
-    prices, price_notes = table(sections["Pricing"], PRICE_COLUMNS)
+    tasks, task_intro, task_notes = table(sections["Model recommendations"], TASK_COLUMNS)
+    prices, price_intro, price_notes = table(sections["Pricing"], PRICE_COLUMNS)
     workflows = []
     for line in sections["Tools & workflows"]:
         if not line.strip():
@@ -107,17 +240,41 @@ def parse_report(path):
         title, prompt = entry.groups()
         workflows.append({"title": title.rstrip("."), "prompt": prompt.strip("“”")})
     return {
-        "date": published.isoformat(),
-        "title": lines[0][2:].strip(),
-        "intro": prose(intro),
-        "overview": prose(sections["Overview"]),
         "tasks": [[row[0], *(inline(cell) for cell in row[1:])] for row in tasks],
-        "taskNotes": prose(task_notes),
+        "taskNotes": prose(task_intro + task_notes),
         "prices": [[inline(cell) for cell in row] for row in prices],
+        "priceIntro": prose(price_intro),
         "priceNotes": prose(price_notes),
         "news": prose(sections["News"]),
         "workflows": workflows,
+    }
+
+
+def parse_report(path):
+    published = date.fromisoformat(path.stem.removeprefix("pilot-"))
+    if path.stem not in {published.isoformat(), f"pilot-{published.isoformat()}"}:
+        raise ValueError("expected a YYYY-MM-DD filename")
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    if not lines or not lines[0].startswith("# ") or not lines[0][2:].strip():
+        raise ValueError("missing report title")
+
+    intro, sections = heading_groups(lines[1:], 2)
+    if "What's New" in sections or "Current State" in sections:
+        content = parse_current_issue(sections)
+        overview, headlines = parse_front_page(sections.get("Overview", []), content)
+    else:
+        content = parse_legacy_issue(sections)
+        overview = required_prose(sections.get("Overview", []), "Overview")
+        headlines = []
+    return {
+        "date": published.isoformat(),
+        "title": lines[0][2:].strip(),
+        "intro": prose(intro),
+        "overview": overview,
+        "headlines": headlines,
         "sources": prose(sections.get("Sources", [])),
+        "worthYourTime": prose(sections.get("Worth Your Time", [])),
+        **content,
     }
 
 
@@ -139,7 +296,7 @@ def build():
 
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
-    for name in ("index.html", "styles.css", "app.js"):
+    for name in ("index.html", "styles.css", "app.js", "issue.js"):
         shutil.copyfile(ROOT / "ui" / name, output / name)
     editions = [reports[key] for key in sorted(reports, reverse=True)]
     data = output / "report-data.js"

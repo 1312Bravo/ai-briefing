@@ -1,14 +1,16 @@
 # UI style
 
-Use the current interface in `ui/` as the visual reference for future development. New features should feel consistent with the existing pages.
-
-- Keep the minimal layout, generous spacing, readable typography and clear heading hierarchy.
-- Use white surfaces, a light gray canvas, charcoal text, subtle borders and restrained blue accents.
-- Reuse the design tokens in `ui/styles.css` for colors and corner radii. Follow existing spacing, typography and responsive rules.
-- Reuse existing navigation, panels, text links, tables and controls where appropriate. Add shared styles when a new pattern is needed.
-- Use plain text category labels. Avoid pills and bubbles.
-- Keep interface text concise. Omit generic taglines and explanations of the app's purpose.
-- Preserve keyboard focus indicators, readable contrast and mobile behavior when extending components.
-- Keep the overview suitable for a 5–10 minute read, with optional deeper sections.
-- Review new features alongside existing pages at desktop and mobile widths for visual consistency.
-- Discuss substantial changes to the visual direction with the user. Incorporate agreed refinements into these guidelines and shared styles.
+- Give each major section its own newspaper-style page with a shared masthead, issue date, and section navigation.
+- Use Segoe UI for the masthead, headings and article text, with Arial as a fallback.
+- Use semibold issue titles and section headings, with progressively smaller article headings.
+- Style workflow task headings as subtitles with smaller, lighter text than the area heading.
+- Set model, effort and confidence details in small, regular-weight text under each task.
+- Use warm paper tones, dark ink, thin rules and neutral gray links.
+- Keep Latest and Archive navigation simple. Older issues use the same reading layout.
+- Use an underline for selected tabs and keep tab backgrounds transparent.
+- Keep recommendations, pricing, news and workflows in the issue, with links to sources near claims.
+- Use understated text tabs for news providers and simple links to the workflow areas under Current State.
+- Label the issue contents and the workflow index. Group task headings, model details, and advice together, then set the example prompt apart with a small label and a thin rule.
+- Use direct links from the front-page headlines to stories and tasks in the dated edition. Offer a compact provider picker on narrow screens when there are more than five groups, and provide task jump links in longer workflow areas.
+- Support narrow screens, keyboard navigation and print layouts.
+- Show an estimated reading time for the current page. Around 10–20 minutes for a substantial complete edition is a guide, without a required length.
