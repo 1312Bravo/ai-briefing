@@ -13,7 +13,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY_SECTIONS = ("Overview", "Model recommendations", "Pricing", "News", "Tools & workflows")
 TASK_COLUMNS = ("Task", "Recommended model", "Effort", "Cost level", "Why this choice", "Alternative and when to switch", "Confidence")
-PRICE_COLUMNS = ("Provider", "Model", "Input / output", "Where to check access")
+PRICE_COLUMNS = ("Provider", "Model", "Input", "Output", "Conditions", "Where to check access")
+LEGACY_PRICE_COLUMNS = ("Provider", "Model", "Input / output", "Where to check access")
 INLINE = re.compile(r"\[([^\[\]\n]+)\]\(([^\s()]+)\)|\*\*(.+?)\*\*|`([^`]+)`")
 
 
@@ -27,7 +28,11 @@ def inline(text):
             target = urlsplit(url)
             if target.scheme != "https" or not target.hostname:
                 raise ValueError(f"source link must use HTTPS: {url}")
-            parts.append(f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>')
+            parts.append(
+                f'<span class="reference-title">{html.escape(label)}</span> '
+                f'<a class="reference-link" href="{html.escape(url, quote=True)}" '
+                f'aria-label="{html.escape(label, quote=True)}">[link]</a>'
+            )
         elif bold:
             parts.append(f"<strong>{html.escape(bold)}</strong>")
         else:
@@ -37,7 +42,7 @@ def inline(text):
     return "".join(parts)
 
 
-def table(lines, columns):
+def table(lines, columns, alternate_columns=()):
     start = next((i for i, line in enumerate(lines) if line.startswith("|")), None)
     if start is None:
         raise ValueError(f"missing table with columns {', '.join(columns)}")
@@ -45,15 +50,30 @@ def table(lines, columns):
     rows = []
     while end < len(lines) and lines[end].startswith("|"):
         cells = tuple(cell.strip() for cell in re.split(r"(?<!\\)\|", lines[end][1:-1]))
-        if not lines[end].endswith("|") or len(cells) != len(columns) or not all(cells):
+        if not lines[end].endswith("|") or not all(cells):
             raise ValueError("table row does not match the required columns")
         rows.append(tuple(cell.replace(r"\|", "|") for cell in cells))
         end += 1
-    if len(rows) < 3 or rows[0] != columns or not all(
+    if len(rows) < 3 or rows[0] not in (columns, alternate_columns) or not all(
         re.fullmatch(r":?-{3,}:?", cell) for cell in rows[1]
     ):
         raise ValueError(f"expected a header, separator and rows for {', '.join(columns)}")
-    return rows[2:], lines[:start], lines[end:]
+    if any(len(row) != len(rows[0]) for row in rows[1:]):
+        raise ValueError("table row does not match the required columns")
+    return rows[0], rows[2:], lines[:start], lines[end:]
+
+
+def parse_pricing(lines):
+    if lines is None:
+        return {"prices": []}
+    columns, rows, intro, notes = table(lines, PRICE_COLUMNS, LEGACY_PRICE_COLUMNS)
+    return {
+        "priceColumns": columns,
+        "priceProviders": list(dict.fromkeys(row[0] for row in rows)),
+        "prices": [{"provider": row[0], "cells": [inline(cell) for cell in row]} for row in rows],
+        "priceIntro": prose(intro),
+        "priceNotes": prose(notes),
+    }
 
 
 def prose(lines):
@@ -186,14 +206,13 @@ def parse_current_issue(sections):
     guide_intro, areas = heading_groups(sections.get("Current State", []), 3)
     guide = []
     workflows = []
-    prices = []
-    price_intro = ""
-    price_notes = ""
+    price_lines = next((lines for title, lines in sections.items()
+                        if title.casefold() == "pricing & value"), None)
     for area, lines in areas.items():
-        if area == "Pricing & value":
-            prices, context, notes = table(lines, PRICE_COLUMNS)
-            price_intro = prose(context)
-            price_notes = prose(notes)
+        if area.casefold() == "pricing & value":
+            if price_lines is not None:
+                raise ValueError("use one Pricing & Value section")
+            price_lines = lines
             continue
 
         area_intro, tasks = heading_groups(lines, 4)
@@ -215,9 +234,7 @@ def parse_current_issue(sections):
         "newsGroups": news_groups,
         "guideIntro": prose(guide_intro),
         "areas": guide,
-        "prices": [[inline(cell) for cell in row] for row in prices],
-        "priceIntro": price_intro,
-        "priceNotes": price_notes,
+        **parse_pricing(price_lines),
         "workflows": workflows,
     }
 
@@ -228,8 +245,7 @@ def parse_legacy_issue(sections):
         if not any(line.strip() for line in sections.get(name, [])):
             raise ValueError(f"missing or empty section: {name}")
 
-    tasks, task_intro, task_notes = table(sections["Model recommendations"], TASK_COLUMNS)
-    prices, price_intro, price_notes = table(sections["Pricing"], PRICE_COLUMNS)
+    _, tasks, task_intro, task_notes = table(sections["Model recommendations"], TASK_COLUMNS)
     workflows = []
     for line in sections["Tools & workflows"]:
         if not line.strip():
@@ -242,9 +258,7 @@ def parse_legacy_issue(sections):
     return {
         "tasks": [[row[0], *(inline(cell) for cell in row[1:])] for row in tasks],
         "taskNotes": prose(task_intro + task_notes),
-        "prices": [[inline(cell) for cell in row] for row in prices],
-        "priceIntro": prose(price_intro),
-        "priceNotes": prose(price_notes),
+        **parse_pricing(sections["Pricing"]),
         "news": prose(sections["News"]),
         "workflows": workflows,
     }

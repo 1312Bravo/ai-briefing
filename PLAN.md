@@ -45,10 +45,13 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - **What’s New** covers developments since the previous issue, including model releases, tool updates, and meaningful changes to price, availability, or recommendations.
 - Cover relevant model providers broadly, including open-weight developers. Use provider names for model releases and cover tools such as Cursor and Codex where readers use them.
 - Use a compact tab row within What’s New. Start with **All providers** so readers can scan the issue, then let them switch to one provider.
-- **Current State** organizes model and workflow recommendations by broad areas of work. Example areas include Everyday Use, Programming, Data Science, and Design & Styling.
-- Within each area, group recommendations by task. For example, Data Science can include analysis, modeling, and evaluation. Design & Styling can include visual exploration, layout, and refinement.
+- **Current State** organizes workflows into Everyday Use, Writing & Communication, Programming, Data & Analysis, and Design & Creative Work. Include areas with useful advice and add another area when a distinct reader need calls for it.
+- Within each area, group recommendations by task. Data & Analysis can include spreadsheet work, modeling, and evaluation. Design & Creative Work can include visual exploration, layout, and refinement.
 - For each task, give a suggested model or tool, why it fits, and a practical workflow. Include pricing or access details where they affect the choice.
+- **Pricing & Value** has its own issue page. Give readers comparable example costs and plan-access notes, then offer a filterable provider table with separate input and output rates.
 - [x] Update the Markdown format, editorial prompts, and pilot preview. Keep the older report format readable in the archive.
+- [x] Align the editorial prompts on relevance, dated coverage, cross-provider pricing, and evidence for recommendations.
+- [ ] Review a draft trial issue using the revised prompts.
 
 ## Scope note
 

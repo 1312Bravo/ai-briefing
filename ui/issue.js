@@ -2,27 +2,66 @@ function section(id, heading, content) {
   return `<section class="article-section" id="${id}"><h2>${heading}</h2>${content}</section>`;
 }
 
+function referenceLink(href, label) {
+  return `<a class="reference-link" href="${escapeText(href)}" aria-label="${escapeText(label)}">[link]</a>`;
+}
+
+function priceProviderFilters(report) {
+  const mainProviders = ['Alibaba Cloud', 'Anthropic', 'DeepSeek', 'Google', 'Meta', 'Mistral', 'OpenAI', 'xAI'];
+  const providers = [...report.priceProviders].sort((a, b) => a.localeCompare(b, 'en'));
+  const button = name => `<button type="button" class="price-option" data-price-provider="${escapeText(name)}"
+    aria-pressed="${name === ''}">${escapeText(name || 'All providers')}</button>`;
+  const group = (title, names, open) => names.length ? `<details class="price-group"${open ? ' open' : ''}>
+    <summary>${title}</summary><div class="price-options">${names.map(button).join('')}</div>
+    </details>` : '';
+  return `<details class="price-menu">
+    <summary>Provider · <span data-price-selection>All providers</span></summary>
+    <div class="price-filters">
+      ${button('')}
+      ${group('Main providers', providers.filter(name => mainProviders.includes(name)), true)}
+      ${group('Other providers', providers.filter(name => !mainProviders.includes(name)), false)}
+    </div>
+    </details>`;
+}
+
+function priceSearches(report) {
+  const count = report.prices.length;
+  return `<div class="price-controls">
+    ${priceProviderFilters(report)}
+    <div class="price-searches" role="search" aria-label="Search pricing">
+      <label data-provider-search-label>Provider
+        <input type="search" data-price-search="provider" placeholder="Search providers" autocomplete="off">
+      </label>
+      <label>Model
+        <input type="search" data-price-search="model" placeholder="Search models" autocomplete="off">
+      </label>
+    </div>
+    <span class="price-count" role="status" data-price-count>${count} ${count === 1 ? 'entry' : 'entries'}</span>
+  </div>`;
+}
+
 function priceSection(report) {
-  if (!report.prices.length) return '';
-  const headings = ['Provider', 'Model', 'Input / output', 'Where to check access'];
-  return `<section class="workflow-area" id="pricing"><h3>Pricing &amp; value</h3>
-    ${report.priceIntro ?? ''}
-    <div class="table-scroll" role="region" aria-label="Public API prices" tabindex="0">
-      <table><caption>Public API prices</caption><thead><tr>${headings.map(heading =>
-        `<th scope="col">${heading}</th>`).join('')}</tr></thead><tbody>${report.prices.map(row =>
-        `<tr>${row.map((cell, index) => index === 0
-          ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`).join('')}</tr>`).join('')}
-      </tbody></table>
-    </div>${report.priceNotes}</section>`;
+  const rows = report.prices.map(({ provider, cells }) =>
+    `<tr data-price-row="${escapeText(provider)}">${cells.map((cell, index) => index === 0
+      ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`).join('')}</tr>`).join('');
+  return section('pricing', 'Pricing &amp; Value', `${report.priceIntro}
+    <section class="pricing-table" id="full-pricing">
+      <h3>Full pricing table</h3>
+      ${priceSearches(report)}
+      <div class="table-scroll" role="region" aria-label="Public API prices" tabindex="0">
+        <table><caption class="sr-only">Public API prices</caption><thead><tr>${report.priceColumns.map(heading =>
+          `<th scope="col">${escapeText(heading)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+      </div>
+      <p class="note" data-price-empty hidden>No matching models. Try another search.</p>
+    </section>${report.priceNotes}`);
 }
 
 function overviewSection(report) {
   const headlines = (report.headlines ?? []).map(item => {
     const page = item.target.startsWith('story-') ? 'news' : 'current-state';
-    const href = escapeText(issueLink(report, page, item.target));
     const label = page === 'news' ? 'What’s New' : 'Current State';
     return `<li><span class="navigation-label">${label}</span>
-      <h3><a href="${href}">${escapeText(item.title)}</a></h3>
+      <h3>${escapeText(item.title)} ${referenceLink(issueLink(report, page, item.target), item.title)}</h3>
       <p>${item.summary}</p></li>`;
   }).join('');
   const content = headlines ? `<ul class="front-page-headlines">${headlines}</ul>
@@ -50,17 +89,21 @@ function newsSection(report) {
   const providers = groups.map((group, index) => {
     const stories = (group.stories ?? []).map((story, storyIndex) => {
       const id = `story-${index + 1}-${storyIndex + 1}`;
-      const href = escapeText(issueLink(report, 'news', id));
       return `<article class="news-story" id="${id}" aria-labelledby="${id}-heading">
         <p class="jump-context">What’s New · <a href="#news-provider-${index + 1}">${escapeText(group.name)}</a></p>
-        <h4 id="${id}-heading"><a href="${href}">${escapeText(story.title)}</a></h4>
+        <h4 id="${id}-heading">${escapeText(story.title)}
+          ${referenceLink(issueLink(report, 'news', id), `Permalink to ${story.title}`)}</h4>
         ${story.content}
         </article>`;
     }).join('');
     return `<section class="provider-stories" id="news-provider-${index + 1}" data-news-provider="${index}">
       <h3>${escapeText(group.name)}</h3>${group.content}${stories}</section>`;
   }).join('');
-  return section('news', 'What’s New', report.news + providerControls(groups) + providers);
+  const coverage = groups.length && report.prices.length ? `<p class="provider-coverage">
+    This filter lists providers with stories in this issue. See
+    <a href="${escapeText(issueLink(report, 'pricing', 'full-pricing'))}">Pricing &amp; Value</a>
+    for more providers.</p>` : '';
+  return section('news', 'What’s New', report.news + coverage + providerControls(groups) + providers);
 }
 
 function promptBlock(report, index, taskHeading) {
@@ -89,7 +132,7 @@ function legacyGuide(report) {
 
 function currentState(report) {
   if (!report.areas) {
-    return section('current-state', 'Current State', legacyGuide(report) + priceSection(report));
+    return section('current-state', 'Current State', legacyGuide(report));
   }
   const links = report.areas.map((area, index) =>
     `<a href="#area-${index + 1}">${escapeText(area.name)}</a>`).join('');
@@ -116,9 +159,9 @@ function currentState(report) {
   return section('current-state', 'Current State', `${report.guideIntro}
     <nav class="area-links" aria-labelledby="workflow-nav-label">
       <span class="navigation-label" id="workflow-nav-label">Jump to a workflow area</span>
-      ${links}${report.prices.length ? '<a href="#pricing">Pricing &amp; value</a>' : ''}
+      ${links}
     </nav>
-    <div id="recommendations"><div id="workflows">${areas}</div></div>${priceSection(report)}`);
+    <div id="recommendations"><div id="workflows">${areas}</div></div>`);
 }
 
 function issueSections(report) {
@@ -127,6 +170,9 @@ function issueSections(report) {
     { id: 'news', label: 'What’s New', render: () => newsSection(report) },
     { id: 'current-state', label: 'Current State', render: () => currentState(report) },
   ];
+  if (report.prices.length) {
+    sections.push({ id: 'pricing', label: 'Pricing & Value', render: () => priceSection(report) });
+  }
   if (report.sources) {
     sections.push({ id: 'sources', label: 'Sources', render: () => section('sources', 'Sources', report.sources) });
   }
@@ -154,13 +200,13 @@ function renderIssue(report, sections, active, hrefForSection, archived) {
     <nav class="contents" aria-labelledby="issue-contents-label" id="issue-contents">
       <span class="navigation-label" id="issue-contents-label">In this issue</span>
       ${sections.map(item => `<a href="${escapeText(hrefForSection(item.id))}"${item === active ?
-        ' aria-current="page"' : ''}>${item.label}</a>`).join('')}
+        ' aria-current="page"' : ''}>${escapeText(item.label)}</a>`).join('')}
     </nav>
     ${active.render()}
     </article>
     <nav class="section-navigation" aria-label="Adjacent sections">
-      ${previous ? `<a href="${escapeText(hrefForSection(previous.id))}">← ${previous.label}</a>` : ''}
-      ${next ? `<a href="${escapeText(hrefForSection(next.id))}" class="next-section">${next.label} →</a>` : ''}
+      ${previous ? `<a href="${escapeText(hrefForSection(previous.id))}">← ${escapeText(previous.label)}</a>` : ''}
+      ${next ? `<a href="${escapeText(hrefForSection(next.id))}" class="next-section">${escapeText(next.label)} →</a>` : ''}
     </nav>`;
 }
 

@@ -2,8 +2,12 @@
 
 Compare specific model versions for the task at hand. Prioritize accuracy and reliability, then cost and usage limits. Consider speed, context size and available tools where relevant.
 
-Record provider, version, supported inputs, availability and verification date. Check whether each model is offered in Cursor or Codex. Mark uncertain availability explicitly.
+Record developer, model version, supported inputs, availability and verification date. Check access in the tools relevant to the recommendation, such as Cursor or Codex for coding. Mark uncertain availability explicitly. Distinguish a developer, a product that offers its model, and a host that bills for access.
 
-Show published API input and output prices with currency and token units when verified. Keep subscription prices, included usage and overages separate. Explain that actual charges depend on account settings. Avoid estimating individual costs from API prices alone.
+Build a shared cross-provider reference of representative, currently available models. Cover each major developer in the research list. Select the flagship and distinct everyday or lower-cost options where useful, plus task-specific models that matter to the issue. Link to official catalogs for the wider selection.
+
+Compare standard uncached text API rates in USD per million input and output tokens where available. State the tier and the pricing source. Use the developer's direct rates when public. When citing a host's rate, identify the host and model version. Mark unavailable, unpublished, or unverified pricing explicitly. Include open-weight options where relevant, and describe hosting or self-hosting separately from license terms. Keep subscription prices, included usage, overages and special pricing for caching, batch, or other modalities separate.
+
+Give a short cross-provider summary of meaningful choices and trade-offs. When showing an example cost, use the same stated input and output workload and comparable tiers for every model. Calculate the cost using the published rates. Label it an illustrative API estimate and state excluded charges or token categories that would affect the comparison. Discuss suitability and reliability using task evidence. Actual plan charges depend on product and account terms.
 
 Use relevant benchmarks with dates, methodology and sources. Explain disagreements and limitations. Avoid treating unrelated benchmark scores as proof of performance on a specific task.

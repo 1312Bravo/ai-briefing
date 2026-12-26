@@ -8,9 +8,11 @@ Check that each Worth Your Time pick points to the specific piece and explains w
 
 Check that the overview agrees with the deeper sections. Verify that changes are compared with the actual previous report when available. Keep unknown prices and access limits explicit. Confirm that examples fit the reader's tools.
 
-Check that What's New uses consistent provider names and includes only developments relevant to the issue's period. Check that the dated Current State guide makes sense on its own and that its workflow areas contain concrete tasks and examples.
+Verify that each front-page link points to an existing story or task in the same issue. Check that What's New uses consistent provider names, dates the material change, and stays within the stated news window. Check that Current State stands on its own, includes concrete tasks with checkable outcomes, and reflects current evidence for access, model names, and prices.
 
 Check that benchmark figures identify the tested model and effort. Keep benchmark cost, public API prices and actual plan charges distinct. Calibrate confidence to the evidence for the reader's task.
+
+Check Pricing & value against the rolling provider list, even for providers with no news. Confirm that each price has a source and is tied to the correct developer, billing host, model version, currency, unit and tier. Show meaningful coverage gaps or unverifiable rates. If including example costs, recalculate them using the same workload and compare only rates with a compatible basis.
 
 Check all proposed repository content for personal information, employer details, internal queries or documents, account identifiers, credentials and private usage records. Remove private details before writing. Use public sources and generic examples.
 
