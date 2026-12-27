@@ -16,3 +16,5 @@
 - Use direct links from the front-page headlines to stories and tasks in the dated edition. Offer a compact provider picker on narrow screens when there are more than five groups, and provide task jump links in longer workflow areas.
 - Support narrow screens, keyboard navigation and print layouts.
 - Show an estimated reading time for the current page. Around 10–20 minutes for a substantial complete edition is a guide, without a required length.
+
+- Brand the publication as Bravo AI Newsletter. Use a regular-weight wordmark with a matching B | AI logo and two thin rules beneath it, with the second rule shorter. Use the same SVG mark as the browser icon.

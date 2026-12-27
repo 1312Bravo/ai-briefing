@@ -28,15 +28,20 @@ a:focus-visible, button:focus-visible, .table-scroll:focus-visible {
 .masthead { text-align: center; border-top: 4px solid var(--ink); }
 .publication {
   font-family: "Segoe UI", Arial, sans-serif;
-  display: block;
-  padding: 12px 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 22px 0;
   color: var(--ink);
-  font-size: clamp(2.7rem, 8vw, 5.3rem);
-  font-weight: 600;
+  font-size: clamp(1.35rem, 4.8vw, 2.8rem);
+  font-weight: 400;
   line-height: 1.12;
-  letter-spacing: -.065em;
+  letter-spacing: -.035em;
   text-decoration: none;
 }
+.publication-logo { display: block; width: 64px; height: 64px; flex-shrink: 0; }
+.publication span { min-width: 0; }
 .issue-meta, .byline, .note, .issue-navigation, .section-navigation, .footer, .contents, .copy-button, .archive-list time {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: .79rem;
@@ -307,6 +312,8 @@ thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)
 @media (max-width: 600px) {
   body { font-size: 1rem; }
   .paper { padding: 20px 20px 18px; }
+  .publication { gap: 12px; padding: 18px 0; }
+  .publication-logo { width: 44px; height: 44px; }
   main { padding-top: 22px; }
   .contents, .area-links { column-gap: 14px; }
   .provider-filters.has-picker { display: none; }

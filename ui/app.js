@@ -47,7 +47,7 @@ function showIssue() {
   const words = [...main.querySelectorAll('.issue .article-section :is(p, li, blockquote)')]
     .map(element => element.textContent.trim()).join(' ').trim().split(/\s+/).length;
   document.querySelector('#reading-time').textContent = ` · ${Math.max(1, Math.ceil(words / 200))} min read`;
-  document.title = `${active.label} · ${report.title} · AI Newsletter`;
+  document.title = `${active.label} · ${report.title} · Bravo AI Newsletter`;
 }
 
 function renderArchive() {
@@ -59,7 +59,7 @@ function renderArchive() {
           `${edition.title} · ${formatDate(edition.date)}`)}</span>
         <span class="archive-date"><time datetime="${edition.date}">${formatDate(edition.date)}</time>
         ${edition === editions[0] ? '<span>Latest issue</span>' : ''}</span></li>`).join('')}</ul></section>`).join('')}`;
-  document.title = 'Archive · AI Newsletter';
+  document.title = 'Archive · Bravo AI Newsletter';
 }
 
 function priceSearchTerms(query) {
