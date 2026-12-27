@@ -40,7 +40,7 @@ a:focus-visible, button:focus-visible, .table-scroll:focus-visible {
   letter-spacing: -.035em;
   text-decoration: none;
 }
-.publication-logo { display: block; width: 64px; height: 64px; flex-shrink: 0; }
+.publication-logo { display: block; width: 40px; height: 40px; flex-shrink: 0; }
 .publication span { min-width: 0; }
 .issue-meta, .byline, .note, .issue-navigation, .section-navigation, .footer, .contents, .copy-button, .archive-list time {
   font-family: "Segoe UI", Arial, sans-serif;
@@ -313,7 +313,7 @@ thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)
   body { font-size: 1rem; }
   .paper { padding: 20px 20px 18px; }
   .publication { gap: 12px; padding: 18px 0; }
-  .publication-logo { width: 44px; height: 44px; }
+  .publication-logo { width: 30px; height: 30px; }
   main { padding-top: 22px; }
   .contents, .area-links { column-gap: 14px; }
   .provider-filters.has-picker { display: none; }
