@@ -17,6 +17,7 @@ function priceProviderFilters(report) {
   return `<details class="price-menu">
     <summary>Provider · <span data-price-selection>All providers</span></summary>
     <div class="price-filters">
+      <p class="note">Select multiple providers. Double-click to remove one.</p>
       ${button('')}
       ${group('Main providers', providers.filter(name => mainProviders.includes(name)), true)}
       ${group('Other providers', providers.filter(name => !mainProviders.includes(name)), false)}
@@ -30,10 +31,12 @@ function priceSearches(report) {
     ${priceProviderFilters(report)}
     <div class="price-searches" role="search" aria-label="Search pricing">
       <label data-provider-search-label>Provider
-        <input type="search" data-price-search="provider" placeholder="Search providers" autocomplete="off">
+        <input type="search" data-price-search="provider" placeholder="Search providers" autocomplete="off" aria-describedby="provider-search-hint">
+        <span class="search-hint" id="provider-search-hint">Contains any name, e.g. OpenAI | Anthropic.</span>
       </label>
       <label>Model
-        <input type="search" data-price-search="model" placeholder="Search models" autocomplete="off">
+        <input type="search" data-price-search="model" placeholder="Search models" autocomplete="off" aria-describedby="model-search-hint">
+        <span class="search-hint" id="model-search-hint">Contains any name, e.g. Luna | Sonnet | Flash.</span>
       </label>
     </div>
     <span class="price-count" role="status" data-price-count>${count} ${count === 1 ? 'entry' : 'entries'}</span>
@@ -41,19 +44,31 @@ function priceSearches(report) {
 }
 
 function priceSection(report) {
-  const rows = report.prices.map(({ provider, cells }) =>
-    `<tr data-price-row="${escapeText(provider)}">${cells.map((cell, index) => index === 0
-      ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`).join('')}</tr>`).join('');
+  const rows = report.prices.map(({ provider, cells, tasks, details }, rowIndex) =>
+    `<tbody data-price-row="${escapeText(provider)}" data-model="${escapeText(report.prices[rowIndex].model || '')}"
+      data-tasks="${escapeText((tasks || []).join(','))}">
+      <tr>${cells.map((cell, index) => index === 0
+        ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`).join('')}</tr>
+      ${details ? `<tr class="model-details"><td colspan="6"><details>
+        <summary>Sources &amp; notes<span class="sr-only"> for ${escapeText(report.prices[rowIndex].model)}</span></summary>
+        <p>${details}</p></details></td></tr>` : ''}
+      </tbody>`).join('');
+  const taskFilters = report.priceGuide ? `<div class="guide-task-filters" role="group" aria-label="Filter by task">
+    ${['All tasks', 'Writing', 'Coding', 'Research', 'Data', 'Everyday use'].map((task, index) =>
+      `<button type="button" data-guide-task="${index ? escapeText(task) : ''}"
+        aria-pressed="${index === 0}">${escapeText(task)}</button>`).join('')}
+    </div><p class="note">Editorial order draws on published evaluations and model positioning. The best choice depends on your task.</p>` : '';
   return section('pricing', 'Pricing &amp; Value', `${report.priceIntro}
     <section class="pricing-table" id="full-pricing">
-      <h3>Full pricing table</h3>
+      <h3>${report.priceGuide ? 'Choose a model' : 'Full pricing table'}</h3>
+      ${taskFilters}
       ${priceSearches(report)}
       <div class="table-scroll" role="region" aria-label="Public API prices" tabindex="0">
-        <table><caption class="sr-only">Public API prices</caption><thead><tr>${report.priceColumns.map(heading =>
-          `<th scope="col">${escapeText(heading)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+        <table${report.priceGuide ? ' class="model-guide"' : ''}><caption class="sr-only">Model choices and public API prices</caption><thead><tr>${report.priceColumns.map(heading =>
+          `<th scope="col">${escapeText(heading)}</th>`).join('')}</tr></thead>${rows}</table>
       </div>
       <p class="note" data-price-empty hidden>No matching models. Try another search.</p>
-    </section>${report.priceNotes}`);
+    </section>${report.priceNotes ? `<aside class="pricing-note" aria-label="Pricing note">${report.priceNotes}</aside>` : ''}`);
 }
 
 function overviewSection(report) {
@@ -64,8 +79,9 @@ function overviewSection(report) {
       <h3>${escapeText(item.title)} ${referenceLink(issueLink(report, page, item.target), item.title)}</h3>
       <p>${item.summary}</p></li>`;
   }).join('');
-  const content = headlines ? `<ul class="front-page-headlines">${headlines}</ul>
-    <div class="front-page-note">${report.overview}${report.intro}</div>` : report.overview;
+  const content = headlines ? `<div class="issue-scope">${report.intro}</div>
+    <ul class="front-page-headlines">${headlines}</ul>
+    <div class="front-page-note">${report.overview}</div>` : report.overview;
   return section('overview', 'Overview', content);
 }
 
@@ -109,7 +125,7 @@ function newsSection(report) {
 function promptBlock(report, index, taskHeading) {
   return `<div class="workflow-prompt" id="workflow-${index + 1}">
     <div class="prompt-header">
-      <span class="navigation-label">Example prompt</span>
+      <span class="navigation-label">Prompt for this task</span>
       <button type="button" class="copy-button" data-copy="${index}" aria-describedby="${taskHeading}">Copy prompt</button>
     </div>
     <blockquote>${escapeText(report.workflows[index].prompt)}</blockquote>
@@ -156,12 +172,24 @@ function currentState(report) {
       <h3>${escapeText(area.name)}</h3>
       ${area.intro ? `<div class="area-intro">${area.intro}</div>` : ''}${taskLinks}${tasks}</section>`;
   }).join('');
-  return section('current-state', 'Current State', `${report.guideIntro}
+  return section('current-state', 'Current State', `${report.guideIntro || '<p class="section-intro">Practical workflows to use now, with examples and checks for the results.</p>'}
     <nav class="area-links" aria-labelledby="workflow-nav-label">
       <span class="navigation-label" id="workflow-nav-label">Jump to a workflow area</span>
       ${links}
     </nav>
     <div id="recommendations"><div id="workflows">${areas}</div></div>`);
+}
+
+function worthYourTimeSection(report) {
+  const groups = report.readingGroups ?? [];
+  const note = report.promptNote ? `<aside class="prompt-note"><h3>Prompt note</h3>${report.promptNote}</aside>` : '';
+  if (!groups.length) return section('worth-your-time', 'Worth Your Time', report.worthYourTime + note);
+  const items = groups.flatMap(group => group.items.map(item => ({ ...item, kind: group.name })))
+    .sort((a, b) => a.position - b.position);
+  const content = items.map(item => `<article class="reading-item"><h3>${escapeText(item.title)}
+    ${referenceLink(item.url, item.title)}</h3><p class="reading-kind">${escapeText(item.kind)}${item.credit ? ` · ${escapeText(item.credit)}` : ''}</p>
+    <p>${item.description}</p></article>`).join('');
+  return section('worth-your-time', 'Worth Your Time', content + note);
 }
 
 function issueSections(report) {
@@ -176,11 +204,11 @@ function issueSections(report) {
   if (report.sources) {
     sections.push({ id: 'sources', label: 'Sources', render: () => section('sources', 'Sources', report.sources) });
   }
-  if (report.worthYourTime) {
+  if (report.worthYourTime || report.promptNote) {
     sections.push({
       id: 'worth-your-time',
       label: 'Worth Your Time',
-      render: () => section('worth-your-time', 'Worth Your Time', report.worthYourTime),
+      render: () => worthYourTimeSection(report),
     });
   }
   return sections;
