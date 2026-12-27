@@ -367,7 +367,7 @@ def build():
 
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
-    assets = ("styles.css", "app.js", "issue.js", "report-data.js")
+    assets = ("styles.css", "app.js", "issue.js", "logo.svg", "report-data.js")
     for name in assets[:-1]:
         shutil.copyfile(ROOT / "ui" / name, output / name)
     editions = [reports[key] for key in sorted(reports, reverse=True)]

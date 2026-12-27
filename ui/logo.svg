@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88">
+  <title>Bravo AI Newsletter</title>
+  <style>
+    path { stroke: #24211d; }
+    @media (prefers-color-scheme: dark) { path { stroke: #fffdf8; } }
+  </style>
+  <g fill="none" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="round">
+    <!-- B, A and I share the same stroke and capital height. -->
+    <path d="M8 48V10H18C33 10 33 28 18 28H8M18 28C35 28 35 48 18 48H8"/>
+    <path d="M38 7V51" stroke-width="1.6"/>
+    <path d="M47 48L59 10L71 48M51 35H67M80 10V48"/>
+    <!-- Two editorial rules, with a shorter second line. -->
+    <path d="M8 62H80M8 71H69" stroke-width="2.2"/>
+  </g>
+</svg>

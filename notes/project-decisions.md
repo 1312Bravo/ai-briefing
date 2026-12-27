@@ -16,7 +16,7 @@
 - Keep agent prompts under `prompts/`, separate from connector definitions and future application code.
 - Use Python for executable project logic and JSON for configuration. Initial connectors use Python 3.11+ and the standard library.
 - Python handles public source fetching, public GitHub reads, and configuration loading. The cloud agent performs research search, GitHub writes, and scheduling through its connected tools.
-- The project is named AI Newsletter. The existing remote repository remains `1312Bravo/ai-briefing`.
+- The publication is named Bravo AI Newsletter. The existing remote repository remains `1312Bravo/ai-briefing`.
 - Store editions as Markdown in GitHub. Review drafts on `draft`, publish approved editions on `main`, and host the site with GitHub Pages. Schedule drafts Mondays at 05:30 Europe/Ljubljana. Subscriptions are deferred.
 - Reports use English. A substantial complete issue may take roughly 10–20 minutes to read. Let the material determine the length.
 - Prioritize accuracy and reliability, then usage and cost. Include reasoning effort, confidence, practical examples and meaningful changes from previous reports.

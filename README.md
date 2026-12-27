@@ -1,4 +1,4 @@
-# AI Newsletter
+# Bravo AI Newsletter
 
 An AI report covering model releases, pricing, and recommendations for coding and everyday work.
 
@@ -8,7 +8,7 @@ The ChatGPT scheduled cloud workflow has researched and written a test report to
 
 ## Public website
 
-[Open AI Newsletter](https://1312bravo.github.io/ai-briefing/). The [Pages workflow](.github/workflows/pages.yml) validates and deploys editions from `main` when reports or site files change. Drafts on `draft` remain outside the website until approved and copied to `main`.
+[Open Bravo AI Newsletter](https://1312bravo.github.io/ai-briefing/). The [Pages workflow](.github/workflows/pages.yml) validates and deploys editions from `main` when reports or site files change. Drafts on `draft` remain outside the website until approved and copied to `main`.
 
 ## Interface preview
 
