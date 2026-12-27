@@ -17,7 +17,9 @@
 - Use Python for executable project logic and JSON for configuration. Initial connectors use Python 3.11+ and the standard library.
 - Python handles public source fetching, public GitHub reads, and configuration loading. The cloud agent performs research search, GitHub writes, and scheduling through its connected tools.
 - The project is named AI Newsletter. The existing remote repository remains `1312Bravo/ai-briefing`.
-- Hosting, production publishing branch, notification channel, report cadence, and data storage design remain open decisions.
+- Subscriptions and notifications are deferred.
 - Reports use English. A substantial complete issue may take roughly 10–20 minutes to read. Let the material determine the length.
 - Prioritize accuracy and reliability, then usage and cost. Include reasoning effort, confidence, practical examples and meaningful changes from previous reports.
 - Start the report generator with GPT-6.2 Sol at Medium reasoning and Standard speed where the scheduler offers those settings. Validate quality and allowance consumption before enabling recurring reports.
+- Generate the weekly draft at 05:30 each Monday in Europe/Ljubljana, including local daylight saving changes. The news window ends on the previous complete local day.
+- Use `main` for published issues and GitHub Pages for the public site. Prepare drafts on `draft` for review. Allow on-demand editions through the connected agent using the same validation process.

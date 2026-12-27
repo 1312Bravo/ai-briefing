@@ -6,6 +6,8 @@ import re
 import shutil
 import sys
 from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -15,6 +17,8 @@ LEGACY_SECTIONS = ("Overview", "Model recommendations", "Pricing", "News", "Tool
 TASK_COLUMNS = ("Task", "Recommended model", "Effort", "Cost level", "Why this choice", "Alternative and when to switch", "Confidence")
 PRICE_COLUMNS = ("Provider", "Model", "Input", "Output", "Conditions", "Where to check access")
 LEGACY_PRICE_COLUMNS = ("Provider", "Model", "Input / output", "Where to check access")
+GUIDE_COLUMNS = ("Provider", "Model", "Best for", "Thinking / effort", "Input", "Output", "Tasks", "Order", "Details")
+GUIDE_TASKS = ("Writing", "Coding", "Research", "Data", "Everyday use")
 INLINE = re.compile(r"\[([^\[\]\n]+)\]\(([^\s()]+)\)|\*\*(.+?)\*\*|`([^`]+)`")
 
 
@@ -42,7 +46,7 @@ def inline(text):
     return "".join(parts)
 
 
-def table(lines, columns, alternate_columns=()):
+def table(lines, columns, *alternate_columns):
     start = next((i for i, line in enumerate(lines) if line.startswith("|")), None)
     if start is None:
         raise ValueError(f"missing table with columns {', '.join(columns)}")
@@ -54,7 +58,7 @@ def table(lines, columns, alternate_columns=()):
             raise ValueError("table row does not match the required columns")
         rows.append(tuple(cell.replace(r"\|", "|") for cell in cells))
         end += 1
-    if len(rows) < 3 or rows[0] not in (columns, alternate_columns) or not all(
+    if len(rows) < 3 or rows[0] not in (columns, *alternate_columns) or not all(
         re.fullmatch(r":?-{3,}:?", cell) for cell in rows[1]
     ):
         raise ValueError(f"expected a header, separator and rows for {', '.join(columns)}")
@@ -66,11 +70,40 @@ def table(lines, columns, alternate_columns=()):
 def parse_pricing(lines):
     if lines is None:
         return {"prices": []}
-    columns, rows, intro, notes = table(lines, PRICE_COLUMNS, LEGACY_PRICE_COLUMNS)
+    columns, rows, intro, notes = table(lines, PRICE_COLUMNS, LEGACY_PRICE_COLUMNS, GUIDE_COLUMNS)
+    entries = [{"provider": row[0], "cells": [inline(cell) for cell in row]} for row in rows]
+    guide = columns == GUIDE_COLUMNS
+    if guide:
+        entries = []
+        for row in rows:
+            provider, model, use, thinking, input_rate, output_rate, tasks, order, details = row
+            task_names = [name.strip() for name in tasks.split(",")]
+            if not set(task_names).issubset(GUIDE_TASKS) or not task_names:
+                raise ValueError(f"unknown guide task for {model}")
+            example = "—"
+            input_match = re.match(r"(\$|CNY )([\d.]+)", input_rate)
+            output_match = re.match(r"(\$|CNY )([\d.]+)", output_rate)
+            if input_match and output_match and input_match[1] == output_match[1]:
+                cost = Decimal(input_match[2]) + Decimal(output_match[2]) / 4
+                example = input_match[1] + str(cost.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+            entries.append({
+                "provider": provider,
+                "model": model,
+                "tasks": task_names,
+                "order": int(order),
+                "details": inline(details),
+                "cells": [inline(cell) for cell in (
+                    provider, model, use, thinking,
+                    "—" if input_rate == output_rate == "—" else f"{input_rate} in / {output_rate} out", example,
+                )],
+            })
+        entries.sort(key=lambda entry: entry["order"])
+        columns = ("Provider", "Model", "Best for", "Thinking / effort", "API rates", "Example bill")
     return {
+        "priceGuide": guide,
         "priceColumns": columns,
         "priceProviders": list(dict.fromkeys(row[0] for row in rows)),
-        "prices": [{"provider": row[0], "cells": [inline(cell) for cell in row]} for row in rows],
+        "prices": entries,
         "priceIntro": prose(intro),
         "priceNotes": prose(notes),
     }
@@ -93,6 +126,29 @@ def prose(lines):
         else:
             blocks.append(f"<p>{inline(' '.join(block.splitlines()))}</p>")
     return "".join(blocks)
+
+
+def parse_worth_your_time(lines):
+    """Group formatted recommendations while retaining older free-form sections."""
+    items = []
+    intro = []
+    pattern = re.compile(r"^- \[([^\]]+)\]\(([^\s()]+)\)\s+\*\*· (Article|Podcast|Video|Guide|Paper)\*\*\s*(.*)$")
+    for line in lines:
+        match = pattern.match(line)
+        if match:
+            title, url, kind, description = match.groups()
+            inline(f"[{title}]({url})")  # Validate the source URL.
+            credit = re.fullmatch(r"(?:by|from) (.+?)\. (.+)", description)
+            items.append({"title": title, "url": url, "position": len(items),
+                          "kind": kind, "credit": credit[1] if credit else "",
+                          "description": inline(credit[2] if credit else description)})
+        elif line.strip():
+            intro.append(line)
+    if intro or not items:
+        return {"worthYourTime": prose(lines), "readingGroups": []}
+    kinds = ("Article", "Podcast", "Video", "Guide", "Paper")
+    groups = [{"name": kind, "items": [item for item in items if item["kind"] == kind]} for kind in kinds]
+    return {"worthYourTime": prose(lines), "readingGroups": [group for group in groups if group["items"]]}
 
 
 # ----------------------------------------------------------
@@ -287,7 +343,8 @@ def parse_report(path):
         "overview": overview,
         "headlines": headlines,
         "sources": prose(sections.get("Sources", [])),
-        "worthYourTime": prose(sections.get("Worth Your Time", [])),
+        **parse_worth_your_time(sections.get("Worth Your Time", [])),
+        "promptNote": prose(sections.get("Prompt note", [])),
         **content,
     }
 
@@ -310,13 +367,21 @@ def build():
 
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
-    for name in ("index.html", "styles.css", "app.js", "issue.js"):
+    assets = ("styles.css", "app.js", "issue.js", "report-data.js")
+    for name in assets[:-1]:
         shutil.copyfile(ROOT / "ui" / name, output / name)
     editions = [reports[key] for key in sorted(reports, reverse=True)]
     data = output / "report-data.js"
     temporary = data.with_suffix(".tmp")
     temporary.write_text(f"const editions = {json.dumps(editions)};\n", encoding="utf-8")
     temporary.replace(data)
+
+    # Give changed assets new URLs so an older browser cache cannot mix builds.
+    index = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")
+    for name in assets:
+        version = sha256((output / name).read_bytes()).hexdigest()[:12]
+        index = index.replace(f'"{name}"', f'"{name}?v={version}"')
+    (output / "index.html").write_text(index, encoding="utf-8")
     print(f"Built {len(editions)} edition(s). Latest: {editions[0]['date']}.")
 
 

@@ -124,6 +124,7 @@ p { margin: 0 0 11px; }
 .front-page-headlines li { padding: 12px 0; border-top: 1px solid var(--line); }
 .front-page-headlines h3 { margin: 4px 0 6px; }
 .front-page-headlines p { margin: 0; }
+.issue-scope { color: var(--muted); font-size: .79rem; }
 .front-page-note {
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -191,6 +192,17 @@ p { margin: 0 0 11px; }
 .task-links { font-size: .85rem; margin-bottom: 14px; }
 .task-links a { padding-block: 4px; }
 .news-story + .news-story { margin-top: 18px; }
+.reading-item + .reading-item {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.reading-item { margin: 12px 0 16px; }
+.reading-item h3 { color: var(--ink); font-size: 1rem; font-weight: 500; margin-bottom: 4px; }
+.reading-item p { margin-bottom: 0; }
+.reading-item .reading-kind { color: var(--muted); font-size: .79rem; margin-bottom: 4px; }
+.prompt-note { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 16px; }
+.prompt-note { color: var(--muted); font-size: .85rem; }
 .recommendation, .workflow { margin: 0 0 18px; }
 .recommendation + .recommendation, .workflow + .workflow {
   border-top: 1px solid color-mix(in srgb, var(--line) 55%, var(--paper));
@@ -198,10 +210,13 @@ p { margin: 0 0 11px; }
   padding-top: 12px;
 }
 .byline, .note { color: var(--muted); margin-bottom: 8px; }
+.section-intro { color: var(--muted); font-size: .9rem; }
 .workflow .byline, .workflow .note { letter-spacing: normal; font-size: .85rem; }
 .workflow .byline { margin-bottom: 10px; }
 .table-scroll { overflow-x: auto; margin-bottom: 18px; }
 .pricing-table { margin: 24px 0 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.pricing-note { color: #716b63; font-size: .78rem; font-weight: 400; line-height: 1.5; }
+.pricing-note p { margin-bottom: 6px; }
 .price-controls {
   display: flex;
   flex-wrap: wrap;
@@ -218,6 +233,7 @@ p { margin: 0 0 11px; }
   margin: 12px 0 6px;
 }
 .price-searches label { color: var(--muted); font-size: .79rem; }
+.search-hint { display: block; margin-top: 5px; font-size: .75rem; }
 .price-searches input {
   display: block;
   width: 100%;
@@ -243,6 +259,15 @@ p { margin: 0 0 11px; }
 .price-option { font: inherit; font-size: .85rem; color: var(--muted); background: transparent; border: 0; text-align: left; padding: 6px 2px; cursor: pointer; }
 .price-option[aria-pressed="true"], .price-option:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 .price-searches input::placeholder { color: var(--muted); opacity: .8; }
+.guide-task-filters { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 8px; }
+.guide-task-filters button { font: inherit; font-size: .85rem; padding: 5px 0; background: transparent; border: 0; color: var(--muted); cursor: pointer; }
+.guide-task-filters button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.model-guide { min-width: 760px; font-size: .85rem; }
+.model-guide th:nth-child(3), .model-guide th:nth-child(4) { width: 23%; }
+.model-details td { padding-top: 0; }
+.model-guide tbody:has(.model-details) > tr:first-child > :is(th, td) { border-bottom: 0; }
+.model-details summary { width: fit-content; color: var(--muted); cursor: pointer; font-size: .8rem; }
+.model-details p { margin: 8px 0; }
 .pricing-table td:is(:nth-child(3), :nth-child(4)) { font-variant-numeric: tabular-nums; }
 table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.45; }
 caption { text-align: left; color: var(--muted); margin-bottom: 10px; }
@@ -296,6 +321,8 @@ thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)
   nav, .footer, .copy-button, .skip-link, .provider-filters, .provider-picker, .jump-context, .price-controls { display: none !important; }
   .provider-stories[hidden] { display: block; }
   .pricing-table tr[hidden] { display: table-row; }
+  .pricing-table tbody[hidden] { display: table-row-group; }
+  .guide-task-filters { display: none; }
   .provider-stories + .provider-stories { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
   .article-section { break-before: auto; }
   h2, h3, h4 { break-after: avoid; }

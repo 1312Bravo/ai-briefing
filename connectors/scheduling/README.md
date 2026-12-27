@@ -1,8 +1,12 @@
 # Cloud scheduling connector
 
-AI Newsletter's tested executor is ChatGPT Scheduled Tasks with connected GitHub tools. The scheduled cloud write test completed on 2026-12-22 and created `SCHEDULED-TEST.md` on the test branch. A weekly report schedule has not been agreed or created.
+AI Newsletter uses ChatGPT Scheduled Tasks with connected GitHub tools. The scheduled cloud write test completed on 2026-12-22 and created `SCHEDULED-TEST.md` on the test branch. The weekly draft schedule is Monday at 05:30 in Europe/Ljubljana.
 
 Scheduling remains a cloud agent operation. There is no Python scheduler client because these account tools are not directly callable from the project's Python process.
+
+For an extra run, ask the connected agent to run the on-demand edition workflow in `prompts/briefing.md`. It uses the same research and validation steps and prepares a draft for review. The weekly schedule remains unchanged.
+
+Use the latest published issue on `main` as the comparison baseline. Use the current editorial prompts on `draft` and save the new issue on that branch. Publish approved issues to `main` after review.
 
 ## Task preparation
 

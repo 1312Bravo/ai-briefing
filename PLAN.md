@@ -26,8 +26,10 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [x] Agree on Python and implement the first executable connector operations.
 - [x] Define the dated Markdown format and load the newest valid issue in the site.
 - [ ] Verify which model and reasoning settings the cloud scheduler exposes and check allowance consumption on a representative run.
-- [ ] Choose storage, publishing destination, and hosting.
-- [ ] Agree on report cadence and notification preferences before scheduling recurring work.
+- [x] Choose GitHub `draft` for review, `main` for approved editions, and GitHub Pages for the public site.
+- [x] Choose weekly Monday draft runs at 05:30 Europe/Ljubljana. Subscriptions are deferred.
+- [ ] Enable and verify the weekly cloud draft run.
+- [ ] Configure GitHub Pages for approved editions from `main`.
 - [x] Refine the interface preview following the agreed visual direction.
 
 ## Newsletter interface
@@ -51,7 +53,7 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - **Pricing & Value** has its own issue page. Give readers comparable example costs and plan-access notes, then offer a filterable provider table with separate input and output rates.
 - [x] Update the Markdown format, editorial prompts, and pilot preview. Keep the older report format readable in the archive.
 - [x] Align the editorial prompts on relevance, dated coverage, cross-provider pricing, and evidence for recommendations.
-- [ ] Review a draft trial issue using the revised prompts.
+- [x] Review and revise the December 27 rehearsal against the December 22 published pilot.
 
 ## Scope note
 

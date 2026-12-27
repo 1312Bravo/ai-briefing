@@ -62,16 +62,26 @@ function renderArchive() {
   document.title = 'Archive · AI Newsletter';
 }
 
+function priceSearchTerms(query) {
+  return query.toLowerCase().split(/\||\s+or\s+/i)
+    .map(term => term.trim().replace(/^["“](.*)["”]$/, '$1').trim())
+    .filter(Boolean);
+}
+
 function updatePriceFilters(table) {
   const rows = [...table.querySelectorAll('[data-price-row]')];
-  const selectedProvider = table.dataset.selectedProvider || '';
-  const providerQuery = table.querySelector('[data-price-search="provider"]').value.trim().toLowerCase();
-  const modelQuery = table.querySelector('[data-price-search="model"]').value.trim().toLowerCase();
+  const selectedProviders = JSON.parse(table.dataset.selectedProviders || '[]');
+  const providerTerms = priceSearchTerms(table.querySelector('[data-price-search="provider"]').value);
+  const modelTerms = priceSearchTerms(table.querySelector('[data-price-search="model"]').value);
+  const task = table.dataset.selectedTask || '';
   let count = 0;
   for (const row of rows) {
-    row.hidden = Boolean((selectedProvider && row.dataset.priceRow !== selectedProvider)
-      || !row.dataset.priceRow.toLowerCase().includes(providerQuery)
-      || !row.cells[1].textContent.toLowerCase().includes(modelQuery));
+    row.hidden = Boolean((selectedProviders.length && !selectedProviders.includes(row.dataset.priceRow))
+      || (providerTerms.length > 0 && !providerTerms.some(term =>
+        row.dataset.priceRow.toLowerCase().includes(term)))
+      || (modelTerms.length > 0 && !modelTerms.some(term =>
+        (row.dataset.model || row.querySelector('tr').cells[1].textContent).toLowerCase().includes(term)))
+      || (task && !row.dataset.tasks.split(',').includes(task)));
     if (!row.hidden) count += 1;
   }
   table.querySelector('[data-price-count]').textContent = `${count} ${count === 1 ? 'entry' : 'entries'}`;
@@ -81,33 +91,44 @@ function updatePriceFilters(table) {
 main.addEventListener('input', event => {
   if (event.target.matches('[data-price-search]')) {
     const table = event.target.closest('.pricing-table');
-    if (event.target.dataset.priceSearch === 'provider' && table.dataset.selectedProvider) {
-      table.dataset.selectedProvider = '';
-      table.querySelector('[data-price-selection]').textContent = 'All providers';
-      for (const option of table.querySelectorAll('[data-price-provider]')) {
-        option.setAttribute('aria-pressed', String(option.dataset.priceProvider === ''));
-      }
-    }
     updatePriceFilters(table);
   }
 });
 
+function selectPriceProvider(table, provider, remove = false) {
+  const selected = new Set(JSON.parse(table.dataset.selectedProviders || '[]'));
+  if (!provider) selected.clear();
+  else if (remove) selected.delete(provider);
+  else selected.add(provider);
+  table.dataset.selectedProviders = JSON.stringify([...selected]);
+  for (const option of table.querySelectorAll('[data-price-provider]')) {
+    const name = option.dataset.priceProvider;
+    option.setAttribute('aria-pressed', String(name ? selected.has(name) : selected.size === 0));
+  }
+  table.querySelector('[data-price-selection]').textContent = [...selected].join(' · ') || 'All providers';
+  table.querySelector('[data-provider-search-label]').hidden = selected.size > 0;
+  table.querySelector('[data-price-search="provider"]').value = '';
+  updatePriceFilters(table);
+}
+
 main.addEventListener('click', async event => {
   const announcement = document.querySelector('#announcement');
+  const taskButton = event.target.closest('[data-guide-task]');
+  if (taskButton) {
+    const table = taskButton.closest('.pricing-table');
+    table.dataset.selectedTask = taskButton.dataset.guideTask;
+    for (const option of table.querySelectorAll('[data-guide-task]')) {
+      option.setAttribute('aria-pressed', String(option === taskButton));
+    }
+    updatePriceFilters(table);
+    return;
+  }
   const priceProvider = event.target.closest('[data-price-provider]');
   if (priceProvider) {
     const table = priceProvider.closest('.pricing-table');
-    table.dataset.selectedProvider = priceProvider.dataset.priceProvider;
-    for (const option of table.querySelectorAll('[data-price-provider]')) {
-      option.setAttribute('aria-pressed', String(option === priceProvider));
-    }
-    table.querySelector('[data-price-selection]').textContent = priceProvider.dataset.priceProvider || 'All providers';
-    table.querySelector('[data-price-search="provider"]').value = '';
-    table.querySelector('[data-provider-search-label]').hidden = Boolean(priceProvider.dataset.priceProvider);
-    updatePriceFilters(table);
-    const menu = priceProvider.closest('.price-menu');
-    menu.open = false;
-    menu.querySelector('summary').focus();
+    if (event.detail > 1) return;
+    const selected = priceProvider.getAttribute('aria-pressed') === 'true';
+    selectPriceProvider(table, priceProvider.dataset.priceProvider, selected);
     return;
   }
   const provider = event.target.closest('[data-provider]');
@@ -126,6 +147,11 @@ main.addEventListener('click', async event => {
     announcement.textContent = 'Copy unavailable. Select the prompt text to copy it.';
     button.textContent = 'Select text to copy';
   }
+});
+
+main.addEventListener('dblclick', event => {
+  const option = event.target.closest('[data-price-provider]');
+  if (option) selectPriceProvider(option.closest('.pricing-table'), option.dataset.priceProvider, true);
 });
 
 
