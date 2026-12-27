@@ -26,8 +26,8 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [x] Agree on Python and implement the first executable connector operations.
 - [x] Define the dated Markdown format and load the newest valid issue in the site.
 - [ ] Verify which model and reasoning settings the cloud scheduler exposes and check allowance consumption on a representative run.
-- [ ] Choose storage, publishing destination, and hosting.
-- [ ] Agree on report cadence and notification preferences before scheduling recurring work.
+- [x] Use `draft` for review, `main` for approved editions, and GitHub Pages for hosting.
+- [x] Schedule weekly drafts for Monday 05:30 Europe/Ljubljana. Subscriptions are deferred.
 - [x] Refine the interface preview following the agreed visual direction.
 
 ## Newsletter interface

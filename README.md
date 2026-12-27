@@ -4,7 +4,11 @@ An AI report covering model releases, pricing, and recommendations for coding an
 
 ## Project status
 
-The ChatGPT scheduled cloud workflow has researched and written a test report to GitHub. Each newspaper-style issue leads with What's New by provider and follows with a Current State guide organized by area of work. Production report generation and publishing are being designed collaboratively.
+The ChatGPT scheduled cloud workflow has researched and written a test report to GitHub. Each newspaper-style issue leads with What's New by provider and follows with a Current State guide organized by area of work. Weekly drafts are prepared on `draft` for review. Approved editions on `main` are published through GitHub Pages.
+
+## Public website
+
+[Open AI Newsletter](https://1312bravo.github.io/ai-briefing/). The [Pages workflow](.github/workflows/pages.yml) validates and deploys editions from `main` when reports or site files change. Drafts on `draft` remain outside the website until approved and copied to `main`.
 
 ## Interface preview
 
@@ -28,4 +32,4 @@ Edit `ui/styles.css` for appearance and `ui/app.js` for reading interactions. Th
 - [Project decisions](notes/project-decisions.md) records agreed direction and open architecture choices.
 - [Working plan](PLAN.md) tracks the next steps.
 
-Backend logic uses Python, with JSON for settings. Python connectors support public GitHub reads and source fetching. The scheduled cloud agent handles search, GitHub writes, and scheduling through its connected tools. Deployment and recurring generation are pending.
+Backend logic uses Python, with JSON for settings. Python connectors support public GitHub reads and source fetching. The scheduled cloud agent handles search, GitHub writes, and scheduling through its connected tools. Weekly draft generation is scheduled for Mondays at 05:30 Europe/Ljubljana.
