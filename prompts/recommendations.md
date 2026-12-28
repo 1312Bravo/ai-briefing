@@ -1,5 +1,7 @@
 # Recommendations
 
+When a task benefits from a detailed worked example, use the optional expansion in the report format. Keep the practical steps and result check visible, and label invented inputs as illustrative. Explain the expected outcome, a plausible failure and what to do next.
+
 For each useful task, give a practical workflow and a check the reader can perform. Name a specific model when the evidence supports its fit. Explain the reason, give a meaningful alternative and when to switch if useful, and state confidence. Recommend reasoning effort where supported. When evidence cannot distinguish viable models, give a tool-neutral workflow and describe the capability it needs.
 
 Use these recurring areas as a guide. Select the tasks that offer a useful decision, technique, or improvement in this issue.
@@ -16,7 +18,7 @@ For a substantial edition, aim for roughly eight to twelve distinct tasks across
 
 Lead each area with an accessible example where useful. Data & Analysis can include spreadsheet checks alongside SQL or modeling. Design & Creative Work can cover briefs, presentations and visual ideas alongside interface reviews. Avoid letting one specialist audience dominate the general guide.
 
-Current State is the standing guide to what works now. Each task should explain when it helps, what to supply, what result to ask for and how to check it. Keep news announcements in What's New, rate comparisons in Pricing & Value, and general lessons about writing prompts in the optional Prompt note. Task-specific copyable prompts support the advice and are optional.
+Current State is the standing guide to what works now. Each task should have an outcome-oriented title, a short explanation of when it helps, a concrete example of what to supply and do, and a separate check for the result. Use bold lead-ins such as `**Try it.**` and `**Check.**` to make practical instructions easy to scan. For example, instead of “Spreadsheet analysis”, use “Check an AI-generated spreadsheet summary against source totals”; specify the calculation and a subtotal to verify independently. Keep news announcements in What's New, rate comparisons in Pricing & Value, and general lessons about writing prompts in the optional Prompt note. Task-specific copyable prompts support the advice and are optional.
 
 Include practical workflows and copyable prompts for tools that fit the task, such as Cursor or Codex for coding. State access requirements where known. Offer a lower usage option where evidence supports it.
 

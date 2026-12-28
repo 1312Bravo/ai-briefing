@@ -1,14 +1,22 @@
 # Validation
 
+Review longer Read more sections for a distinct purpose, logical progression and useful detail throughout. Check examples and calculations, and remove repetition. Length alone is no reason to truncate a useful expansion.
+
+For optional article expansions, confirm the visible article remains useful without opening them. Keep essential access limits, workflow steps, checks, model details and task prompts visible. Verify supporting claims and illustrative calculations, and check that each disclosure belongs to the correct story or task. Omit empty or repetitive expansions.
+
 Before publishing, check that dates, model versions, prices, units, availability and links match the cited sources. Check that benchmarks identify the task and source and that recommendations are clearly identified as judgments.
 
 Check that links appear near the references they support and lead directly to relevant pages. Where a passage has several links, check that each one adds useful evidence or context.
 
 Check that each Worth Your Time pick points to the specific piece and explains what a reader will get out of it. Verify the title, format, creator and any stated access requirements.
 
+Check that descriptions explain the topic, argument or approach and a concrete takeaway using material the researcher actually inspected. Verify attribution and any claimed findings, methods or reader benefits against the piece. Replace generic endorsements with supported detail, and flag descriptions inferred only from titles or snippets. Keep paragraph length flexible and preserve the report's single-line bullet format.
+
+Review news selection against the research prompt's priorities. Main providers receive extra attention, while reader relevance determines placement and depth. Check that minor announcements do not crowd out more consequential developments and that pricing coverage remains broad.
+
 Review placement and coverage across the issue. Current State should contain useful advice that stands on its own, with optional prompts tied to the task. Avoid repeating a general prompting lesson in each workflow. Check for a useful mix of everyday and specialist tasks, and varied reading or viewing suggestions. Add examples only when they address a distinct need. Preserve the editorial order of curated picks.
 
-Check that the overview agrees with the deeper sections. Verify that changes are compared with the actual previous report when available. Keep unknown prices and access limits explicit. Confirm that examples fit the reader's tools.
+Check that the overview starts with the most useful summary and takeaways before the linked headlines, and agrees with the deeper sections. Review the H1 and story/task titles: each must accurately describe the concrete change or useful outcome without unsupported claims or clickbait. Check whether news explains the practical consequence and whether each workflow separates the example from the result check. Remove repeated or filler explanations and keep short paragraphs readable on narrow screens. Verify that changes are compared with the actual previous report when available. Keep unknown prices and access limits explicit. Confirm that examples fit the reader's tools.
 
 Check summary ranges against the exact selection they describe. Distinguish highlighted cost examples from the full table's range. Keep unavailable or incomparable rates out of example-bill calculations.
 
