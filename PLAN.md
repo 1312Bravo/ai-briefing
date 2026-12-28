@@ -31,6 +31,27 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [ ] Enable and verify the weekly cloud draft run.
 - [x] Refine the interface preview following the agreed visual direction.
 
+## Editorial skills
+
+- [x] Add reusable research, model analysis, workflow advice, writing, editorial style and fact-checking skills under `.agents/skills/`.
+- [x] Connect the skills through `prompts/briefing.md` and document local and cloud usage.
+- [x] Validate skill metadata, reference links and workflow handoffs.
+- [x] Review role boundaries and add an editor-in-chief skill for commissioning, coordination and final editorial review.
+- [x] Strengthen specialist handoffs, revision handling and evidence checks, then validate all seven skills and 43 local reference links.
+- [x] Add six native Codex agent definitions linked to the specialist skills, with editor-in-chief in the main thread.
+- [x] Connect agent dispatch, handoffs and revision routing in repository instructions and document usage.
+- [x] Validate six TOML definitions, seven skills and 51 local links. Smoke-test a fresh fact-checker handoff through the general-subagent fallback using fictional evidence.
+- [ ] Confirm native custom-agent discovery in a fresh Codex session.
+- [ ] Run a trial edition and compare accuracy, coverage and readability with the existing workflow.
+- [ ] Verify skill loading in the scheduled cloud environment before relying on automatic discovery.
+
+## Newspaper design and editorial structure
+
+- [x] Add an on-demand newspaper designer skill and Codex agent grounded in the existing minimalist design.
+- [x] Clarify per-edition section balance, article depth and headline responsibilities in the existing editorial skills.
+- [x] Document when design work runs and the discussion required before substantial visual changes.
+- [x] Validate eight skills, seven agent definitions and 61 local links. Smoke-test the designer's scope and style preservation through a general subagent following its saved definition, with code inspection only.
+
 ## Newsletter interface
 
 - [x] Present each dated report as a newspaper-style issue with a separate page for each major section.

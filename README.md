@@ -25,6 +25,54 @@ Keep dated editions in `reports/` using the [report format](prompts/report.md). 
 
 Edit `ui/styles.css` for appearance and `ui/app.js` for reading interactions. The static build uses the Python standard library. The current content is the December 22 pilot.
 
+## Editorial skills
+
+The production workflow in [the briefing](prompts/briefing.md#skill-workflow) uses the main Codex agent as editor-in-chief, supervising six regular editorial agents and one designer used when needed. Each specialist follows one primary skill and its linked editorial references.
+
+| Newspaper role | Codex agent | Primary skill |
+| --- | --- | --- |
+| Editor-in-chief | Main thread | [editor-in-chief](.agents/skills/editor-in-chief/SKILL.md) |
+| Research reporter | [research_reporter](.codex/agents/research_reporter.toml) | [ai-research](.agents/skills/ai-research/SKILL.md) |
+| Models and pricing analyst | [model_analyst](.codex/agents/model_analyst.toml) | [model-analysis](.agents/skills/model-analysis/SKILL.md) |
+| Service journalist | [workflow_advisor](.codex/agents/workflow_advisor.toml) | [workflow-advice](.agents/skills/workflow-advice/SKILL.md) |
+| Staff writer | [staff_writer](.codex/agents/staff_writer.toml) | [newsletter-writing](.agents/skills/newsletter-writing/SKILL.md) |
+| Copy editor | [copy_editor](.codex/agents/copy_editor.toml) | [editorial-style](.agents/skills/editorial-style/SKILL.md) |
+| Fact checker | [fact_checker](.codex/agents/fact_checker.toml) | [fact-checking](.agents/skills/fact-checking/SKILL.md) |
+| Newspaper designer, when needed | [newspaper_designer](.codex/agents/newspaper_designer.toml) | [newspaper-design](.agents/skills/newspaper-design/SKILL.md) |
+
+Agent definitions live in `.codex/agents/`, Codex's project discovery directory. Skills live in `.agents/skills/`. The definitions contain the assignment boundaries and instructions to read each primary skill. They inherit the parent's model, reasoning settings, tools and permissions. No model or permission overrides are configured. See the [official custom-agent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents) for the file format.
+
+In a Codex session that discovers repository skills, invoke a focused skill by name, for example `$editorial-style`, and identify the draft to edit. For a full issue, invoke `$editor-in-chief` or ask the agent to follow `prompts/briefing.md` with the desired coverage window and draft destination. If newly added skills are absent from the session's skill list, open a fresh session or explicitly ask the agent to read the relevant `SKILL.md`.
+
+The editor-in-chief keeps an issue brief, selects stories after research and routes revisions to the relevant desk. The usual sequence is research, commissioning, analysis, workflow advice, writing, copy editing and fact checking, followed by final editorial review. A failed check sends affected material back for correction and rechecking. Human approval governs publication. Review performed by the same agent is described as self-review.
+
+For every edition, the editor-in-chief sets section balance and assigns story treatments such as lead, standard article or brief update. The writer follows that guidance, and the copy editor refines titles and prose. Length guidance stays flexible so major developments receive useful depth and minor updates stay concise.
+
+The newspaper designer maintains the reusable template and visual system. Commission it for requested improvements or specific layout problems. Routine issues reuse the established design. Its starting point is the current minimalist newspaper appearance, with warm paper, dark ink, Segoe UI, thin rules and restrained navigation. Small refinements can proceed within an implementation assignment. Substantial changes to the brand, typography, palette, navigation or reading layout are discussed with the user before implementation.
+
+For example, ask Codex to run the following task from this repository.
+
+```text
+Use the newspaper team to prepare a draft edition. Follow prompts/briefing.md,
+delegate the specialist work, and return the draft Markdown and review note.
+```
+
+The main thread delegates bounded tasks and collects results. Specialists return handoffs by default, and the main thread integrates the shared draft. Independent assignments may run in parallel within the current session's limits. Final fact checking uses a fresh agent context when available. Skills remain available for focused work without running the complete team.
+
+For a design review, ask for a focused assignment such as the following.
+
+```text
+Have newspaper_designer review headline spacing and pricing-table readability.
+Follow the current newspaper style and return findings and proposed refinements.
+Discuss substantial visual changes with me before implementing them.
+```
+
+If the current session does not expose newly added custom agents, use a fresh Codex session to load the project definitions. The team instructions also support a fallback in which general subagents explicitly read the matching TOML instructions and skill. Report the actual execution mode. If subagents are unavailable, use sequential execution and disclose self-review. Instructions limiting file edits describe agent behavior and do not create a separate sandbox.
+
+Skills depend on linked prompts and connector guides in this repository. Keep those references available alongside them. The prompts remain the shared editorial rules and report schema. Skills define each stage's inputs, work and handoff.
+
+For scheduled cloud runs, the task must explicitly read the briefing and skill files from the branch containing them when automatic discovery is unavailable. Verify that access in a trial run. Adding these files does not update an existing schedule or configure separate agents. Draft review and publication approval follow the existing workflow.
+
 ## Project map
 
 - [Connectors](connectors/README.md) defines GitHub, research, and scheduling operations for the cloud agent.

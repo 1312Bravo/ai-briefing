@@ -1,5 +1,7 @@
 # UI style
 
+- Improve the established minimalist newspaper design through the newspaper-design skill and newspaper_designer agent when needed. Reuse the shared template across editions. The editor-in-chief owns section balance and article depth, and the copy editor owns headline wording. Discuss substantial changes to the visual identity, typography, palette, navigation or reading layout with the user before implementing them.
+
 - Brand the publication as Bravo AI Newsletter. Use a regular-weight wordmark with a matching B | AI logo and two thin rules beneath it, with the second rule shorter. Use the same SVG mark as the browser icon.
 
 - Give each major section its own newspaper-style page with a shared masthead, issue date, and section navigation.
@@ -21,5 +23,3 @@
 - Use direct links from the front-page headlines to stories and tasks in the dated edition. Keep the provider filter layout responsive at all widths, and provide task jump links in longer workflow areas.
 - Support narrow screens, keyboard navigation and print layouts. On touch screens, horizontal swipes over article content navigate adjacent issue sections; preserve horizontal table scrolling and interactive controls.
 - Show an estimated reading time for the current page. Around 10–20 minutes for a substantial complete edition is a guide, without a required length.
-
-- Brand the publication as Bravo AI Newsletter. Use a regular-weight wordmark with a matching B | AI logo and two thin rules beneath it, with the second rule shorter. Use the same SVG mark as the browser icon.
