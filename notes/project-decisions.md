@@ -1,5 +1,16 @@
 # Project decisions
 
+- Keep useful news explanations and workflow steps visible, with optional inline expansions for deeper background and worked examples. Store supporting content beneath an H5 Read more or Worked example marker at the end of the relevant article. Preserve older issue formats and dated anchors. Print includes supporting content and restores the reader's disclosure choices afterward.
+
+- Give OpenAI, Anthropic and Google extra research attention for everyday and coding use. Reader relevance, practical availability, novelty and evidence determine news selection, order and depth. Other providers can lead when warranted. Avoid provider quotas and preserve broad pricing coverage.
+- Worth Your Time entries use short descriptive paragraphs, usually three or four purposeful sentences on the topic, argument or approach and a concrete takeaway. Base them on inspected content, attribute claims and disclose access limits. Preserve the existing single-line Markdown bullet format.
+
+- Use eight newspaper team skills under `.agents/skills/`. The editor-in-chief owns commissioning, priorities, section balance, intended article depth, assignments, revision routing and final editorial review. Six regular specialist skills cover research, model analysis, workflow advice, writing, copy editing and fact checking. The newspaper-design skill maintains the reusable visual system when needed. Keep `prompts/briefing.md` as the production entry point and existing prompts as shared editorial references.
+- Run Codex newsletter production with the main thread as editor-in-chief and seven project agent definitions under `.codex/agents/`. Use six for regular editorial work and commission the newspaper designer for requested improvements or concrete layout problems. Each specialist follows one primary skill. Inherit model, reasoning, tools and permissions from the parent. Keep editorial output in returned handoffs unless specific output files are assigned, and let the main thread integrate the shared draft. Respect runtime concurrency limits and dependencies between assignments.
+- Use fresh contexts for final fact checking when supported. If named agents have not loaded, general subagents can explicitly follow their definitions. Report that fallback and any sequential self-review. Scheduled cloud delegation remains unverified.
+- Keep factual findings traceable through revisions. Final editorial review resolves material findings using corrections, qualification or omission and reports remaining limitations. Human approval governs publication. Describe review by the same agent as self-review.
+- Editorial styling applies to issue content. The editor-in-chief gives flexible length guidance, the writer follows the story treatment and the copy editor owns headline wording. Newspaper design follows `notes/ui-style.md` and improves the existing minimalist style. Discuss substantial visual changes with the user before implementation. Routine editions reuse the shared template. Verify explicit skill-file access in the scheduled cloud environment before depending on automatic discovery.
+
 - Keep dated Markdown reports in GitHub as the source for the site. The build uses the newest structurally valid report and keeps previous valid editions in Archive.
 - Group the issue into an overview, What's New by provider, and Current State by area of work. Include practical tasks such as planning, programming, analysis, modeling and design when relevant.
 - Use a standing cross-provider pricing reference with representative models, dated source links, and a short comparison when it helps readers choose.
@@ -12,6 +23,7 @@
 
 - Build collaboratively and discuss major architecture, storage, deployment, billing, and AI behavior choices before implementation.
 - Use `ui/` for the interface, `core/` for shared logic, and `connectors/` for external integrations as needed.
+- Keep report parsing and validation in `core/report_parser.py` and static-site orchestration in `core/build_site.py`. Local previews skip invalid editions; publication uses the same loader in strict mode and rejects invalid dated reports before writing output. Keep shared frontend helpers in `ui/shared.js`, followed by the renderer and application as deferred scripts. Use standard-library Python tests and Node's built-in test runner without adding application dependencies.
 - Use the tested ChatGPT scheduled cloud workflow with connected GitHub tools and account allowance. No separately billed AI API integration is planned.
 - Keep agent prompts under `prompts/`, separate from connector definitions and future application code.
 - Use Python for executable project logic and JSON for configuration. Initial connectors use Python 3.11+ and the standard library.

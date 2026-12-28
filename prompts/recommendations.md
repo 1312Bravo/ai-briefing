@@ -1,5 +1,7 @@
 # Recommendations
 
+When a task benefits from a detailed worked example, use the optional expansion in the report format. Keep the practical steps and result check visible, and label invented inputs as illustrative. Explain the expected outcome, a plausible failure and what to do next.
+
 For each useful task, give a practical workflow and a check the reader can perform. Name a specific model when the evidence supports its fit. Explain the reason, give a meaningful alternative and when to switch if useful, and state confidence. Recommend reasoning effort where supported. When evidence cannot distinguish viable models, give a tool-neutral workflow and describe the capability it needs.
 
 Use these recurring areas as a guide. Select the tasks that offer a useful decision, technique, or improvement in this issue.

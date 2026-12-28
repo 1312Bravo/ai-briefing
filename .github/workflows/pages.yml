@@ -7,6 +7,8 @@ on:
       - 'reports/**'
       - 'core/**'
       - 'ui/**'
+      - 'tests/**'
+      - 'connectors/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -29,22 +31,17 @@ jobs:
         with:
           python-version: '3.12'
       - uses: actions/configure-pages@v5
-      - name: Validate published editions
-        run: |
-          python - <<'PY'
-          import re
-          from pathlib import Path
-          from core.build_site import parse_report
-
-          reports = [path for path in Path('reports').glob('*.md')
-                     if re.fullmatch(r'(?:pilot-)?\d{4}-\d{2}-\d{2}', path.stem)]
-          if not reports:
-              raise SystemExit('No published editions found')
-          for path in reports:
-              parse_report(path)
-          PY
-      - name: Build newsletter
-        run: python -m core.build_site
+      - name: Test Python code
+        run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test issue rendering
+        run: node --test tests/test_ui.cjs
+      - name: Check application syntax
+        run: node --check ui/app.js
+      - name: Validate and build newsletter
+        run: python -m core.build_site --strict
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

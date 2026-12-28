@@ -31,6 +31,56 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [ ] Enable and verify the weekly cloud draft run.
 - [x] Refine the interface preview following the agreed visual direction.
 
+## Editorial skills
+
+- [x] Add reusable research, model analysis, workflow advice, writing, editorial style and fact-checking skills under `.agents/skills/`.
+- [x] Connect the skills through `prompts/briefing.md` and document local and cloud usage.
+- [x] Validate skill metadata, reference links and workflow handoffs.
+- [x] Review role boundaries and add an editor-in-chief skill for commissioning, coordination and final editorial review.
+- [x] Strengthen specialist handoffs, revision handling and evidence checks, then validate all seven skills and 43 local reference links.
+- [x] Add six native Codex agent definitions linked to the specialist skills, with editor-in-chief in the main thread.
+- [x] Connect agent dispatch, handoffs and revision routing in repository instructions and document usage.
+- [x] Validate six TOML definitions, seven skills and 51 local links. Smoke-test a fresh fact-checker handoff through the general-subagent fallback using fictional evidence.
+- [ ] Confirm native custom-agent discovery in a fresh Codex session.
+- [ ] Run a trial edition and compare accuracy, coverage and readability with the existing workflow.
+- [ ] Verify skill loading in the scheduled cloud environment before relying on automatic discovery.
+
+## Newspaper design and editorial structure
+
+- [x] Add an on-demand newspaper designer skill and Codex agent grounded in the existing minimalist design.
+- [x] Clarify per-edition section balance, article depth and headline responsibilities in the existing editorial skills.
+- [x] Document when design work runs and the discussion required before substantial visual changes.
+- [x] Validate eight skills, seven agent definitions and 61 local links. Smoke-test the designer's scope and style preservation through a general subagent following its saved definition, with code inspection only.
+
+## Designer review and refinements
+
+- [x] Review the existing source with the newspaper designer. Browser inspection exposed an older served build that does not match the workspace assets.
+- [x] Refine focus indicators, model-guide minimum width, workflow subtitle weight and numeric pricing columns. Record reusable decisions in `notes/ui-style.md`.
+- [x] Pass 27 Python tests, four JavaScript tests and the strict build for both editions.
+- [x] Restore current-build browser access through the host preview at port 8768. Confirm the revised Overview and Worth Your Time presentation on desktop and a 390px viewport during the second editorial pass.
+- [ ] Complete remaining pricing, archived-page and print checks, including table fit, keyboard focus, long selections and print clipping.
+
+## Second editorial refinement
+
+- [x] Review the current issue with the copy editor and inspect the live reading layout using the designer's recommendations.
+- [x] Apply six wording edits and refine Worth Your Time title hierarchy, preserving source links, navigation targets, pricing rows and visual identity.
+- [x] Pass 27 Python tests, four JavaScript tests and the strict build. Verify the revised Overview and Worth Your Time on desktop and a 390px viewport, then restore the normal viewport.
+
+## Filter presentation
+
+- [x] Simplify provider choices into wrapping plain names, quiet group labels, fewer rules and one shared search hint.
+- [x] Verify desktop and 390px presentation, multi-selection and removal, provider-search hiding, model alternatives and task filtering. Pass four JavaScript tests, syntax checks and the strict build.
+- [x] Flatten the provider selector into one alphabetical index with an inline All providers reset. Verify multi-selection/reset in pricing and news, desktop and 390px presentation, four UI tests and the strict build.
+
+## Editorial priorities and UI cleanup
+
+- [x] Update five editorial skills and shared prompts for main-provider research attention with relevance determining publication and depth.
+- [x] Require informative Worth Your Time paragraphs grounded in inspected material and preserve the renderer's bullet format.
+- [x] Remove search borders and focus boxes, use an underlined label for keyboard focus, and remove the news provider-coverage explanation. Verify the live controls, eight skills, UI tests and strict build.
+- [x] Agree on useful visible articles with optional inline background for news and worked examples for workflows.
+- [x] Add optional H5 report markers, validated parsing, accessible inline disclosures and print handling while preserving older issues.
+- [x] Add comparison methodology to the lead Codex story and an illustrative spreadsheet reconciliation example. Pass 34 Python tests, six UI tests and the strict build. Verify news keyboard expansion and mobile worked-example rendering. Print opening/restoration is tested automatically, with visual print layout still pending.
+
 ## Newsletter interface
 
 - [x] Present each dated report as a newspaper-style issue with a separate page for each major section.
@@ -53,6 +103,18 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [x] Update the Markdown format, editorial prompts, and pilot preview. Keep the older report format readable in the archive.
 - [x] Align the editorial prompts on relevance, dated coverage, cross-provider pricing, and evidence for recommendations.
 - [x] Review and revise the December 27 rehearsal against the December 22 published pilot.
+
+## Code maintenance
+
+Goal: make future changes easier while preserving report formats, site output and the existing interface.
+
+- [x] Fix malformed pricing rates and add parser and build regression coverage.
+- [x] Separate report parsing from build orchestration and share strict validation with publishing.
+- [x] Move frontend formatting and link helpers out of the application entry point.
+- [x] Refresh contributor instructions and stale status notes.
+- [x] Run tests, compare existing edition data and rendering, and review the final diff.
+
+Validation: 27 Python tests and four JavaScript tests pass, along with the strict build and application syntax checks. Both existing editions produce byte-identical data; all 20 section renders, including archive variants, match the original output. No runtime dependencies or visual changes were added. Broader product and architecture decisions remain in the sections above.
 
 ## Scope note
 

@@ -8,6 +8,18 @@ Follow the research, comparison, recommendation, report and validation prompts i
 
 For a trial or any run without an authorized publishing destination, return the issue as draft Markdown in the task response or use an explicitly requested draft destination. Include a short review note outside the issue with the coverage window, any important gaps, and the result of the format check when available. Preserve the previous report if validation fails and report access limitations clearly.
 
+## Skill workflow
+
+For a complete issue, use [editor-in-chief](../.agents/skills/editor-in-chief/SKILL.md) to commission the edition, coordinate the specialist desks, resolve review findings and deliver the draft for human approval. That skill owns the production sequence and routes to research, model analysis, workflow advice, writing, copy editing and fact checking.
+
+The editor-in-chief also sets section balance and intended story depth for each edition. Use [newspaper design](../.agents/skills/newspaper-design/SKILL.md) when visual improvements are requested or a concrete layout problem needs attention. Routine editions reuse the existing template. Preserve the established minimalist newspaper style and discuss substantial visual changes with the user before implementation.
+
+In Codex, follow the [newspaper team instructions](../AGENTS.md#newspaper-team-in-codex) to delegate through `.codex/agents/`. For a focused request, use the relevant specialist and make remaining work explicit. Where delegation is unavailable, one agent can perform the stages sequentially and disclose self-review. Resolve relative links from the file containing them, and retain evidence and handoffs in the working context unless saved artifacts are requested. Keep private information out of saved material.
+
+In a cloud run without automatic discovery, explicitly fetch these skills and their relevant linked repository references from the intended branch through the available GitHub tools. If a skill is inaccessible, use the existing prompts as a fallback and disclose the limitation in the review note. Do not claim a skill or executable check ran when it was unavailable.
+
+Prepare a validated draft at the authorized destination, or return draft Markdown as described above. Publishing to `main` requires the existing approval process. Read saved content back after a requested write and review any substantive differences.
+
 ## On-demand editions
 
 When the user requests an extra edition, run the same research and validation workflow immediately. Use the user's topic and coverage window when provided. Otherwise cover developments since the last published edition's coverage end through the last complete local day. For breaking news, include the requested event through the current time and label the cutoff. Check existing drafts and published issues first.
