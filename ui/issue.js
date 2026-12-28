@@ -6,18 +6,18 @@ function referenceLink(href, label) {
   return `<a class="reference-link" href="${escapeText(href)}" aria-label="${escapeText(label)}">[link]</a>`;
 }
 
-function priceProviderFilters(report) {
+function providerFilterMenu(names) {
   const mainProviders = ['Alibaba Cloud', 'Anthropic', 'DeepSeek', 'Google', 'Meta', 'Mistral', 'OpenAI', 'xAI'];
-  const providers = [...report.priceProviders].sort((a, b) => a.localeCompare(b, 'en'));
-  const button = name => `<button type="button" class="price-option" data-price-provider="${escapeText(name)}"
+  const providers = [...names].sort((a, b) => a.localeCompare(b, 'en'));
+  const button = name => `<button type="button" class="filter-option" data-provider-option="${escapeText(name)}"
     aria-pressed="${name === ''}">${escapeText(name || 'All providers')}</button>`;
-  const group = (title, names, open) => names.length ? `<details class="price-group"${open ? ' open' : ''}>
-    <summary>${title}</summary><div class="price-options">${names.map(button).join('')}</div>
+  const group = (title, names, open) => names.length ? `<details class="filter-group"${open ? ' open' : ''}>
+    <summary>${title}</summary><div class="filter-options">${names.map(button).join('')}</div>
     </details>` : '';
-  return `<details class="price-menu">
-    <summary>Provider · <span data-price-selection>All providers</span></summary>
-    <div class="price-filters">
-      <p class="note">Select multiple providers. Double-click to remove one.</p>
+  return `<details class="filter-menu">
+    <summary>Provider · <span data-provider-selection>All providers</span></summary>
+    <div class="filter-options-panel">
+      <p class="note">Select one or more providers. Select again to remove.</p>
       ${button('')}
       ${group('Main providers', providers.filter(name => mainProviders.includes(name)), true)}
       ${group('Other providers', providers.filter(name => !mainProviders.includes(name)), false)}
@@ -28,7 +28,7 @@ function priceProviderFilters(report) {
 function priceSearches(report) {
   const count = report.prices.length;
   return `<div class="price-controls">
-    ${priceProviderFilters(report)}
+    ${providerFilterMenu(report.priceProviders)}
     <div class="price-searches" role="search" aria-label="Search pricing">
       <label data-provider-search-label>Provider
         <input type="search" data-price-search="provider" placeholder="Search providers" autocomplete="off" aria-describedby="provider-search-hint">
@@ -85,21 +85,6 @@ function overviewSection(report) {
   return section('overview', 'Overview', content);
 }
 
-function providerControls(groups) {
-  if (groups.length < 2) return '';
-  const options = ['All providers', ...groups.map(group => group.name)];
-  const picker = groups.length > 5 ? `<label class="provider-picker">
-    <span class="navigation-label">Filter by provider</span>
-    <select data-provider-picker>${options.map((name, index) =>
-      `<option value="${index - 1}">${escapeText(name)}</option>`).join('')}</select>
-    </label>` : '';
-  return `${picker}<div class="provider-filters${picker ? ' has-picker' : ''}" role="group" aria-labelledby="provider-filter-label">
-    <span class="navigation-label" id="provider-filter-label">Filter by provider</span>
-    ${options.map((name, index) => `<button type="button" data-provider="${index - 1}"
-      aria-pressed="${index === 0}">${escapeText(name)}</button>`).join('')}
-    </div>`;
-}
-
 function newsSection(report) {
   const groups = report.newsGroups ?? [];
   const providers = groups.map((group, index) => {
@@ -112,14 +97,14 @@ function newsSection(report) {
         ${story.content}
         </article>`;
     }).join('');
-    return `<section class="provider-stories" id="news-provider-${index + 1}" data-news-provider="${index}">
+    return `<section class="provider-stories" id="news-provider-${index + 1}" data-news-provider="${escapeText(group.name)}">
       <h3>${escapeText(group.name)}</h3>${group.content}${stories}</section>`;
   }).join('');
   const coverage = groups.length && report.prices.length ? `<p class="provider-coverage">
     This filter lists providers with stories in this issue. See
     <a href="${escapeText(issueLink(report, 'pricing', 'full-pricing'))}">Pricing &amp; Value</a>
     for more providers.</p>` : '';
-  return section('news', 'What’s New', report.news + coverage + providerControls(groups) + providers);
+  return section('news', 'What’s New', report.news + coverage + (groups.length > 1 ? providerFilterMenu(groups.map(group => group.name)) : '') + providers);
 }
 
 function promptBlock(report, index, taskHeading) {
@@ -236,19 +221,4 @@ function renderIssue(report, sections, active, hrefForSection, archived) {
       ${previous ? `<a href="${escapeText(hrefForSection(previous.id))}">← ${escapeText(previous.label)}</a>` : ''}
       ${next ? `<a href="${escapeText(hrefForSection(next.id))}" class="next-section">${escapeText(next.label)} →</a>` : ''}
     </nav>`;
-}
-
-function filterProvider(news, provider) {
-  const picker = news.querySelector('[data-provider-picker]');
-  if (picker) picker.value = provider;
-  let name = '';
-  for (const option of news.querySelectorAll('[data-provider]')) {
-    const selected = option.dataset.provider === provider;
-    option.setAttribute('aria-pressed', String(selected));
-    if (selected) name = option.textContent;
-  }
-  for (const stories of news.querySelectorAll('[data-news-provider]')) {
-    stories.hidden = provider !== '-1' && provider !== stories.dataset.newsProvider;
-  }
-  return provider === '-1' ? 'Showing all providers.' : `Showing news for ${name}.`;
 }

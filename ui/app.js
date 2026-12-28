@@ -95,20 +95,34 @@ main.addEventListener('input', event => {
   }
 });
 
-function selectPriceProvider(table, provider, remove = false) {
-  const selected = new Set(JSON.parse(table.dataset.selectedProviders || '[]'));
-  if (!provider) selected.clear();
-  else if (remove) selected.delete(provider);
-  else selected.add(provider);
-  table.dataset.selectedProviders = JSON.stringify([...selected]);
-  for (const option of table.querySelectorAll('[data-price-provider]')) {
-    const name = option.dataset.priceProvider;
+// Both news and pricing use the same multi-select provider menu.
+function setProviderSelection(section, selected) {
+  section.dataset.selectedProviders = JSON.stringify([...selected]);
+  for (const option of section.querySelectorAll('[data-provider-option]')) {
+    const name = option.dataset.providerOption;
     option.setAttribute('aria-pressed', String(name ? selected.has(name) : selected.size === 0));
   }
-  table.querySelector('[data-price-selection]').textContent = [...selected].join(' · ') || 'All providers';
-  table.querySelector('[data-provider-search-label]').hidden = selected.size > 0;
-  table.querySelector('[data-price-search="provider"]').value = '';
-  updatePriceFilters(table);
+  section.querySelector('[data-provider-selection]').textContent = [...selected].join(' · ') || 'All providers';
+
+  if (section.id === 'news') {
+    for (const stories of section.querySelectorAll('[data-news-provider]')) {
+      stories.hidden = selected.size > 0 && !selected.has(stories.dataset.newsProvider);
+    }
+    const names = [...selected].join(', ');
+    document.querySelector('#announcement').textContent = names ? `Showing news for ${names}.` : 'Showing all providers.';
+  } else {
+    section.querySelector('[data-provider-search-label]').hidden = selected.size > 0;
+    section.querySelector('[data-price-search="provider"]').value = '';
+    updatePriceFilters(section);
+  }
+}
+
+function toggleProvider(section, name) {
+  const selected = new Set(JSON.parse(section.dataset.selectedProviders || '[]'));
+  if (!name) selected.clear();
+  else if (selected.has(name)) selected.delete(name);
+  else selected.add(name);
+  setProviderSelection(section, selected);
 }
 
 main.addEventListener('click', async event => {
@@ -123,17 +137,9 @@ main.addEventListener('click', async event => {
     updatePriceFilters(table);
     return;
   }
-  const priceProvider = event.target.closest('[data-price-provider]');
-  if (priceProvider) {
-    const table = priceProvider.closest('.pricing-table');
-    if (event.detail > 1) return;
-    const selected = priceProvider.getAttribute('aria-pressed') === 'true';
-    selectPriceProvider(table, priceProvider.dataset.priceProvider, selected);
-    return;
-  }
-  const provider = event.target.closest('[data-provider]');
-  if (provider) {
-    announcement.textContent = filterProvider(provider.closest('#news'), provider.dataset.provider);
+  const providerOption = event.target.closest('[data-provider-option]');
+  if (providerOption) {
+    toggleProvider(providerOption.closest('.pricing-table, #news'), providerOption.dataset.providerOption);
     return;
   }
   const button = event.target.closest('[data-copy]');
@@ -146,19 +152,6 @@ main.addEventListener('click', async event => {
   } catch {
     announcement.textContent = 'Copy unavailable. Select the prompt text to copy it.';
     button.textContent = 'Select text to copy';
-  }
-});
-
-main.addEventListener('dblclick', event => {
-  const option = event.target.closest('[data-price-provider]');
-  if (option) selectPriceProvider(option.closest('.pricing-table'), option.dataset.priceProvider, true);
-});
-
-
-main.addEventListener('change', event => {
-  const picker = event.target.closest('[data-provider-picker]');
-  if (picker) {
-    document.querySelector('#announcement').textContent = filterProvider(picker.closest('#news'), picker.value);
   }
 });
 
@@ -184,7 +177,12 @@ function showBookmark() {
   const bookmark = document.getElementById(id);
   if (!bookmark) return;
   const provider = bookmark.closest('[data-news-provider]');
-  if (provider?.hidden) filterProvider(provider.closest('#news'), provider.dataset.newsProvider);
+  if (provider?.hidden) {
+    const news = provider.closest('#news');
+    const selected = new Set(JSON.parse(news.dataset.selectedProviders || '[]'));
+    selected.add(provider.dataset.newsProvider);
+    setProviderSelection(news, selected);
+  }
   if (bookmark instanceof HTMLDetailsElement) bookmark.open = true;
   bookmark.scrollIntoView({ behavior: 'instant' });
 }

@@ -11,9 +11,9 @@
 - Use an underline for selected tabs and keep tab backgrounds transparent.
 - Keep recommendations, pricing, news and workflows in the issue, with links to sources near claims. Give Pricing & Value its own page, with a short comparison and plan-access notes above the visible, filterable provider table.
 - Show simple Provider and Model text searches directly above the pricing table. Keep both fields visible and use subtle bottom borders in the paper palette.
-- Use understated text tabs for news providers and simple links to the workflow areas under Current State.
+- Reuse the same collapsible multi-select provider filter in What's New and Pricing & Value, with single-click selection and removal. Keep simple links to workflow areas under Current State.
 - Label the issue contents and the workflow index. Group task headings, model details, and advice together, then set the example prompt apart with a small label and a thin rule.
-- Use direct links from the front-page headlines to stories and tasks in the dated edition. Offer a compact provider picker on narrow screens when there are more than five groups, and provide task jump links in longer workflow areas.
+- Use direct links from the front-page headlines to stories and tasks in the dated edition. Keep the provider filter layout responsive at all widths, and provide task jump links in longer workflow areas.
 - Support narrow screens, keyboard navigation and print layouts.
 - Show an estimated reading time for the current page. Around 10–20 minutes for a substantial complete edition is a guide, without a required length.
 
