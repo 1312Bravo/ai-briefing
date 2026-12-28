@@ -2,7 +2,7 @@
 
 Check the connections for GitHub repository `1312Bravo/ai-briefing` using the tools available in this cloud run.
 
-Read `connectors/registry.json` and the connector definitions from the repository. Follow its AGENTS.md and shared instructions at the submodule's pinned commit. If repository files cannot be read, report that dependency failure.
+Read `connectors/registry.json` and the connector definitions from the repository. Follow its AGENTS.md and relevant linked project guidance. If repository files cannot be read, report that dependency failure.
 
 Check the authenticated GitHub account, installation visibility, repository visibility, and readability of README.md on main. Search for one recent AI model announcement and open its official source. Report what each check establishes and what remains unverified.
 

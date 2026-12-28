@@ -28,7 +28,7 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [ ] Verify which model and reasoning settings the cloud scheduler exposes and check allowance consumption on a representative run.
 - [x] Use `draft` for review, `main` for approved editions, and GitHub Pages for hosting.
 - [x] Schedule weekly drafts for Monday 05:30 Europe/Ljubljana. Subscriptions are deferred.
-- [ ] Enable and verify the weekly cloud draft run.
+- [x] Inspect the active weekly task and its completed December 28 draft result. Automatic publication under the revised task remains to be verified in a later run.
 - [x] Refine the interface preview following the agreed visual direction.
 
 ## Editorial skills
@@ -41,8 +41,8 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [x] Add six native Codex agent definitions linked to the specialist skills, with editor-in-chief in the main thread.
 - [x] Connect agent dispatch, handoffs and revision routing in repository instructions and document usage.
 - [x] Validate six TOML definitions, seven skills and 51 local links. Smoke-test a fresh fact-checker handoff through the general-subagent fallback using fictional evidence.
-- [ ] Confirm native custom-agent discovery in a fresh Codex session.
-- [ ] Run a trial edition and compare accuracy, coverage and readability with the existing workflow.
+- [x] Confirm native custom-agent discovery. Named copy editor and newspaper designer ran in the team review.
+- [x] Run the existing December 28 issue through all six named editorial roles. Correct evidence and pricing caveats, expand reading descriptions and review the revised rendering. This was an existing-issue trial, without a new market-discovery pass or empirical model trials.
 - [ ] Verify skill loading in the scheduled cloud environment before relying on automatic discovery.
 
 ## Newspaper design and editorial structure
@@ -58,7 +58,8 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [x] Refine focus indicators, model-guide minimum width, workflow subtitle weight and numeric pricing columns. Record reusable decisions in `notes/ui-style.md`.
 - [x] Pass 27 Python tests, four JavaScript tests and the strict build for both editions.
 - [x] Restore current-build browser access through the host preview at port 8768. Confirm the revised Overview and Worth Your Time presentation on desktop and a 390px viewport during the second editorial pass.
-- [ ] Complete remaining pricing, archived-page and print checks, including table fit, keyboard focus, long selections and print clipping.
+- [x] Verify desktop pricing fit, mobile provider wrapping and table containment, archived masthead and revised reading layout with keyboard navigation.
+- [ ] Visually verify print pagination and clipping. The tools did not expose a usable print preview. Print-only table sizing was corrected from source inspection, and expansion restoration has automated coverage.
 
 ## Second editorial refinement
 
@@ -95,7 +96,7 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - Start with a brief editor’s overview, then **What’s New** and **Current State**. Each archived issue should show what changed and what was recommended at the time.
 - **What’s New** covers developments since the previous issue, including model releases, tool updates, and meaningful changes to price, availability, or recommendations.
 - Cover relevant model providers broadly, including open-weight developers. Use provider names for model releases and cover tools such as Cursor and Codex where readers use them.
-- Use a compact tab row within What’s New. Start with **All providers** so readers can scan the issue, then let them switch to one provider.
+- Use the shared collapsible alphabetical provider index in What's New. Start with **All providers** and allow multiple selections.
 - **Current State** organizes workflows into Everyday Use, Writing & Communication, Programming, Data & Analysis, and Design & Creative Work. Include areas with useful advice and add another area when a distinct reader need calls for it.
 - Within each area, group recommendations by task. Data & Analysis can include spreadsheet work, modeling, and evaluation. Design & Creative Work can include visual exploration, layout, and refinement.
 - For each task, give a suggested model or tool, why it fits, and a practical workflow. Include pricing or access details where they affect the choice.
@@ -118,4 +119,13 @@ Validation: 27 Python tests and four JavaScript tests pass, along with the stric
 
 ## Scope note
 
-Python implements public reads and settings loading. Authenticated writes, search, and scheduling use the existing cloud agent tools. No production schedule is configured by this preparation.
+Python implements public reads and settings loading. Authenticated writes, search, and scheduling use the existing cloud agent tools. The production schedule is managed outside the repository. Check its saved configuration and results before reporting its status.
+
+## Team validation and follow-through
+
+- [x] Resolve conflicting masthead guidance and stale workflow notes.
+- [x] Add a compact issue brief and review outline and published correction guidance.
+- [x] Verify desktop, mobile, archive and pricing presentation of the approved design. Visual print verification remains above.
+- [x] Run the current issue through all six editorial roles, including source-based Worth Your Time revisions and fresh final fact checking.
+- [x] Inspect and update the existing scheduled task's instructions while preserving its cadence and publication authorization. Read back the saved prompt and unchanged schedule, timezone and enabled state.
+- [x] Review the completed changes, validate skill references and format, and record remaining limitations in `notes/team-review.md`. All 40 tests and the strict build pass.

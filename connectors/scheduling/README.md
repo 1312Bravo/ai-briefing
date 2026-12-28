@@ -6,13 +6,15 @@ Scheduling remains a cloud agent operation. There is no Python scheduler client 
 
 For an extra run, ask the connected agent to run the on-demand edition workflow in `prompts/briefing.md`. It uses the same research and validation steps and prepares a draft for review. The weekly schedule remains unchanged.
 
-Use the latest published issue on `main` as the comparison baseline. Use the current editorial prompts on `draft` and save the new issue on that branch. Publish approved issues to `main` after review.
+Use the latest published issue on `main` as the comparison baseline. Read the current editorial prompts, skills and parser from `main`, then save new drafts on `draft`. Publish according to the user's saved task authorization. The current task authorizes automatic publication after successful validation. Preserve any differing existing same-day draft or published issue.
 
 ## Task preparation
 
 - Make the task prompt self-contained. Cloud schedules cannot rely on this local conversation or files on the user's PC.
 - Include the repository, branch, paths, source requirements, and completion checks. Provide a pinned commit when reproducible instructions matter.
 - Include the relevant project instructions from `AGENTS.md` in the cloud task prompt.
+- Explicitly read the linked skills when automatic discovery is unavailable. Use the team when delegation is available and disclose sequential self-review otherwise.
+- Validate against the current parser on `main`. An older draft branch may not support newly introduced report features.
 - Confirm the requested schedule and personal timezone. Do not infer the timezone from a cloud machine.
 - Confirm the active cloud run has the required research and GitHub tools. Account authentication and permissions remain external to the repo.
 

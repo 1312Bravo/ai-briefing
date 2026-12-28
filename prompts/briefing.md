@@ -20,6 +20,8 @@ In a cloud run without automatic discovery, explicitly fetch these skills and th
 
 Prepare a validated draft at the authorized destination, or return draft Markdown as described above. Publishing to `main` requires the existing approval process. Read saved content back after a requested write and review any substantive differences.
 
+Use the [issue brief and review outline](issue-review.md) to track commissioning and final checks. Existing scheduled publication authorization can authorize publication after successful validation. Preserve the task's destination and review settings unless the user changes them.
+
 ## On-demand editions
 
 When the user requests an extra edition, run the same research and validation workflow immediately. Use the user's topic and coverage window when provided. Otherwise cover developments since the last published edition's coverage end through the last complete local day. For breaking news, include the requested event through the current time and label the cutoff. Check existing drafts and published issues first.

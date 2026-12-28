@@ -337,5 +337,7 @@ thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)
   .article-detail > summary { display: none; }
   h2, h3, h4 { break-after: avoid; }
   .table-scroll { overflow: visible; }
+  .pricing-table table { min-width: 0; table-layout: fixed; }
+  .pricing-table th, .pricing-table td { min-width: 0; overflow-wrap: anywhere; }
   a { color: inherit; }
 }

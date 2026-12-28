@@ -11,3 +11,5 @@ Compare standard uncached text API rates in USD per million input and output tok
 Give a short cross-provider summary of meaningful choices and trade-offs. When showing an example cost, use the same stated input and output workload and comparable tiers for every model. Calculate the cost using the published rates. Label it an illustrative API estimate and state excluded charges or token categories that would affect the comparison. Discuss suitability and reliability using task evidence. Actual plan charges depend on product and account terms.
 
 Use relevant benchmarks with dates, methodology and sources. Explain disagreements and limitations. Avoid treating unrelated benchmark scores as proof of performance on a specific task.
+
+For the site's common token workload, state that input and output totals are aggregate usage across requests within each quoted tier. Check per-request context thresholds and whether crossing one changes the rate for all tokens. Disclose those conditions beside the model's rates so the example does not imply a single request or an unsupported long-context price.

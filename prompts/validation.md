@@ -28,4 +28,8 @@ Check Pricing & value against the rolling provider list, even for providers with
 
 Check all proposed repository content for personal information, employer details, internal queries or documents, account identifiers, credentials and private usage records. Remove private details before writing. Use public sources and generic examples.
 
+Check that aggregate token-cost examples respect each request's quoted tier and disclose threshold premiums. When sources render conflicting access terms, verify that the final wording preserves the uncertainty and does not infer a historical change from missing text.
+
 If evidence is incomplete, qualify or omit the affected claim. If the report cannot be validated sufficiently, preserve the previous report and return the specific issues. Verify any requested write by reading the saved content back.
+
+Before delivery, complete the applicable checks in the [issue review outline](issue-review.md), including a rendered-page review when available. Apply the [correction guidance](../notes/corrections.md) when revising a published edition.

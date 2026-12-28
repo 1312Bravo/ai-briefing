@@ -18,6 +18,8 @@ Maintain a rolling list of major LLM developers for Pricing & value. Start with 
 
 Open official sources for releases, prices and specifications. Seek independent evaluations for performance claims. Record source links, publication dates, event dates when available, and verification dates. Distinguish vendor claims, measured benchmarks and your judgment. Mark missing or conflicting evidence.
 
+When retrieved versions of the same official page disagree, record the conflicting content and retrieval limits. Missing text in one extraction does not establish a product change. Seek dated evidence or retain attributed uncertainty, especially for access and pricing conditions.
+
 Recheck time-sensitive claims in Current State for the run, including model versions, access, prices and plan terms. Carry forward durable guidance when it still helps. Add older developments to What's New only if something material happened during the window, and state what changed.
 
 For tools, select as many suggestions as are useful. Explain the task, setup effort, cost or access requirements, and a concrete example. Avoid filler.

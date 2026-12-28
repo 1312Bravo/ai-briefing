@@ -5,7 +5,7 @@
 - Brand the publication as Bravo AI Newsletter. Center the regular-weight serif Bravo wordmark with a smaller uppercase sans-serif AI Newsletter descriptor. Keep the existing newspaper rules. Use an outlined serif B SVG as the browser icon only.
 
 - Give each major section its own newspaper-style page with a shared masthead, issue date, and section navigation.
-- Use Segoe UI for the masthead, headings and article text, with Arial as a fallback.
+- Use Georgia for the Bravo wordmark, with Times New Roman and serif fallbacks. Use Segoe UI for the AI Newsletter descriptor, headings and article text, with Arial as a fallback.
 - Use semibold issue titles and section headings, with progressively smaller article headings.
 - Style workflow task headings as subtitles with smaller, lighter text than the area heading.
 - Set model, effort and confidence details in small, regular-weight text under each task.
@@ -28,3 +28,4 @@
 - Support narrow screens, keyboard navigation and print layouts. On touch screens, horizontal swipes over article content navigate adjacent issue sections; preserve horizontal table scrolling and interactive controls.
 - Keep keyboard focus visible using the search-label treatment above and the existing focus indicator on disclosure controls. Fit the model guide within the desktop reading area while retaining horizontal table scrolling on narrow screens. Use tabular numerals for pricing values, and keep workflow subtitles lighter than their area headings.
 - Show an estimated reading time for the current page. Around 10–20 minutes for a substantial complete edition is a guide, without a required length.
+- Before publication, the editor-in-chief reviews the rendered edition on desktop and a narrow screen for headline wrapping, expanded articles and pricing-table fit. Record the pages and widths checked and any unavailable checks in the review note. Bring concrete layout problems to the newspaper designer. Shared-template changes also need current and archived issue checks, keyboard review and relevant print verification.

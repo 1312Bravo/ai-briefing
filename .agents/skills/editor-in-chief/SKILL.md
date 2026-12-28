@@ -11,7 +11,7 @@ Own the issue's editorial direction, assignments and readiness for review. Read 
 
 Use the requested topic, audience, coverage window and destination. Read the previous validated issue and check existing drafts. Establish the timezone and cutoff using the briefing and project decisions. Treat unpublished drafts as work in progress when determining coverage already published.
 
-Keep a concise issue brief in the working context containing coverage and verification dates, reader priorities, proposed lead stories, workflow areas, provider coverage, selected reading and viewing suggestions, and open questions. Add assignments and review status as work proceeds. Save supporting artifacts only when requested.
+Keep a concise issue brief in the working context containing coverage and verification dates, reader priorities, proposed lead stories, workflow areas, provider coverage, selected reading and viewing suggestions, and open questions. Add assignments and review status as work proceeds. Use the [issue brief and review outline](../../../prompts/issue-review.md) for a compact record of assignments and final checks. Save supporting artifacts only when requested.
 
 Own editorial structure for every edition. Set the intended balance between news, practical workflows and model or pricing guidance. Assign each story a treatment such as lead, standard article or brief update, with the reader question it should answer. Give approximate length guidance when useful and revise it as evidence develops. Importance and usefulness determine space. Avoid uniform article lengths or fixed section quotas.
 
@@ -51,4 +51,4 @@ Review the draft for significance, balanced reader coverage, appropriate article
 
 If evidence remains unavailable or contradictory, narrow, attribute, qualify or omit the affected claim. Preserve useful verified material. If the remaining draft cannot satisfy validation, return it as needing revision with the concrete blockers. Avoid repeating research attempts without a new source or approach.
 
-Deliver the issue Markdown with a separate review note covering the window and verification date, changes from the previous issue, significant omissions, factual review result, format-check result and remaining limitations. Mark it ready for human approval only when the reported checks support that status. The human approval step continues to govern publication. Follow the authorized destination and verify saved content after a requested write.
+Deliver the issue Markdown with a separate review note covering the window and verification date, changes from the previous issue, significant omissions, factual review result, format-check result and remaining limitations. Mark it ready for human approval only when the reported checks support that status. Publication follows the user's authorization, including an existing scheduled publication instruction. Follow the authorized destination and verify saved content after a requested write.

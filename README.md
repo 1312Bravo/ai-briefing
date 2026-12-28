@@ -66,7 +66,9 @@ The editor-in-chief keeps an issue brief, selects stories after research and rou
 
 For every edition, the editor-in-chief sets section balance and assigns story treatments such as lead, standard article or brief update. The writer follows that guidance, and the copy editor refines titles and prose. Length guidance stays flexible so major developments receive useful depth and minor updates stay concise.
 
-The newspaper designer maintains the reusable template and visual system. Commission it for requested improvements or specific layout problems. Routine issues reuse the established design. Its starting point is the current minimalist newspaper appearance, with warm paper, dark ink, Segoe UI, thin rules and restrained navigation. Small refinements can proceed within an implementation assignment. Substantial changes to the brand, typography, palette, navigation or reading layout are discussed with the user before implementation.
+The newspaper designer maintains the reusable template and visual system. Commission it for requested improvements or specific layout problems. Routine issues reuse the established design, with warm paper, dark ink, a Georgia Bravo wordmark, a smaller Segoe UI descriptor, Segoe UI headings and body, thin rules and restrained navigation. Small refinements can proceed within an implementation assignment. Substantial changes to the brand, typography, palette, navigation or reading layout are discussed with the user before implementation.
+
+Before publication, the editor-in-chief reviews the rendered edition on desktop and a narrow screen for headline wrapping, expanded articles and pricing-table fit, then records what was checked and any limitations in the review note. Bring concrete layout problems to the designer. Shared-template changes also need current and archived issue checks, keyboard review and relevant print verification.
 
 For example, ask Codex to run the following task from this repository.
 
@@ -90,6 +92,8 @@ If the current session does not expose newly added custom agents, use a fresh Co
 Skills depend on linked prompts and connector guides in this repository. Keep those references available alongside them. The prompts remain the shared editorial rules and report schema. Skills define each stage's inputs, work and handoff.
 
 For scheduled cloud runs, the task must explicitly read the briefing and skill files from the branch containing them when automatic discovery is unavailable. Verify that access in a trial run. Adding these files does not update an existing schedule or configure separate agents. Draft review and publication approval follow the existing workflow.
+
+Use the [issue brief and review outline](prompts/issue-review.md) to coordinate an edition and report completed checks. Apply the [correction guidance](notes/corrections.md) when revising a published issue. The [scheduling guide](connectors/scheduling/README.md) defines the canonical instruction branch and saved publication authorization.
 
 ## Project map
 

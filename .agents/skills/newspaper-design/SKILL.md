@@ -13,9 +13,11 @@ Use the requested design task or observed layout problem, affected pages and edi
 
 Run for initial template refinement, requested visual improvements or concrete layout regressions. The shared template carries the design into each edition. Routine issue production uses the existing template without commissioning a redesign.
 
+For each finished edition, the editor-in-chief performs a short rendered-page review on desktop and a narrow screen, checking headline wrapping, expanded articles and pricing-table fit. Bring concrete layout problems to the designer and record actual checks and unavailable checks in the issue review note.
+
 ## Preserve the visual direction
 
-Build on the current minimalist newspaper appearance. Preserve the Bravo identity and masthead, warm paper and dark ink palette, Segoe UI typography, thin rules, restrained links, plain navigation and clear heading hierarchy. Reuse shared CSS and existing UI patterns. Use `notes/ui-style.md` as the maintained reference rather than freezing every current pixel value.
+Build on the current minimalist newspaper appearance. Preserve the Bravo identity and masthead, warm paper and dark ink palette, Georgia Bravo wordmark, Segoe UI descriptor, headings and body, thin rules, restrained links, plain navigation and clear heading hierarchy. Keep search fields borderless with the keyboard-focus treatment in `notes/ui-style.md`. Reuse shared CSS and existing UI patterns. Use that guide as the maintained reference for typography and fallbacks.
 
 Improve readability, spacing, alignment, headline wrapping, table usability and accessibility within that direction. Keep long headlines, variable story lengths, empty optional sections and dense model guides usable. Make content readable through the layout. Route changes to article length, wording or story priorities to the editor-in-chief and copy editor.
 
