@@ -71,4 +71,4 @@ Treat 401/403 as an access failure. GitHub may also return 403 for exhausted pub
 - `enabled` means the workflow is intended to use the connector. It does not prove that the current run is authorized.
 - Connector operations move information between services. Report analysis and recommendations belong in `core/` when implemented.
 - No report-generation schedule is configured by these files. Existing completed test tasks remain managed in ChatGPT.
-- Hosting and email remain open decisions and have no connector implementation yet.
+- Approved editions are hosted through GitHub Pages; deployment is handled by `.github/workflows/pages.yml`. Email remains deferred and has no connector implementation.

@@ -75,6 +75,18 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [x] Align the editorial prompts on relevance, dated coverage, cross-provider pricing, and evidence for recommendations.
 - [x] Review and revise the December 27 rehearsal against the December 22 published pilot.
 
+## Code maintenance
+
+Goal: make future changes easier while preserving report formats, site output and the existing interface.
+
+- [x] Fix malformed pricing rates and add parser and build regression coverage.
+- [x] Separate report parsing from build orchestration and share strict validation with publishing.
+- [x] Move frontend formatting and link helpers out of the application entry point.
+- [x] Refresh contributor instructions and stale status notes.
+- [x] Run tests, compare existing edition data and rendering, and review the final diff.
+
+Validation: 27 Python tests and four JavaScript tests pass, along with the strict build and application syntax checks. Both existing editions produce byte-identical data; all 20 section renders, including archive variants, match the original output. No runtime dependencies or visual changes were added. Broader product and architecture decisions remain in the sections above.
+
 ## Scope note
 
 Python implements public reads and settings loading. Authenticated writes, search, and scheduling use the existing cloud agent tools. No production schedule is configured by this preparation.

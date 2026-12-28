@@ -1,3 +1,4 @@
+// Issue rendering depends only on shared.js helpers and the supplied report.
 function section(id, heading, content) {
   return `<section class="article-section" id="${id}"><h2>${heading}</h2>${content}</section>`;
 }

@@ -23,7 +23,23 @@ If the Python launcher cannot find an installation, run the commands with the fu
 
 Keep dated editions in `reports/` using the [report format](prompts/report.md). The site opens the newest structurally valid issue and lists all valid issues in Archive. Each major section has its own page, and section links preserve the date when reading an archived issue. The build skips invalid issues and reports the validation errors. Editorial verification of sources remains part of [report validation](prompts/validation.md).
 
-Edit `ui/styles.css` for appearance and `ui/app.js` for reading interactions. The static build uses the Python standard library. The current content is the December 22 pilot.
+Edit `ui/styles.css` for appearance, `ui/issue.js` for issue rendering, and `ui/app.js` for reading interactions. Shared date formatting, HTML escaping and edition links live in `ui/shared.js`. The static build uses the Python standard library.
+
+## Development checks
+
+Use Python 3.11 or later. Node.js 22 or later is used for the JavaScript tests; the website itself needs no Node.js runtime or package installation.
+
+```shell
+python -m unittest discover -s tests -v
+node --test tests/test_ui.cjs
+python -m core.build_site --strict
+```
+
+On Windows, use `py -3` in place of `python` when the launcher is configured, or use the full path to a working Python executable.
+
+The normal preview build skips invalid dated reports and keeps valid issues in the archive. `--strict` rejects any invalid dated report before writing site files. Both modes reject a build with no valid reports and leave existing output untouched on report validation failure. The Pages workflow runs both test suites and the strict build before deploying.
+
+Parser and build tests use small fictional editions in `tests/fixtures/reports/`, including the older report format. JavaScript tests load the shared helpers and renderer without the application or a browser DOM. When changing interactions, also check navigation, filters and prompt copying in the local preview.
 
 ## Editorial skills
 
@@ -75,6 +91,10 @@ For scheduled cloud runs, the task must explicitly read the briefing and skill f
 
 ## Project map
 
+- `core/report_parser.py` owns Markdown rendering, report validation, pricing calculations and compatibility with older report formats. Parsing failures use `ValueError` so callers can apply the chosen validation policy.
+- `core/build_site.py` discovers and orders editions, applies preview or strict validation, and generates the cache-versioned static files in `dist/`.
+- `ui/shared.js` supplies formatting and link helpers; `ui/issue.js` renders report data; `ui/app.js` controls page state and interactions. They load in that order after `report-data.js`, using plain deferred scripts without a bundler.
+- `tests/` covers report contracts, build behavior, shared helpers, issue rendering and connectors. Add report format regressions to these fixtures and tests rather than relying on the latest published issue.
 - [Connectors](connectors/README.md) defines GitHub, research, and scheduling operations for the cloud agent.
 - [Connector prompts](prompts/connectors/) contains reusable connection checks and write-test instructions.
 - [Project decisions](notes/project-decisions.md) records agreed direction and open architecture choices.

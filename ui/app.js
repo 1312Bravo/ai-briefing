@@ -1,28 +1,8 @@
+// Page state and interactions; uses shared.js helpers and issue.js rendering.
 const params = new URLSearchParams(location.search);
 const datedIssue = editions.find(edition => edition.date === params.get('edition'));
 const report = datedIssue ?? editions[0];
 const main = document.querySelector('#main');
-const dateFormat = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-});
-
-function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  })[character]);
-}
-
-function formatDate(value) {
-  return dateFormat.format(new Date(value));
-}
-
-function issueLink(edition, page = 'overview', anchor = '') {
-  const query = new URLSearchParams();
-  if (edition) query.set('edition', edition.date);
-  if (page !== 'overview') query.set('section', page);
-  const path = query.size ? '?' + query.toString() : 'index.html';
-  return anchor ? path + '#' + encodeURIComponent(anchor) : path;
-}
 
 function issueNavigation() {
   const index = editions.indexOf(report);

@@ -18,6 +18,7 @@
 
 - Build collaboratively and discuss major architecture, storage, deployment, billing, and AI behavior choices before implementation.
 - Use `ui/` for the interface, `core/` for shared logic, and `connectors/` for external integrations as needed.
+- Keep report parsing and validation in `core/report_parser.py` and static-site orchestration in `core/build_site.py`. Local previews skip invalid editions; publication uses the same loader in strict mode and rejects invalid dated reports before writing output. Keep shared frontend helpers in `ui/shared.js`, followed by the renderer and application as deferred scripts. Use standard-library Python tests and Node's built-in test runner without adding application dependencies.
 - Use the tested ChatGPT scheduled cloud workflow with connected GitHub tools and account allowance. No separately billed AI API integration is planned.
 - Keep agent prompts under `prompts/`, separate from connector definitions and future application code.
 - Use Python for executable project logic and JSON for configuration. Initial connectors use Python 3.11+ and the standard library.
