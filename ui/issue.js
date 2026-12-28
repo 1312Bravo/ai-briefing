@@ -80,8 +80,9 @@ function overviewSection(report) {
       <p>${item.summary}</p></li>`;
   }).join('');
   const content = headlines ? `<div class="issue-scope">${report.intro}</div>
-    <ul class="front-page-headlines">${headlines}</ul>
-    <div class="front-page-note">${report.overview}</div>` : report.overview;
+    <div class="front-page-summary">${report.overview}</div>
+    <h3 class="front-page-headlines-heading">Explore this issue</h3>
+    <ul class="front-page-headlines">${headlines}</ul>` : report.overview;
   return section('overview', 'Overview', content);
 }
 
@@ -218,7 +219,7 @@ function renderIssue(report, sections, active, hrefForSection, archived) {
     ${active.render()}
     </article>
     <nav class="section-navigation" aria-label="Adjacent sections">
-      ${previous ? `<a href="${escapeText(hrefForSection(previous.id))}">← ${escapeText(previous.label)}</a>` : ''}
-      ${next ? `<a href="${escapeText(hrefForSection(next.id))}" class="next-section">${escapeText(next.label)} →</a>` : ''}
+      ${previous ? `<a data-section-direction="previous" href="${escapeText(hrefForSection(previous.id))}">← ${escapeText(previous.label)}</a>` : ''}
+      ${next ? `<a data-section-direction="next" href="${escapeText(hrefForSection(next.id))}" class="next-section">${escapeText(next.label)} →</a>` : ''}
     </nav>`;
 }

@@ -13,8 +13,9 @@
 - Show simple Provider and Model text searches directly above the pricing table. Keep both fields visible and use subtle bottom borders in the paper palette.
 - Reuse the same collapsible multi-select provider filter in What's New and Pricing & Value, with single-click selection and removal. Keep simple links to workflow areas under Current State.
 - Label the issue contents and the workflow index. Group task headings, model details, and advice together, then set the example prompt apart with a small label and a thin rule.
+- Present the Overview's summary and takeaways first, in normal article typography and ink color, then show linked headlines under Explore this issue.
 - Use direct links from the front-page headlines to stories and tasks in the dated edition. Keep the provider filter layout responsive at all widths, and provide task jump links in longer workflow areas.
-- Support narrow screens, keyboard navigation and print layouts.
+- Support narrow screens, keyboard navigation and print layouts. On touch screens, horizontal swipes over article content navigate adjacent issue sections; preserve horizontal table scrolling and interactive controls.
 - Show an estimated reading time for the current page. Around 10–20 minutes for a substantial complete edition is a guide, without a required length.
 
 - Brand the publication as Bravo AI Newsletter. Use a regular-weight wordmark with a matching B | AI logo and two thin rules beneath it, with the second rule shorter. Use the same SVG mark as the browser icon.

@@ -125,18 +125,16 @@ p { margin: 0 0 11px; }
 .contents + .article-section { border-top: 0; margin-top: 0; padding-top: 0; }
 .article-section ul { padding-left: 1.3em; }
 .article-section li + li { margin-top: 6px; }
-.article-section .front-page-headlines { list-style: none; padding: 0; margin: 18px 0 0; }
+.front-page-headlines-heading { margin-top: 28px; }
+.article-section .front-page-headlines { list-style: none; padding: 0; margin: 8px 0 0; }
 .front-page-headlines li { padding: 12px 0; border-top: 1px solid var(--line); }
 .front-page-headlines h3 { margin: 4px 0 6px; }
 .front-page-headlines p { margin: 0; }
 .issue-scope { color: var(--muted); font-size: .79rem; }
-.front-page-note {
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: .95rem;
-  padding-top: 12px;
-}
-.front-page-note ul { margin: 6px 0 14px; }
+.front-page-summary { color: var(--ink); margin-top: 16px; }
+.front-page-summary h4 { font-size: 1.3rem; margin-top: 20px; }
+.front-page-summary ul { margin: 8px 0 16px; }
+.front-page-summary li + li { margin-top: 9px; }
 .jump-context { display: none; color: var(--muted); font-size: .79rem; }
 :is(.news-story, .workflow):target > .jump-context { display: block; margin-bottom: 6px; }
 .front-page-headlines h3, .news-story h4, .archive-list li > span:first-child,

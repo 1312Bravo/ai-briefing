@@ -187,6 +187,31 @@ function showBookmark() {
   bookmark.scrollIntoView({ behavior: 'instant' });
 }
 
+// Horizontal gestures move across sections without stealing table scrolling or control interaction.
+function swipeDirection(dx, dy) {
+  if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return '';
+  return dx < 0 ? 'next' : 'previous';
+}
+
+let swipeStart = null;
+main.addEventListener('touchstart', event => {
+  swipeStart = null;
+  if (event.touches.length !== 1 || event.target.closest('a, button, input, select, textarea, summary, .table-scroll')) return;
+  const touch = event.touches[0];
+  swipeStart = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+
+main.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+main.addEventListener('touchend', event => {
+  if (!swipeStart || event.changedTouches.length !== 1) return;
+  const touch = event.changedTouches[0];
+  const direction = swipeDirection(touch.clientX - swipeStart.x, touch.clientY - swipeStart.y);
+  swipeStart = null;
+  if (!direction || window.getSelection()?.toString()) return;
+  const link = main.querySelector(`.section-navigation [data-section-direction="${direction}"]`);
+  if (link) location.href = link.href;
+}, { passive: true });
+
 const target = bookmarkTarget(location.hash);
 const anchor = location.hash.slice(1);
 const isArchive = params.has('archive') || anchor === 'archive';
