@@ -21,6 +21,8 @@ Trace claims from the final prose to the source passages. A relevant link can st
 
 Recalculate costs from compatible rates and the disclosed workload. Check provider coverage, news-window boundaries, changed recommendations and the overview against the deeper sections. Verify direct curated links and front-page anchors. Follow remaining editorial and privacy checks in the validation guidance.
 
+Check expanded Worth Your Time descriptions against the inspected piece, including its argument, methods, claimed findings and intended use. Verify access disclosures and flag details inferred only from a headline or snippet. Report whether enough material was available to support the description.
+
 When a checkout and Python are available, use `core.build_site.parse_report(Path(...))` on the draft file for structural validation. The site builder can skip invalid reports, so a successful build alone does not establish that this draft passed. When execution is unavailable, perform a manual format review and label the executable check as not run.
 
 ## Handoff

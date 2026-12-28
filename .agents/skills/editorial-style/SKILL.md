@@ -25,6 +25,8 @@ Preserve dates, quantities, units, model versions, citations, confidence and unc
 
 Read the headlines and summary on their own to check that they remain accurate without surrounding caveats. Avoid turning a qualified finding into a universal recommendation. Check attribution and link placement after combining paragraphs. Use short paragraphs, useful subheadings and parallel labels within the supported Markdown format for comfortable reading on narrow screens.
 
+Preserve the editor-in-chief's relevance-based news hierarchy. In Worth Your Time, retain substantive detail about the piece's topic, argument or approach and reader takeaway. Tighten filler without reducing informative descriptions to generic endorsements. Use the report's flexible paragraph guidance and preserve attribution and any access limitations.
+
 ## Handoff
 
 Return revised Markdown and a brief note describing substantive edits and factual questions outside the issue. Flag any claim whose meaning may have changed for the fact-checking stage. Editorial refinement alone does not establish factual correctness.

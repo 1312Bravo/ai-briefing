@@ -194,8 +194,20 @@ def required_prose(lines, title):
     return content
 
 
+def split_article_detail(lines, title, marker):
+    """Keep an optional expansion after its exact marker separate from the body."""
+    positions = [index for index, line in enumerate(lines) if line == marker]
+    if len(positions) > 1:
+        raise ValueError(f"use one {marker} marker under {title}")
+    if not positions:
+        return lines, None
+    index = positions[0]
+    return lines[:index], lines[index + 1:]
+
+
 def parse_task(title, lines):
     """Keep model details and an optional prompt separate from the task prose."""
+    lines, expansion = split_article_detail(lines, title, "##### Worked example")
     task = {"title": title}
     body = []
     prompt = None
@@ -214,7 +226,20 @@ def parse_task(title, lines):
         else:
             body.append(line)
     task["content"] = required_prose(body, title)
+    if expansion is not None:
+        for line in expansion:
+            if re.fullmatch(r"\*\*(Model|Confidence)\*\*(?:[ \t]+(.*))?", line) or line.startswith("> "):
+                raise ValueError(f"keep Model, Confidence and prompt lines above Worked example under {title}")
+        task["detail"] = required_prose(expansion, f"Worked example under {title}")
     return task, prompt
+
+
+def parse_story(title, lines):
+    body, expansion = split_article_detail(lines, title, "##### Read more")
+    story = {"title": title, "content": required_prose(body, title)}
+    if expansion is not None:
+        story["detail"] = required_prose(expansion, f"Read more under {title}")
+    return story
 
 
 def parse_provider(name, lines):
@@ -225,7 +250,7 @@ def parse_provider(name, lines):
         "name": name,
         "content": prose(intro),
         "stories": [
-            {"title": title, "content": required_prose(body, title)}
+            parse_story(title, body)
             for title, body in stories.items()
         ],
     }

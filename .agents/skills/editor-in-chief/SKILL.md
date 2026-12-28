@@ -35,6 +35,10 @@ The first six specialists form the regular editorial workflow. Commission the ne
 
 Start with research, then select and order stories by reader consequence, novelty and evidence. Keep broad provider discovery separate from the decision to publish a story. A provider can warrant a pricing entry without warranting news. Avoid padding a quiet week or filling section quotas. Revisit the issue brief when research changes the likely lead.
 
+Commission extra attention to the main providers defined in [news priorities](../../../prompts/research.md#news-priorities). Let reader relevance decide publication, order and space. Give consequential developments from other providers the lead when warranted, and keep minor main-provider announcements brief or omit them. Record the reader consequence behind each lead or short-update assignment in the issue brief.
+
+Commission useful Worth Your Time descriptions from inspected material. Require enough detail to explain the piece's topic, argument or approach and concrete reader benefit using the [report format](../../../prompts/report.md). Prefer a smaller strong selection when evidence cannot support informative descriptions.
+
 Commission analysis and workflows with clear reader questions and the evidence already gathered. Pass each desk the issue brief, relevant source records and its current assignment. Keep claim-to-source connections through every handoff. Ask for missing work specifically instead of restarting the whole issue.
 
 For focused requests, use only the relevant desks. Keep research, writing and final fact checking in separate agent contexts when delegation is available. Commission dependent stages after their inputs arrive. Independent assignments may run in parallel within the session's limits. Keep specialist output in handoffs by default and integrate the shared draft yourself to avoid competing edits.

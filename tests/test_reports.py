@@ -37,6 +37,83 @@ class ReportsTest(unittest.TestCase):
         self.assertEqual([row["cells"][-1] for row in report["prices"]], ["CNY 3.00", "$1.50"])
         self.assertEqual(report["readingGroups"][0]["items"][0]["credit"], "Example author")
 
+    def test_existing_articles_have_no_detail_key(self):
+        report = parse_report(FIXTURES / "2026-01-05.md")
+        self.assertNotIn("detail", report["newsGroups"][0]["stories"][0])
+        self.assertNotIn("detail", report["areas"][0]["tasks"][0])
+
+    def test_news_expansion_preserves_visible_content_and_stops_at_next_story(self):
+        body = "Read the [announcement](https://example.com/release)."
+        report = self.parse_changed_issue(
+            body,
+            body + "\n\n##### Read more\n\nExtra **context**.\n\n- One point\n- Another point"
+            "\n\n#### Another release\n\nAnother visible story.",
+        )
+        stories = report["newsGroups"][0]["stories"]
+        original = parse_report(FIXTURES / "2026-01-05.md")["newsGroups"][0]["stories"][0]
+        self.assertEqual(stories[0], {
+            **original,
+            "detail": "<p>Extra <strong>context</strong>.</p><ul><li>One point</li><li>Another point</li></ul>",
+        })
+        self.assertEqual(stories[1], {"title": "Another release", "content": "<p>Another visible story.</p>"})
+
+    def test_task_expansion_preserves_metadata_and_prompt_linkage(self):
+        prompt = "> Draft a note using only the supplied facts."
+        report = self.parse_changed_issue(
+            prompt,
+            prompt + "\n\n##### Worked example\n\nAn example result."
+            "\n\n#### Check the note\n\nCheck each claim.\n\n> Review the supplied note.",
+        )
+        tasks = report["areas"][0]["tasks"]
+        original = parse_report(FIXTURES / "2026-01-05.md")["areas"][0]["tasks"][0]
+        self.assertEqual(tasks[0], {**original, "detail": "<p>An example result.</p>"})
+        self.assertEqual(tasks[0]["confidence"], "Moderate")
+        self.assertEqual(report["workflows"][tasks[0]["workflow"]]["prompt"], prompt[2:])
+        self.assertEqual(report["workflows"][tasks[1]["workflow"]]["prompt"], "Review the supplied note.")
+        self.assertNotIn("detail", tasks[1])
+
+    def test_expansions_escape_html_and_validate_source_links(self):
+        cases = [
+            ("Read the [announcement](https://example.com/release).", "##### Read more", "newsGroups", "stories"),
+            ("> Draft a note using only the supplied facts.", "##### Worked example", "areas", "tasks"),
+        ]
+        for original, marker, group, articles in cases:
+            with self.subTest(marker=marker):
+                report = self.parse_changed_issue(
+                    original,
+                    original + "\n\n" + marker + '\n\n<script> & **bold** `a < b` [Source](https://example.com/?a=1&b=2)',
+                )
+                detail = report[group][0][articles][0]["detail"]
+                self.assertIn("&lt;script&gt; &amp; <strong>bold</strong> <code>a &lt; b</code>", detail)
+                self.assertIn('href="https://example.com/?a=1&amp;b=2"', detail)
+                for url in ("http://example.com/source", "javascript:alert"):
+                    with self.subTest(url=url), self.assertRaisesRegex(ValueError, "HTTPS"):
+                        self.parse_changed_issue(original, original + "\n\n" + marker + f"\n\n[Unsafe]({url})")
+
+    def test_duplicate_or_empty_expansions_are_rejected(self):
+        cases = [
+            ("Read the [announcement](https://example.com/release).", "##### Read more"),
+            ("> Draft a note using only the supplied facts.", "##### Worked example"),
+        ]
+        for original, marker in cases:
+            for expansion, error in [("", "missing content"), ("First detail.\n\n" + marker + "\n\nSecond detail.", "use one")]:
+                with self.subTest(marker=marker, expansion=expansion), self.assertRaisesRegex(ValueError, error):
+                    self.parse_changed_issue(original, original + "\n\n" + marker + "\n\n" + expansion)
+
+    def test_expansions_require_visible_article_body(self):
+        for body, marker in [
+            ("Read the [announcement](https://example.com/release).", "##### Read more"),
+            ("Draft a short note and check its facts.", "##### Worked example"),
+        ]:
+            with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, "missing content"):
+                self.parse_changed_issue(body, marker + "\n\nDetail without visible prose.")
+
+    def test_task_metadata_and_prompt_cannot_move_into_expansion(self):
+        prompt = "> Draft a note using only the supplied facts."
+        for line in ("**Model** Another model", "**Confidence** High", "> Another prompt."):
+            with self.subTest(line=line), self.assertRaisesRegex(ValueError, "above Worked example"):
+                self.parse_changed_issue(prompt, prompt + "\n\n##### Worked example\n\nExample text.\n\n" + line)
+
     def test_legacy_issue_keeps_recommendations_and_workflows(self):
         report = parse_report(FIXTURES / "pilot-2026-01-01.md")
         self.assertEqual(report["date"], "2026-01-01")

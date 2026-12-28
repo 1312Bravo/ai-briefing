@@ -1,4 +1,16 @@
 // Page state and interactions; uses shared.js helpers and issue.js rendering.
+// Print the supporting text too, then restore the reader's disclosure choices.
+const articleDetailsBeforePrint = new Map();
+window.addEventListener('beforeprint', () => {
+  for (const detail of document.querySelectorAll('.article-detail')) {
+    if (!articleDetailsBeforePrint.has(detail)) articleDetailsBeforePrint.set(detail, detail.open);
+    detail.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const [detail, open] of articleDetailsBeforePrint) detail.open = open;
+  articleDetailsBeforePrint.clear();
+});
 const params = new URLSearchParams(location.search);
 const datedIssue = editions.find(edition => edition.date === params.get('edition'));
 const report = datedIssue ?? editions[0];

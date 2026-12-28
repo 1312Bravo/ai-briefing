@@ -12,6 +12,8 @@ The ChatGPT scheduled cloud workflow has researched and written a test report to
 
 ## Interface preview
 
+News stories can include an inline Read more section, and Current State tasks can include See a worked example. These optional expansions keep background and examples on the same page. Essential explanations, steps and checks remain visible. Use the H5 markers described in [the report format](prompts/report.md) to author them. Older editions retain their existing presentation.
+
 From the repository root, run these commands, then open [the local preview](http://127.0.0.1:8765). Run the build again after adding or editing a report.
 
 ```powershell

@@ -25,6 +25,8 @@ Give news a factual lead identifying the development and date, followed by its p
 
 Write the summary and takeaways to match the finished issue. Build front-page links from the final story and task order using the report's anchor rules. Keep the pricing schema intact and escape literal table pipes.
 
+Follow the commissioned news hierarchy, with extra attention to main providers and relevance determining story depth and placement. For Worth Your Time, turn the researcher's content notes into short descriptive paragraphs, usually three or four useful sentences. Explain the topic, central argument or approach, and concrete takeaway, adding the intended reader when useful. Attribute opinions and measured results accurately. Follow the report's credit and single-line bullet format, and flag missing content evidence instead of expanding a title into an unsupported description.
+
 ## Handoff
 
 Return complete draft Markdown and a short review note outside the issue containing the coverage window, verification date, important gaps and deliberate omissions. Retain the evidence brief for subsequent checks. The draft still needs editorial styling, factual review and format validation.

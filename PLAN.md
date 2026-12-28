@@ -52,6 +52,35 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [x] Document when design work runs and the discussion required before substantial visual changes.
 - [x] Validate eight skills, seven agent definitions and 61 local links. Smoke-test the designer's scope and style preservation through a general subagent following its saved definition, with code inspection only.
 
+## Designer review and refinements
+
+- [x] Review the existing source with the newspaper designer. Browser inspection exposed an older served build that does not match the workspace assets.
+- [x] Refine focus indicators, model-guide minimum width, workflow subtitle weight and numeric pricing columns. Record reusable decisions in `notes/ui-style.md`.
+- [x] Pass 27 Python tests, four JavaScript tests and the strict build for both editions.
+- [x] Restore current-build browser access through the host preview at port 8768. Confirm the revised Overview and Worth Your Time presentation on desktop and a 390px viewport during the second editorial pass.
+- [ ] Complete remaining pricing, archived-page and print checks, including table fit, keyboard focus, long selections and print clipping.
+
+## Second editorial refinement
+
+- [x] Review the current issue with the copy editor and inspect the live reading layout using the designer's recommendations.
+- [x] Apply six wording edits and refine Worth Your Time title hierarchy, preserving source links, navigation targets, pricing rows and visual identity.
+- [x] Pass 27 Python tests, four JavaScript tests and the strict build. Verify the revised Overview and Worth Your Time on desktop and a 390px viewport, then restore the normal viewport.
+
+## Filter presentation
+
+- [x] Simplify provider choices into wrapping plain names, quiet group labels, fewer rules and one shared search hint.
+- [x] Verify desktop and 390px presentation, multi-selection and removal, provider-search hiding, model alternatives and task filtering. Pass four JavaScript tests, syntax checks and the strict build.
+- [x] Flatten the provider selector into one alphabetical index with an inline All providers reset. Verify multi-selection/reset in pricing and news, desktop and 390px presentation, four UI tests and the strict build.
+
+## Editorial priorities and UI cleanup
+
+- [x] Update five editorial skills and shared prompts for main-provider research attention with relevance determining publication and depth.
+- [x] Require informative Worth Your Time paragraphs grounded in inspected material and preserve the renderer's bullet format.
+- [x] Remove search borders and focus boxes, use an underlined label for keyboard focus, and remove the news provider-coverage explanation. Verify the live controls, eight skills, UI tests and strict build.
+- [x] Agree on useful visible articles with optional inline background for news and worked examples for workflows.
+- [x] Add optional H5 report markers, validated parsing, accessible inline disclosures and print handling while preserving older issues.
+- [x] Add comparison methodology to the lead Codex story and an illustrative spreadsheet reconciliation example. Pass 34 Python tests, six UI tests and the strict build. Verify news keyboard expansion and mobile worked-example rendering. Print opening/restoration is tested automatically, with visual print layout still pending.
+
 ## Newsletter interface
 
 - [x] Present each dated report as a newspaper-style issue with a separate page for each major section.

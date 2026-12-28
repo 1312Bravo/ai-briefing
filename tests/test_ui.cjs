@@ -81,3 +81,51 @@ test('absent optional content does not add empty section pages', () => {
   Object.assign(report, { prices: [], sources: '', worthYourTime: '', promptNote: '' });
   assert.deepEqual(Array.from(context.issueSections(report), section => section.id), ['overview', 'news', 'current-state']);
 });
+
+test('article details stay optional, escaped and attached to their own story or task', () => {
+  const report = currentReport();
+  assert.ok(!render(report, 'news').includes('class="article-detail"'));
+  assert.ok(!render(report, 'current-state').includes('class="article-detail"'));
+  report.newsGroups[0].stories[0].detail = '<p>Supporting news evidence.</p>';
+  report.newsGroups[0].stories[0].title = 'A <release>';
+  report.areas[0].tasks[0].detail = '<p>A worked example.</p>';
+  const news = render(report, 'news');
+  const guide = render(report, 'current-state');
+  assert.ok(news.includes('<details class="article-detail">'));
+  assert.ok(!news.includes('<details class="article-detail" open'));
+  assert.ok(news.includes('Read more<span class="sr-only"> for A &lt;release&gt;</span>'));
+  assert.ok(news.includes('<p>Supporting news evidence.</p>'));
+  assert.ok(!news.includes('A worked example.'));
+  assert.ok(guide.includes('See a worked example'));
+  assert.ok(guide.includes('<p>A worked example.</p>'));
+  assert.ok(guide.includes('Draft &lt;a note&gt; &amp; check it.'));
+});
+
+test('printing includes article details and restores each reader choice afterward', () => {
+  const handlers = {};
+  const details = [{ open: false }, { open: true }];
+  const element = { textContent: '', innerHTML: '', setAttribute() {}, addEventListener() {}, querySelectorAll: () => [] };
+  const page = vm.createContext({
+    URLSearchParams,
+    editions: [currentReport()],
+    location: { search: '', hash: '' },
+    document: {
+      querySelector: () => element,
+      querySelectorAll: selector => selector === '.article-detail' ? details : [],
+    },
+    window: { addEventListener: (name, handler) => { handlers[name] = handler; } },
+  });
+  for (const name of ['shared.js', 'issue.js', 'app.js']) {
+    vm.runInContext(readFileSync(path.join(__dirname, '..', 'ui', name), 'utf8'), page);
+  }
+  handlers.beforeprint();
+  handlers.beforeprint();
+  assert.deepEqual(details.map(item => item.open), [true, true]);
+  handlers.afterprint();
+  assert.deepEqual(details.map(item => item.open), [false, true]);
+  details[0].open = true;
+  details[1].open = false;
+  handlers.beforeprint();
+  handlers.afterprint();
+  assert.deepEqual(details.map(item => item.open), [true, false]);
+});

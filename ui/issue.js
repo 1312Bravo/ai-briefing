@@ -7,22 +7,21 @@ function referenceLink(href, label) {
   return `<a class="reference-link" href="${escapeText(href)}" aria-label="${escapeText(label)}">[link]</a>`;
 }
 
+function articleDetail(content, label, title) {
+  if (!content) return '';
+  return `<details class="article-detail">
+    <summary>${escapeText(label)}<span class="sr-only"> for ${escapeText(title)}</span></summary>
+    <div class="article-detail-body">${content}</div>
+    </details>`;
+}
+
 function providerFilterMenu(names) {
-  const mainProviders = ['Alibaba Cloud', 'Anthropic', 'DeepSeek', 'Google', 'Meta', 'Mistral', 'OpenAI', 'xAI'];
   const providers = [...names].sort((a, b) => a.localeCompare(b, 'en'));
   const button = name => `<button type="button" class="filter-option" data-provider-option="${escapeText(name)}"
     aria-pressed="${name === ''}">${escapeText(name || 'All providers')}</button>`;
-  const group = (title, names, open) => names.length ? `<details class="filter-group"${open ? ' open' : ''}>
-    <summary>${title}</summary><div class="filter-options">${names.map(button).join('')}</div>
-    </details>` : '';
   return `<details class="filter-menu">
     <summary>Provider · <span data-provider-selection>All providers</span></summary>
-    <div class="filter-options-panel">
-      <p class="note">Select one or more providers. Select again to remove.</p>
-      ${button('')}
-      ${group('Main providers', providers.filter(name => mainProviders.includes(name)), true)}
-      ${group('Other providers', providers.filter(name => !mainProviders.includes(name)), false)}
-    </div>
+    <div class="filter-options">${button('')}${providers.map(button).join('')}</div>
     </details>`;
 }
 
@@ -32,13 +31,12 @@ function priceSearches(report) {
     ${providerFilterMenu(report.priceProviders)}
     <div class="price-searches" role="search" aria-label="Search pricing">
       <label data-provider-search-label>Provider
-        <input type="search" data-price-search="provider" placeholder="Search providers" autocomplete="off" aria-describedby="provider-search-hint">
-        <span class="search-hint" id="provider-search-hint">Contains any name, e.g. OpenAI | Anthropic.</span>
+        <input type="search" data-price-search="provider" placeholder="Any provider" autocomplete="off" aria-describedby="pricing-search-hint">
       </label>
       <label>Model
-        <input type="search" data-price-search="model" placeholder="Search models" autocomplete="off" aria-describedby="model-search-hint">
-        <span class="search-hint" id="model-search-hint">Contains any name, e.g. Luna | Sonnet | Flash.</span>
+        <input type="search" data-price-search="model" placeholder="Any model" autocomplete="off" aria-describedby="pricing-search-hint">
       </label>
+      <span class="search-hint" id="pricing-search-hint">Separate alternatives with |.</span>
     </div>
     <span class="price-count" role="status" data-price-count>${count} ${count === 1 ? 'entry' : 'entries'}</span>
   </div>`;
@@ -97,16 +95,13 @@ function newsSection(report) {
         <h4 id="${id}-heading">${escapeText(story.title)}
           ${referenceLink(issueLink(report, 'news', id), `Permalink to ${story.title}`)}</h4>
         ${story.content}
+        ${articleDetail(story.detail, 'Read more', story.title)}
         </article>`;
     }).join('');
     return `<section class="provider-stories" id="news-provider-${index + 1}" data-news-provider="${escapeText(group.name)}">
       <h3>${escapeText(group.name)}</h3>${group.content}${stories}</section>`;
   }).join('');
-  const coverage = groups.length && report.prices.length ? `<p class="provider-coverage">
-    This filter lists providers with stories in this issue. See
-    <a href="${escapeText(issueLink(report, 'pricing', 'full-pricing'))}">Pricing &amp; Value</a>
-    for more providers.</p>` : '';
-  return section('news', 'What’s New', report.news + coverage + (groups.length > 1 ? providerFilterMenu(groups.map(group => group.name)) : '') + providers);
+  return section('news', 'What’s New', report.news + (groups.length > 1 ? providerFilterMenu(groups.map(group => group.name)) : '') + providers);
 }
 
 function promptBlock(report, index, taskHeading) {
@@ -153,6 +148,7 @@ function currentState(report) {
         ${task.content}
         ${task.confidence ? `<p class="note"><strong>Confidence</strong> · ${task.confidence}</p>` : ''}
         ${task.workflow === undefined ? '' : promptBlock(report, task.workflow, heading)}
+        ${articleDetail(task.detail, 'See a worked example', task.title)}
       </article>`;
     }).join('');
     return `<section class="workflow-area" id="area-${index + 1}">
