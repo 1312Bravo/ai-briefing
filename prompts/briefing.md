@@ -10,7 +10,7 @@ For a trial or any run without an authorized publishing destination, return the 
 
 ## Skill workflow
 
-For a complete issue, use [editor-in-chief](../.agents/skills/editor-in-chief/SKILL.md) to commission the edition, coordinate the specialist desks, resolve review findings and deliver the draft for human approval. That skill owns the production sequence and routes to research, model analysis, workflow advice, writing, copy editing and fact checking.
+For a complete issue, use [editor-in-chief](../.agents/skills/editor-in-chief/SKILL.md) to commission the edition, coordinate the specialist desks, resolve review findings and deliver the draft for human approval. That skill owns the production sequence and routes to research, model analysis, pricing analysis, workflow advice, writing, copy editing and fact checking.
 
 The editor-in-chief also sets section balance and intended story depth for each edition. Use [newspaper design](../.agents/skills/newspaper-design/SKILL.md) when visual improvements are requested or a concrete layout problem needs attention. Routine editions reuse the existing template. Preserve the established minimalist newspaper style and discuss substantial visual changes with the user before implementation.
 

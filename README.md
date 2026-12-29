@@ -45,13 +45,14 @@ Parser and build tests use small fictional editions in `tests/fixtures/reports/`
 
 ## Editorial skills
 
-The production workflow in [the briefing](prompts/briefing.md#skill-workflow) uses the main Codex agent as editor-in-chief, supervising six regular editorial agents and one designer used when needed. Each specialist follows one primary skill and its linked editorial references.
+The production workflow in [the briefing](prompts/briefing.md#skill-workflow) uses the main Codex agent as editor-in-chief, supervising seven regular editorial agents and one designer used when needed. Each specialist follows one primary skill and its linked editorial references.
 
 | Newspaper role | Codex agent | Primary skill |
 | --- | --- | --- |
 | Editor-in-chief | Main thread | [editor-in-chief](.agents/skills/editor-in-chief/SKILL.md) |
 | Research reporter | [research_reporter](.codex/agents/research_reporter.toml) | [ai-research](.agents/skills/ai-research/SKILL.md) |
-| Models and pricing analyst | [model_analyst](.codex/agents/model_analyst.toml) | [model-analysis](.agents/skills/model-analysis/SKILL.md) |
+| Model analyst | [model_analyst](.codex/agents/model_analyst.toml) | [model-analysis](.agents/skills/model-analysis/SKILL.md) |
+| Pricing and value analyst | [pricing_analyst](.codex/agents/pricing_analyst.toml) | [pricing-analysis](.agents/skills/pricing-analysis/SKILL.md) |
 | Service journalist | [workflow_advisor](.codex/agents/workflow_advisor.toml) | [workflow-advice](.agents/skills/workflow-advice/SKILL.md) |
 | Staff writer | [staff_writer](.codex/agents/staff_writer.toml) | [newsletter-writing](.agents/skills/newsletter-writing/SKILL.md) |
 | Copy editor | [copy_editor](.codex/agents/copy_editor.toml) | [editorial-style](.agents/skills/editorial-style/SKILL.md) |
@@ -62,7 +63,11 @@ Agent definitions live in `.codex/agents/`, Codex's project discovery directory.
 
 In a Codex session that discovers repository skills, invoke a focused skill by name, for example `$editorial-style`, and identify the draft to edit. For a full issue, invoke `$editor-in-chief` or ask the agent to follow `prompts/briefing.md` with the desired coverage window and draft destination. If newly added skills are absent from the session's skill list, open a fresh session or explicitly ask the agent to read the relevant `SKILL.md`.
 
-The editor-in-chief keeps an issue brief, selects stories after research and routes revisions to the relevant desk. The usual sequence is research, commissioning, analysis, workflow advice, writing, copy editing and fact checking, followed by final editorial review. A failed check sends affected material back for correction and rechecking. Human approval governs publication. Review performed by the same agent is described as self-review.
+The editor-in-chief keeps an issue brief, selects stories after research and routes revisions to the relevant desk. The usual sequence is research, commissioning, model and pricing analysis, workflow advice, writing, focused specialist peer review, copy editing and fact checking, followed by final editorial review. The [peer-review guide](prompts/peer-review.md) assigns news framing to the researcher, capabilities to the model analyst, billing and value claims to the pricing analyst, and practical usefulness to the workflow advisor. The writer addresses findings, the copy editor gives titles a dedicated pass, and material corrections receive targeted rechecks. Human approval governs publication. Review performed by the same agent is described as self-review.
+
+The pricing analyst researches public API rates, subscription terms and usage limits, and develops value recommendations with the model analyst's task evidence. Pricing & Value uses structured quick choices, selective provider guidance and labeled row notes alongside the existing table. These editorial additions use the current report format. Provider guidance in the introduction remains independent of table filters. See [the editorial decisions](notes/editorial-workflow.md#pricing-and-model-choices) for scope and responsibilities.
+
+Practical examples belong in What's New as well as Current State. Suitable news articles can include a short Try it, an Example prompt and a separate Check, using ordinary paragraphs. Current State supports fuller workflows, task prompts and optional worked examples. See the [editorial decisions and example](notes/editorial-workflow.md) for a small exercise and the distinction between an illustrative answer and an actual model trial.
 
 For every edition, the editor-in-chief sets section balance and assigns story treatments such as lead, standard article or brief update. The writer follows that guidance, and the copy editor refines titles and prose. Length guidance stays flexible so major developments receive useful depth and minor updates stay concise.
 

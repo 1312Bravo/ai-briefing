@@ -24,14 +24,15 @@ In Codex, act as editor-in-chief in the main thread and delegate the specialist 
 | Agent | Primary skill and handoff |
 | --- | --- |
 | `research_reporter` | [AI research](../ai-research/SKILL.md) gathers dated evidence, story candidates, provider coverage and curated suggestions. |
-| `model_analyst` | [Model analysis](../model-analysis/SKILL.md) supplies comparisons, model guide rows and cost calculations. |
+| `model_analyst` | [Model analysis](../model-analysis/SKILL.md) supplies capability comparisons, task fit, effort settings and editorial model ordering. |
+| `pricing_analyst` | [Pricing analysis](../pricing-analysis/SKILL.md) researches prices, plans and limits, calculates example costs and recommends value using the model evidence. |
 | `workflow_advisor` | [Workflow advice](../workflow-advice/SKILL.md) develops practical tasks, examples and result checks. |
 | `staff_writer` | [Newsletter writing](../newsletter-writing/SKILL.md) assembles the commissioned stories and advice into a coherent issue. |
 | `copy_editor` | [Editorial style](../editorial-style/SKILL.md) refines language, headlines and consistency while retaining meaning and structure. |
 | `fact_checker` | [Fact checking](../fact-checking/SKILL.md) checks final claims and format and returns corrections and unresolved issues. |
 | `newspaper_designer` | [Newspaper design](../newspaper-design/SKILL.md) reviews or improves the reusable visual system when requested or when a concrete layout problem needs attention. |
 
-The first six specialists form the regular editorial workflow. Commission the newspaper designer for template improvements or specific rendering problems. Routine issues reuse the existing design. Keep wording and section balance with the editorial desks, and route typography, spacing and responsive behavior to the designer. Discuss substantial visual changes with the user before implementation.
+The first seven specialists form the regular editorial workflow. Commission the newspaper designer for template improvements or specific rendering problems. Routine issues reuse the existing design. Keep wording and section balance with the editorial desks, and route typography, spacing and responsive behavior to the designer. Discuss substantial visual changes with the user before implementation.
 
 Start with research, then select and order stories by reader consequence, novelty and evidence. Keep broad provider discovery separate from the decision to publish a story. A provider can warrant a pricing entry without warranting news. Avoid padding a quiet week or filling section quotas. Revisit the issue brief when research changes the likely lead.
 
@@ -41,9 +42,19 @@ Commission useful Worth Your Time descriptions from inspected material. Require 
 
 Commission analysis and workflows with clear reader questions and the evidence already gathered. Pass each desk the issue brief, relevant source records and its current assignment. Keep claim-to-source connections through every handoff. Ask for missing work specifically instead of restarting the whole issue.
 
+Commission pricing research even in a quiet news cycle. Model and pricing research can proceed independently after the research brief, with task and billing findings exchanged through the editor-in-chief before value recommendations are finalized. Match findings by provider, model version, product or billing host and verification date. Integrate their fields into the existing model table. Resolve disagreements and commission the structured quick choices and provider guidance before writing. Keep essential limits with recommendations and preserve separate API and subscription comparisons.
+
 For focused requests, use only the relevant desks. Keep research, writing and final fact checking in separate agent contexts when delegation is available. Commission dependent stages after their inputs arrive. Independent assignments may run in parallel within the session's limits. Keep specialist output in handoffs by default and integrate the shared draft yourself to avoid competing edits.
 
 Start the final fact checker in a fresh context when supported. Supply the final draft, raw sources and verification criteria without the writer's private drafting history. Give specialists specific follow-up assignments when findings require corrections. Report any fallback to general subagents or sequential self-review, and never describe a plan or instruction file as an agent that actually ran.
+
+## Commission peer review
+
+After the first assembled draft, commission the focused reviews in [specialist peer review](../../../prompts/peer-review.md) before copy editing. Give the researcher lead news and summaries, the model analyst capability assumptions, the pricing analyst billing and value claims, and the workflow advisor news and tasks that benefit from a practical check. Give each desk relevant excerpts and evidence. Route findings to their owners and record resolutions in the issue brief. Ask for targeted rechecks of material corrections.
+
+Commission practical material in What's New as well as Current State. For a suitable news story, ask the workflow advisor for a small exercise, example prompt or access check tied to the reported change. Keep the inputs, action and result check with the article so it is useful on its own. Use Current State for fuller workflows and optional worked examples. Avoid repeating a complete exercise in both sections or requiring one for every announcement.
+
+Give titles explicit editorial attention. Ask the copy editor for a dedicated title pass on the revised draft, then review the set for story priorities, distinct reader benefits and agreement with Overview. Resolve substantive angle changes before final fact checking. Keep titles accurate to the final article and its evidence.
 
 ## Resolve findings and close the edition
 

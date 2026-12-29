@@ -25,6 +25,10 @@ Preserve dates, quantities, units, model versions, citations, confidence and unc
 
 Read the headlines and summary on their own to check that they remain accurate without surrounding caveats. Avoid turning a qualified finding into a universal recommendation. Check attribution and link placement after combining paragraphs. Use short paragraphs, useful subheadings and parallel labels within the supported Markdown format for comfortable reading on narrow screens.
 
+Perform the dedicated title pass in [specialist peer review](../../../prompts/peer-review.md). Treat article and task titles as an editorial priority. Read the full set together for clear subjects, concrete changes or outcomes, variety and repeated promises. Then verify each title against its article, including limitations whose omission would mislead. Offer a stronger title when the existing one is vague or undersells a supported reader benefit. Send substantive changes of angle to the editor-in-chief and preserve the supported heading structure.
+
+Review practical additions in What's New and Current State for a clear purpose, supplied inputs, an understandable prompt or action and a recognizable result check. Remove generic exercises that add no insight to the article. Flag missing technical or factual details for the relevant specialist through the editor-in-chief.
+
 Preserve the editor-in-chief's relevance-based news hierarchy. In Worth Your Time, retain substantive detail about the piece's topic, argument or approach and reader takeaway. Tighten filler without reducing informative descriptions to generic endorsements. Use the report's flexible paragraph guidance and preserve attribution and any access limitations.
 
 ## Handoff

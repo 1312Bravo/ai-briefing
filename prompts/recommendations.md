@@ -22,6 +22,8 @@ Current State is the standing guide to what works now. Each task should have an 
 
 Include practical workflows and copyable prompts for tools that fit the task, such as Cursor or Codex for coding. State access requirements where known. Offer a lower usage option where evidence supports it.
 
+Supply short practical additions for suitable What's New articles too. Tie each to the story's capability, access change or reader decision. Give a clear learning goal, small public or illustrative inputs, a prompt or action, an expected result and an independent check with a next step if it fails. Keep the addition useful on the news page. Longer exercises belong in Current State. Follow the report's ordinary paragraph format for news prompts. Keep trials actually performed distinguishable from proposed exercises and independently checked answer keys.
+
 When recommending a trial, suggest one representative task with a checkable answer. Compare correctness, rework and observed usage when available. Escalate reasoning effort or model strength when a specific check fails or the task warrants deeper analysis.
 
 Compare with the previous report when available. Explain recommendation changes when they affect a reader's decision. Carry forward a sound choice when it still helps, with updated evidence and access details as needed.

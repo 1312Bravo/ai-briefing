@@ -8,11 +8,16 @@ Use this compact outline in the working context when commissioning a complete ed
 - Reader priorities and authorized draft or publication destination.
 - For each commissioned item, its reader question, proposed treatment, useful visible explanation, optional expansion and evidence gaps.
 - Assignments and required handoffs, including relevant evidence for each desk.
+- Planned practical additions in What's New and Current State, with a reader goal and a checkable result.
 
 ## Review
 
-- Research and model analysis received, with unresolved source or access limitations.
+- Research, model analysis and pricing analysis received, with unresolved source or access limitations.
+- Quick choices and provider guidance agree with task evidence, billing channels and the table. Essential limits stay beside recommendations, with structured row notes and separate API and subscription comparisons.
 - Writing and copy editing complete, with changes to facts sent back for verification.
+- Focused [peer reviews](peer-review.md) received before copy editing, with owners and dispositions for findings and targeted recheck results for material corrections.
+- Dedicated title review complete, confirming that titles agree with articles, offer distinct reader benefits and have updated Overview links or anchors.
+- Practical examples reviewed for inputs, setup, expected results and failure checks. Distinguish illustrative answer checks from actual model trials.
 - Independent factual review result and disposition of material findings.
 - Format validation result for the actual final draft, stating whether executable or manual.
 - Rendered-page review of headline wrapping, expanded content and pricing fit on desktop and a narrow screen. Include an archive check for shared template changes and print when affected. Record unavailable checks and route concrete problems to the designer.

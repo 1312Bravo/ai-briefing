@@ -16,6 +16,8 @@ Review news selection against the research prompt's priorities. Main providers r
 
 Review placement and coverage across the issue. Current State should contain useful advice that stands on its own, with optional prompts tied to the task. Avoid repeating a general prompting lesson in each workflow. Check for a useful mix of everyday and specialist tasks, and varied reading or viewing suggestions. Add examples only when they address a distinct need. Preserve the editorial order of curated picks.
 
+Review practical additions in What's New on the news page itself. Confirm that inputs, action or example prompt, expected result and a separate check are available above any optional expansion. Verify relevant access assumptions and answer keys. Make sure the exercise teaches something relevant to the story, avoids duplicating a complete Current State task and does not imply an unperformed model trial. News prompts use ordinary paragraphs, while task prompts use the supported blockquote format.
+
 Check that the overview starts with the most useful summary and takeaways before the linked headlines, and agrees with the deeper sections. Review the H1 and story/task titles: each must accurately describe the concrete change or useful outcome without unsupported claims or clickbait. Check whether news explains the practical consequence and whether each workflow separates the example from the result check. Remove repeated or filler explanations and keep short paragraphs readable on narrow screens. Verify that changes are compared with the actual previous report when available. Keep unknown prices and access limits explicit. Confirm that examples fit the reader's tools.
 
 Check summary ranges against the exact selection they describe. Distinguish highlighted cost examples from the full table's range. Keep unavailable or incomparable rates out of example-bill calculations.
@@ -25,6 +27,8 @@ Verify that each front-page link points to an existing story or task in the same
 Check that benchmark figures identify the tested model and effort. Keep benchmark cost, public API prices and actual plan charges distinct. Calibrate confidence to the evidence for the reader's task.
 
 Check Pricing & value against the rolling provider list, even for providers with no news. Confirm that each price has a source and is tied to the correct developer, billing host, model version, currency, unit and tier. Show meaningful coverage gaps or unverifiable rates. If including example costs, recalculate them using the same workload and compare only rates with a compatible basis.
+
+Check that quick choices and provider guidance explain a starting option, its reason and a useful switch condition. Require task evidence for claims of suitability and verified billing terms for value claims. Confirm that subscriptions disclose their billing period and commitment when quoted, and do not imply API usage is included without evidence. Keep important limits beside recommendations and the date and example workload before the table. Structured row notes must preserve the evidence and conditions that affect a reader's decision.
 
 Check all proposed repository content for personal information, employer details, internal queries or documents, account identifiers, credentials and private usage records. Remove private details before writing. Use public sources and generic examples.
 

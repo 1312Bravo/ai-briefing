@@ -29,6 +29,8 @@ For Worth Your Time, inspect substantive content before recommending it. Hand th
 
 ## Handoff
 
+When assigned [peer review](../../../prompts/peer-review.md), check the writer's lead articles, titles and summaries against the supplied source records. Flag lost qualifications, unsupported reader consequences and practical examples that assume an undocumented capability. Return specific corrections or evidence gaps to the editor-in-chief for routing.
+
 Return a compact research brief containing the following information.
 
 - Story candidates with provider or tool, material change, event date, reader consequence, suggested priority and prior coverage.

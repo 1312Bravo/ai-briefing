@@ -31,6 +31,37 @@ Build an AI newsletter for a broad audience. Each issue covers what changed and 
 - [x] Inspect the active weekly task and its completed December 28 draft result. Automatic publication under the revised task remains to be verified in a later run.
 - [x] Refine the interface preview following the agreed visual direction.
 
+## Peer review and practical value
+
+- [x] Add a focused review round between the first draft and copy editing, with specific responsibilities and recorded resolutions.
+- [x] Strengthen practical examples in What's New and Current State, including inputs, a prompt or action, an expected result and a separate check.
+- [x] Give article titles a dedicated copy-editing pass and check them against the final articles.
+- [x] Review the instructions with specialists and validate references, agent definitions and example rendering.
+
+The initial implementation uses the existing sections and Markdown format. A separate practical tab or special edition remains a product option for discussion.
+
+Validation covered eight skills, seven agent definitions and 86 local links. A temporary report fixture confirmed that the news exercise renders as visible Try it, Example prompt and Check paragraphs above Read more, with the existing task prompt intact. The workflow advisor and copy editor reviewed the approach, and a fresh fact checker found no material instruction inconsistencies. The illustrative answer key was checked against its source notes. A complete edition using the revised review sequence remains to be evaluated.
+
+## Dedicated pricing analyst
+
+- [x] Add a pricing-analysis skill and pricing_analyst agent for public billing research and task-specific value recommendations.
+- [x] Separate capability and billing responsibilities, integrate both handoffs and update regular team routing.
+- [x] Structure quick choices, provider guidance and row notes using the existing report format.
+- [x] Validate discovery files, references, representative behavior and format compatibility, then obtain independent review.
+
+The existing sections and table schema are retained. The change concerns the Pricing & Value summary and notes. Provider filtering of explanatory prose and richer row disclosures remain design options for discussion.
+
+Validation covered nine skill definitions, eight agent TOML files and 95 local links. The bundled skill validator lacked PyYAML, so direct metadata and reference checks were used. A temporary report fixture verified structured pricing prose and inline row labels while preserving table columns and example bills. Both existing reports parse. A general subagent following the new pricing definition passed a fictional billing and recommendation trial, including tier thresholds, annual subscription terms and insufficient task evidence. The model analyst reviewed the responsibility split, the designer reviewed format constraints from source, and a fresh fact checker found no material gaps. Native discovery of the new role and a live pricing-research run remain unverified. Published reports and the external schedule were not changed.
+
+## December 28 republication
+
+- [ ] Publish the approved peer-review and pricing-agent instructions to main.
+- [ ] Research and revise the December 28 issue using a December 28 05:30 Europe/Ljubljana cutoff and news through December 27.
+- [ ] Complete specialist peer review, title editing, independent fact checking and format/rendering checks.
+- [ ] Publish the validated revision and verify the Pages deployment and saved content.
+
+Preserve the publication date and previous issue. Mark retrospective verification accurately and keep later developments outside this edition.
+
 ## Editorial skills
 
 - [x] Add reusable research, model analysis, workflow advice, writing, editorial style and fact-checking skills under `.agents/skills/`.
