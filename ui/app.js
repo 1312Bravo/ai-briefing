@@ -60,6 +60,109 @@ function priceSearchTerms(query) {
     .filter(Boolean);
 }
 
+// Suggestions apply to the term at the caret, preserving other | alternatives.
+function priceSearchSegment(value, caret = value.length) {
+  const start = caret > 0 ? value.lastIndexOf('|', caret - 1) + 1 : 0;
+  const next = value.indexOf('|', caret);
+  const end = next < 0 ? value.length : next;
+  return { start, end, term: value.slice(start, end).trim() };
+}
+
+function replacePriceSearchSegment(value, caret, replacement) {
+  const { start, end } = priceSearchSegment(value, caret);
+  const prefix = value.slice(0, start) + (start ? ' ' : '');
+  const space = end < value.length && /\s$/.test(value.slice(start, end)) ? ' ' : '';
+  return { value: prefix + replacement + space + value.slice(end), caret: prefix.length + replacement.length };
+}
+
+function closePriceSuggestions(field) {
+  const input = field.querySelector('[data-price-search]');
+  field.querySelector('.price-suggestions').hidden = true;
+  input.setAttribute('aria-expanded', 'false');
+  input.removeAttribute('aria-activedescendant');
+}
+
+function showPriceSuggestions(input) {
+  const field = input.closest('.price-field');
+  const list = field.querySelector('.price-suggestions');
+  const table = input.closest('.pricing-table');
+  const term = priceSearchSegment(input.value, input.selectionStart ?? input.value.length).term.toLowerCase();
+  field.querySelector('.price-clear').hidden = !input.value;
+  closePriceSuggestions(field);
+  list.replaceChildren();
+  if (!term) return;
+  const names = new Set([...table.querySelectorAll('[data-price-row]')].map(row =>
+    input.dataset.priceSearch === 'provider' ? row.dataset.priceRow
+      : row.dataset.model || row.querySelector('tr').cells[1].textContent));
+  const matches = [...names].filter(name => name.toLowerCase().includes(term)).sort((a, b) => a.localeCompare(b, 'en'));
+  for (const [index, name] of matches.entries()) {
+    const option = document.createElement('li');
+    option.id = `${list.id}-${index}`;
+    option.setAttribute('role', 'option');
+    option.setAttribute('aria-selected', 'false');
+    option.dataset.priceSuggestion = name;
+    option.textContent = name;
+    list.append(option);
+  }
+  if (matches.length) {
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function choosePriceSuggestion(input, name) {
+  const result = replacePriceSearchSegment(input.value, input.selectionStart ?? input.value.length, name);
+  input.value = result.value;
+  input.focus();
+  input.setSelectionRange(result.caret, result.caret);
+  closePriceSuggestions(input.closest('.price-field'));
+  updatePriceFilters(input.closest('.pricing-table'));
+}
+
+main.addEventListener('keydown', event => {
+  const input = event.target.closest('[data-price-search]');
+  if (!input) return;
+  const field = input.closest('.price-field');
+  const list = field.querySelector('.price-suggestions');
+  if (event.key === 'Escape') {
+    closePriceSuggestions(field);
+    return;
+  }
+  if (event.key === 'Enter' && !list.hidden) {
+    const selected = list.querySelector('[aria-selected="true"]');
+    if (selected) {
+      event.preventDefault();
+      choosePriceSuggestion(input, selected.dataset.priceSuggestion);
+    }
+    return;
+  }
+  if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+  if (list.hidden) showPriceSuggestions(input);
+  if (list.hidden) return;
+  event.preventDefault();
+  const options = [...list.children];
+  const current = options.findIndex(option => option.getAttribute('aria-selected') === 'true');
+  const next = current < 0 ? (event.key === 'ArrowDown' ? 0 : options.length - 1)
+    : (current + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+  options.forEach((option, index) => option.setAttribute('aria-selected', String(index === next)));
+  input.setAttribute('aria-activedescendant', options[next].id);
+  options[next].scrollIntoView({ block: 'nearest' });
+});
+
+main.addEventListener('focusin', event => {
+  if (event.target.matches('[data-price-search]')) showPriceSuggestions(event.target);
+});
+main.addEventListener('focusout', event => {
+  if (event.target.matches('[data-price-search]')) closePriceSuggestions(event.target.closest('.price-field'));
+});
+main.addEventListener('keyup', event => {
+  if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+    && event.target.matches('[data-price-search]')) showPriceSuggestions(event.target);
+});
+main.addEventListener('pointerdown', event => {
+  if (event.target.closest('[data-price-suggestion]')) event.preventDefault();
+});
+
 function updatePriceFilters(table) {
   const rows = [...table.querySelectorAll('[data-price-row]')];
   const selectedProviders = JSON.parse(table.dataset.selectedProviders || '[]');
@@ -84,6 +187,7 @@ main.addEventListener('input', event => {
   if (event.target.matches('[data-price-search]')) {
     const table = event.target.closest('.pricing-table');
     updatePriceFilters(table);
+    showPriceSuggestions(event.target);
   }
 });
 
@@ -104,7 +208,10 @@ function setProviderSelection(section, selected) {
     document.querySelector('#announcement').textContent = names ? `Showing news for ${names}.` : 'Showing all providers.';
   } else {
     section.querySelector('[data-provider-search-label]').hidden = selected.size > 0;
-    section.querySelector('[data-price-search="provider"]').value = '';
+    const providerField = section.querySelector('[data-provider-search-label]');
+    providerField.querySelector('[data-price-search]').value = '';
+    providerField.querySelector('.price-clear').hidden = true;
+    closePriceSuggestions(providerField);
     updatePriceFilters(section);
   }
 }
@@ -119,6 +226,26 @@ function toggleProvider(section, name) {
 
 main.addEventListener('click', async event => {
   const announcement = document.querySelector('#announcement');
+  if (event.target.matches('[data-price-search]')) {
+    showPriceSuggestions(event.target);
+    return;
+  }
+  const suggestion = event.target.closest('[data-price-suggestion]');
+  if (suggestion) {
+    const input = suggestion.closest('.price-field').querySelector('[data-price-search]');
+    choosePriceSuggestion(input, suggestion.dataset.priceSuggestion);
+    return;
+  }
+  const clear = event.target.closest('[data-price-clear]');
+  if (clear) {
+    const field = clear.closest('.price-field');
+    const input = field.querySelector('[data-price-search]');
+    input.value = '';
+    input.focus();
+    showPriceSuggestions(input);
+    updatePriceFilters(input.closest('.pricing-table'));
+    return;
+  }
   const taskButton = event.target.closest('[data-guide-task]');
   if (taskButton) {
     const table = taskButton.closest('.pricing-table');
