@@ -27,15 +27,21 @@ function providerFilterMenu(names) {
 
 function priceSearches(report) {
   const count = report.prices.length;
+  const field = (name, placeholder, labelAttribute = '') => `<div class="price-field" ${labelAttribute}>
+    <label for="price-${name}">${name === 'provider' ? 'Provider' : 'Model'}</label>
+    <div class="price-input-wrap">
+      <input id="price-${name}" type="search" data-price-search="${name}" placeholder="${placeholder}"
+        autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"
+        aria-controls="price-${name}-options" aria-describedby="pricing-search-hint">
+      <button type="button" class="price-clear" data-price-clear="${name}" aria-label="Clear ${name} search" hidden>×</button>
+    </div>
+    <ul class="price-suggestions" id="price-${name}-options" role="listbox" aria-label="${name} suggestions" hidden></ul>
+  </div>`;
   return `<div class="price-controls">
     ${providerFilterMenu(report.priceProviders)}
     <div class="price-searches" role="search" aria-label="Search pricing">
-      <label data-provider-search-label>Provider
-        <input type="search" data-price-search="provider" placeholder="Any provider" autocomplete="off" aria-describedby="pricing-search-hint">
-      </label>
-      <label>Model
-        <input type="search" data-price-search="model" placeholder="Any model" autocomplete="off" aria-describedby="pricing-search-hint">
-      </label>
+      ${field('provider', 'Any provider', 'data-provider-search-label')}
+      ${field('model', 'Any model')}
       <span class="search-hint" id="pricing-search-hint">Separate alternatives with |.</span>
     </div>
     <span class="price-count" role="status" data-price-count>${count} ${count === 1 ? 'entry' : 'entries'}</span>
@@ -46,7 +52,7 @@ function priceSection(report) {
   const rows = report.prices.map(({ provider, cells, tasks, details }, rowIndex) =>
     `<tbody data-price-row="${escapeText(provider)}" data-model="${escapeText(report.prices[rowIndex].model || '')}"
       data-tasks="${escapeText((tasks || []).join(','))}">
-      <tr>${cells.map((cell, index) => index === 0
+      <tr>${cells.map((cell, index) => index === (report.priceGuide ? 1 : 0)
         ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`).join('')}</tr>
       ${details ? `<tr class="model-details"><td colspan="6"><details>
         <summary>Sources &amp; notes<span class="sr-only"> for ${escapeText(report.prices[rowIndex].model)}</span></summary>
