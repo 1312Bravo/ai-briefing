@@ -49,8 +49,9 @@ function priceSearches(report) {
 }
 
 function priceSection(report) {
-  const rows = report.prices.map(({ provider, cells, tasks, details }, rowIndex) =>
+  const rows = report.prices.map(({ provider, cells, tasks, details, taskOrders }, rowIndex) =>
     `<tbody data-price-row="${escapeText(provider)}" data-model="${escapeText(report.prices[rowIndex].model || '')}"
+      data-general-order="${rowIndex}" data-task-orders="${escapeText(JSON.stringify(taskOrders || {}))}"
       data-tasks="${escapeText((tasks || []).join(','))}">
       <tr>${cells.map((cell, index) => index === (report.priceGuide ? 1 : 0)
         ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`).join('')}</tr>
@@ -62,12 +63,13 @@ function priceSection(report) {
     ${['All tasks', 'Writing', 'Coding', 'Research', 'Data', 'Everyday use'].map((task, index) =>
       `<button type="button" data-guide-task="${index ? escapeText(task) : ''}"
         aria-pressed="${index === 0}">${escapeText(task)}</button>`).join('')}
-    </div><p class="note">Editorial order draws on published evaluations and model positioning. The best choice depends on your task.</p>` : '';
+    </div><p class="note" data-guide-order-note>All tasks uses general capability order. Select a task to see its strength order where evidence is available.</p>` : '';
   return section('pricing', 'Pricing &amp; Value', `${report.priceIntro}
     <section class="pricing-table" id="full-pricing">
       <h3>${report.priceGuide ? 'Choose a model' : 'Full pricing table'}</h3>
       ${taskFilters}
       ${priceSearches(report)}
+      <p class="table-scroll-hint note" data-table-scroll-hint hidden>Scroll to see more columns.</p>
       <div class="table-scroll" role="region" aria-label="Public API prices" tabindex="0">
         <table${report.priceGuide ? ' class="model-guide"' : ''}><caption class="sr-only">Model choices and public API prices</caption><thead><tr>${report.priceColumns.map(heading =>
           `<th scope="col">${escapeText(heading)}</th>`).join('')}</tr></thead>${rows}</table>

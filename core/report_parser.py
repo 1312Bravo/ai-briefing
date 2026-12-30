@@ -12,6 +12,7 @@ TASK_COLUMNS = ("Task", "Recommended model", "Effort", "Cost level", "Why this c
 PRICE_COLUMNS = ("Provider", "Model", "Input", "Output", "Conditions", "Where to check access")
 LEGACY_PRICE_COLUMNS = ("Provider", "Model", "Input / output", "Where to check access")
 GUIDE_COLUMNS = ("Provider", "Model", "Best for", "Thinking / effort", "Input", "Output", "Tasks", "Order", "Details")
+RANKED_GUIDE_COLUMNS = (*GUIDE_COLUMNS[:-1], "Task order", "Details")
 GUIDE_TASKS = ("Writing", "Coding", "Research", "Data", "Everyday use")
 INLINE = re.compile(r"\[([^\[\]\n]+)\]\(([^\s()]+)\)|\*\*(.+?)\*\*|`([^`]+)`")
 
@@ -84,16 +85,30 @@ def example_bill(input_rate, output_rate):
         raise ValueError("pricing rates exceed the supported calculation precision") from None
 
 
+def parse_task_order(value, tasks, model):
+    """Read optional, evidence-based ranks for individual tasks."""
+    if value == "—":
+        return {}
+    ranks = {}
+    for item in value.split(";"):
+        match = re.fullmatch(r"\s*(.+?)\s*=\s*([1-9][0-9]*)\s*", item)
+        if not match or match[1] not in tasks or match[1] in ranks:
+            raise ValueError(f"invalid task order for {model}: {value}")
+        ranks[match[1]] = int(match[2])
+    return ranks
+
+
 def parse_pricing(lines):
     if lines is None:
         return {"prices": []}
-    columns, rows, intro, notes = table(lines, PRICE_COLUMNS, LEGACY_PRICE_COLUMNS, GUIDE_COLUMNS)
+    columns, rows, intro, notes = table(lines, PRICE_COLUMNS, LEGACY_PRICE_COLUMNS, GUIDE_COLUMNS, RANKED_GUIDE_COLUMNS)
     entries = [{"provider": row[0], "cells": [inline(cell) for cell in row]} for row in rows]
-    guide = columns == GUIDE_COLUMNS
+    guide = columns in (GUIDE_COLUMNS, RANKED_GUIDE_COLUMNS)
     if guide:
         entries = []
         for row in rows:
-            provider, model, use, thinking, input_rate, output_rate, tasks, order, details = row
+            provider, model, use, thinking, input_rate, output_rate, tasks, order = row[:8]
+            details = row[-1]
             task_names = [name.strip() for name in tasks.split(",")]
             if not set(task_names).issubset(GUIDE_TASKS) or not task_names:
                 raise ValueError(f"unknown guide task for {model}")
@@ -101,8 +116,10 @@ def parse_pricing(lines):
             entries.append({
                 "provider": provider,
                 "model": model,
+                "model": model,
                 "tasks": task_names,
                 "order": int(order),
+                "taskOrders": parse_task_order(row[8], task_names, model) if columns == RANKED_GUIDE_COLUMNS else {},
                 "details": inline(details),
                 "cells": [inline(cell) for cell in (
                     provider, model, use, thinking,

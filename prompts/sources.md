@@ -12,7 +12,7 @@ Use these pages as starting points. In every run, search beyond the watchlist fo
 ## Pricing and access
 
 - [OpenAI API pricing](https://developers.openai.com/api/docs/pricing), [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Gemini API pricing](https://aistudio.google.com/docs/pricing), and [DeepSeek models and pricing](https://api-docs.deepseek.com/quick_start/pricing/).
-- For each other developer or billing host in the pricing reference, find its official model catalog and rate page. Check subscriptions and availability in the product's own documentation.
+- Check [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations), [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations) and the additional model listings in [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing) for older versions and lifecycle status. For each other developer or billing host, find its official model catalog, rate page and deprecation or retirement documentation. Check subscriptions and availability in the product's own documentation.
 
 ## Independent checks and discovery
 

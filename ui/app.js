@@ -2,7 +2,7 @@
 // Print the supporting text too, then restore the reader's disclosure choices.
 const articleDetailsBeforePrint = new Map();
 window.addEventListener('beforeprint', () => {
-  for (const detail of document.querySelectorAll('.article-detail')) {
+  for (const detail of [...document.querySelectorAll('.article-detail'), ...document.querySelectorAll('.model-details details')]) {
     if (!articleDetailsBeforePrint.has(detail)) articleDetailsBeforePrint.set(detail, detail.open);
     detail.open = true;
   }
@@ -36,10 +36,27 @@ function showIssue() {
     ?? sections.find(item => item.id === defaultPage) ?? sections[0];
   main.innerHTML = renderIssue(report, sections, active, page => issueLink(datedIssue, page),
     report !== editions[0]) + issueNavigation();
+  setupTableScrollHints();
   const words = [...main.querySelectorAll('.issue .article-section :is(p, li, blockquote)')]
     .map(element => element.textContent.trim()).join(' ').trim().split(/\s+/).length;
   document.querySelector('#reading-time').textContent = ` · ${Math.max(1, Math.ceil(words / 200))} min read`;
   document.title = `${active.label} · ${report.title} · Bravo AI Newsletter`;
+}
+
+function setupTableScrollHints() {
+  for (const scroller of main.querySelectorAll('.table-scroll')) {
+    const hint = scroller.previousElementSibling;
+    if (!hint?.matches('[data-table-scroll-hint]')) continue;
+    const update = () => { hint.hidden = scroller.scrollWidth <= scroller.clientWidth + 1; };
+    update();
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(update);
+      observer.observe(scroller);
+      if (scroller.firstElementChild) observer.observe(scroller.firstElementChild);
+    } else {
+      window.addEventListener('resize', update);
+    }
+  }
 }
 
 function renderArchive() {
@@ -47,8 +64,7 @@ function renderArchive() {
   main.innerHTML = `<h1>Issue archive</h1>${years.map(year =>
     `<section class="article-section"><h2>${year}</h2><ul class="archive-list">${editions
       .filter(edition => edition.date.startsWith(year)).map(edition =>
-        `<li><span>${escapeText(edition.title)} ${referenceLink(issueLink(edition),
-          `${edition.title} · ${formatDate(edition.date)}`)}</span>
+        `<li><span><a href="${escapeText(issueLink(edition))}">${escapeText(edition.title)}</a></span>
         <span class="archive-date"><time datetime="${edition.date}">${formatDate(edition.date)}</time>
         ${edition === editions[0] ? '<span>Latest issue</span>' : ''}</span></li>`).join('')}</ul></section>`).join('')}`;
   document.title = 'Archive · Bravo AI Newsletter';
@@ -183,6 +199,26 @@ function updatePriceFilters(table) {
   table.querySelector('[data-price-empty]').hidden = count !== 0;
 }
 
+function compareGuideRows(a, b, task) {
+  const rank = row => task ? (JSON.parse(row.dataset.taskOrders || '{}')[task] ?? Infinity) : Infinity;
+  const first = rank(a);
+  const second = rank(b);
+  return (first < second ? -1 : first > second ? 1 : 0)
+    || Number(a.dataset.generalOrder) - Number(b.dataset.generalOrder);
+}
+
+function updateGuideOrder(table, task) {
+  const rows = [...table.querySelectorAll('[data-price-row]')];
+  const ranked = task ? rows.filter(row => JSON.parse(row.dataset.taskOrders || '{}')[task]).length : 0;
+  rows.sort((a, b) => compareGuideRows(a, b, task));
+  const body = table.querySelector('.model-guide');
+  for (const row of rows) body.append(row);
+  const note = table.querySelector('[data-guide-order-note]');
+  note.textContent = !task ? 'All tasks uses general capability order.'
+    : ranked ? `${task} uses task strength where ranked. Models without a task rank follow in general capability order.`
+      : `No ${task.toLowerCase()} strength ranks are available for this edition. Showing general capability order.`;
+}
+
 main.addEventListener('input', event => {
   if (event.target.matches('[data-price-search]')) {
     const table = event.target.closest('.pricing-table');
@@ -269,6 +305,7 @@ main.addEventListener('click', async event => {
     for (const option of table.querySelectorAll('[data-guide-task]')) {
       option.setAttribute('aria-pressed', String(option === taskButton));
     }
+    updateGuideOrder(table, taskButton.dataset.guideTask);
     updatePriceFilters(table);
     return;
   }

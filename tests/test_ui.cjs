@@ -81,6 +81,22 @@ test('price suggestions replace only the pipe-separated term at the caret', () =
   assert.equal(context.priceSearchSegment('|Claude', 0).term, '');
 });
 
+test('task strength ranks override general order and retain stable ties', () => {
+  const app = readFileSync(path.join(__dirname, '..', 'ui', 'app.js'), 'utf8');
+  const page = vm.createContext({});
+  vm.runInContext(app.slice(app.indexOf('function compareGuideRows'), app.indexOf('function updateGuideOrder')), page);
+  const rows = [
+    { dataset: { generalOrder: '0', taskOrders: '{"Coding":3}' } },
+    { dataset: { generalOrder: '1', taskOrders: '{}' } },
+    { dataset: { generalOrder: '2', taskOrders: '{"Coding":1}' } },
+    { dataset: { generalOrder: '3', taskOrders: '{"Coding":1}' } },
+  ];
+  assert.deepEqual([...rows].sort((a, b) => page.compareGuideRows(a, b, 'Coding')).map(r => r.dataset.generalOrder),
+    ['2', '3', '0', '1']);
+  assert.deepEqual([...rows].reverse().sort((a, b) => page.compareGuideRows(a, b, '')).map(r => r.dataset.generalOrder),
+    ['0', '1', '2', '3']);
+});
+
 test('provider search and the pricing list share selection in both directions', () => {
   const app = readFileSync(path.join(__dirname, '..', 'ui', 'app.js'), 'utf8');
   const page = vm.createContext({ closePriceSuggestions() {}, updatePriceFilters() {} });

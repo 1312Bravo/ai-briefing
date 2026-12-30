@@ -6,6 +6,7 @@ from pathlib import Path
 
 from core.report_parser import (
     GUIDE_COLUMNS,
+    RANKED_GUIDE_COLUMNS,
     example_bill,
     inline,
     parse_pricing,
@@ -175,6 +176,17 @@ class ReportsTest(unittest.TestCase):
         self.assertEqual(parse_pricing([header, separator, row])["prices"][0]["cells"][2], "Drafting | planning")
         with self.assertRaises(ValueError):
             table([header, separator, "| Only | two |"], GUIDE_COLUMNS)
+
+    def test_optional_task_strength_ranks(self):
+        header = "| " + " | ".join(RANKED_GUIDE_COLUMNS) + " |"
+        separator = "| " + " | ".join("---" for _ in RANKED_GUIDE_COLUMNS) + " |"
+        row = "| Example | Model | Drafting | Default | $1 | $2 | Writing,Coding | 3 | Coding=1; Writing=2 | Evidence |"
+        price = parse_pricing([header, separator, row])["prices"][0]
+        self.assertEqual(price["model"], "Model")
+        self.assertEqual(price["taskOrders"], {"Coding": 1, "Writing": 2})
+        for invalid in ("Data=1", "Coding=0", "Coding=1; Coding=2"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                parse_pricing([header, separator, row.replace("Coding=1; Writing=2", invalid)])
 
 
 if __name__ == "__main__":

@@ -16,6 +16,8 @@ Recommend a treatment for each candidate. Lead stories need substantial explanat
 
 Maintain a rolling list of major LLM developers for Pricing & value. Start with the prior issue and scan across regions and access models. Seed the scan with OpenAI, Anthropic, Google, Meta, xAI, Mistral, Cohere, DeepSeek, Alibaba/Qwen, Moonshot/Kimi, Z.ai, and MiniMax. Also check first-party model lines from cloud providers such as Amazon and Microsoft where relevant. Revise this starting list based on what readers can actually access and which providers matter for this issue. Include major providers in pricing coverage during quiet news weeks. Give a clear status for providers whose public rates cannot be verified.
 
+For pricing coverage, cross-check each provider's model catalog and pricing against its deprecation or retirement documentation. Record lifecycle status and shutdown dates for older callable models. If no lifecycle page exists, check official release notes and model cards and note any uncertainty.
+
 Open official sources for releases, prices and specifications. Seek independent evaluations for performance claims. Record source links, publication dates, event dates when available, and verification dates. Distinguish vendor claims, measured benchmarks and your judgment. Mark missing or conflicting evidence.
 
 When retrieved versions of the same official page disagree, record the conflicting content and retrieval limits. Missing text in one extraction does not establish a product change. Seek dated evidence or retain attributed uncertainty, especially for access and pricing conditions.

@@ -1,5 +1,9 @@
 # Validation
 
+Read the issue as a new reader before publication. Replace internal instructions and vague placeholders with a useful statement of what is known. In Thinking / effort, give the documented setting or a clearly labeled starting suggestion. Use `Not verified` when the setting cannot be confirmed and `No effort setting` only when documentation establishes that none exists. Check that the wording distinguishes product defaults from API controls.
+
+Review each explanation for the reader question it answers. Remove repetition between Overview, quick choices, table notes and methodology. Keep conditions that change a decision beside the claim they qualify. The editor-in-chief decides whether a separate explanation adds value, and the copy editor checks the final wording in context.
+
 Review longer Read more sections for a distinct purpose, logical progression and useful detail throughout. Check examples and calculations, and remove repetition. Length alone is no reason to truncate a useful expansion.
 
 For optional article expansions, confirm the visible article remains useful without opening them. Keep essential access limits, workflow steps, checks, model details and task prompts visible. Verify supporting claims and illustrative calculations, and check that each disclosure belongs to the correct story or task. Omit empty or repetitive expansions.
@@ -27,6 +31,8 @@ Verify that each front-page link points to an existing story or task in the same
 Check that benchmark figures identify the tested model and effort. Keep benchmark cost, public API prices and actual plan charges distinct. Calibrate confidence to the evidence for the reader's task.
 
 Check Pricing & value against the rolling provider list, even for providers with no news. Confirm that each price has a source and is tied to the correct developer, billing host, model version, currency, unit and tier. Show meaningful coverage gaps or unverifiable rates. If including example costs, recalculate them using the same workload and compare only rates with a compatible basis.
+
+Check pricing coverage against official catalogs and lifecycle notices. Confirm older publicly priced general-purpose versions are included while callable, deprecated rows show shutdown dates, retired or redirected aliases are excluded, and equivalent snapshots or unverified gaps are accounted for.
 
 Check that quick choices and provider guidance explain a starting option, its reason and a useful switch condition. Require task evidence for claims of suitability and verified billing terms for value claims. Confirm that subscriptions disclose their billing period and commitment when quoted, and do not imply API usage is included without evidence. Keep important limits beside recommendations and the date and example workload before the table. Structured row notes must preserve the evidence and conditions that affect a reader's decision.
 

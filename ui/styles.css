@@ -111,6 +111,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   line-height: 1.2;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 strong, b, th { font-weight: 600; }
 h1 {
@@ -241,7 +242,7 @@ p { margin: 0 0 11px; }
   gap: 4px 20px;
   margin: 8px 0 14px;
 }
-.price-count { padding-block: 4px; color: var(--muted); font-size: .79rem; }
+.price-count { flex-basis: 100%; padding-block: 0 4px; color: var(--muted); font-size: .79rem; }
 .price-searches {
   flex: 1 1 300px;
   display: grid;
@@ -349,6 +350,9 @@ p { margin: 0 0 11px; }
   text-underline-offset: .22em;
 }
 .model-guide { min-width: 748px; font-size: .85rem; }
+.model-guide :is(th, td) { overflow-wrap: anywhere; }
+.table-scroll-hint { margin: 0 0 6px; }
+.table-scroll-hint[hidden] { display: none; }
 .model-guide tbody th[scope="row"] { font-weight: 600; }
 .model-guide th:nth-child(3), .model-guide th:nth-child(4) { width: 23%; }
 .model-details td { padding-top: 0; }
@@ -430,6 +434,7 @@ thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)
   .provider-stories + .provider-stories { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
   .article-section { break-before: auto; }
   .article-detail > summary { display: none; }
+  .model-details summary, .table-scroll-hint { display: none; }
   h2, h3, h4 { break-after: avoid; }
   .table-scroll { overflow: visible; }
   .pricing-table table { min-width: 0; table-layout: fixed; }
