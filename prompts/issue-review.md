@@ -13,7 +13,7 @@ Use this compact outline in the working context when commissioning a complete ed
 ## Review
 
 - Research, model analysis and pricing analysis received, with unresolved source or access limitations.
-- Quick choices and provider guidance agree with task evidence, billing channels and the table. Essential limits stay beside recommendations, with structured row notes and separate API and subscription comparisons.
+- Quick choices and provider guidance agree with task evidence, billing channels and the table. Essential limits stay beside recommendations, with structured row notes and clearly distinguished API rates and subscription access.
 - Writing and copy editing complete, with changes to facts sent back for verification.
 - Focused [peer reviews](peer-review.md) received before copy editing, with owners and dispositions for findings and targeted recheck results for material corrections.
 - Dedicated title review complete, confirming that titles agree with articles, offer distinct reader benefits and have updated Overview links or anchors.
