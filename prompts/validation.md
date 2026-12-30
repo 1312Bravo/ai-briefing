@@ -34,6 +34,8 @@ Check Pricing & value against the rolling provider list, even for providers with
 
 Check pricing coverage against official catalogs and lifecycle notices. Confirm older publicly priced general-purpose versions are included while callable, deprecated rows show shutdown dates, retired or redirected aliases are excluded, and equivalent snapshots or unverified gaps are accounted for.
 
+Check the union of API and subscription catalogs. Confirm product-specific access and retirement are described in Details, matching models are not duplicated, and subscription-only models have no invented API rates or example bills. Keep the existing table columns.
+
 Check that quick choices and provider guidance explain a starting option, its reason and a useful switch condition. Require task evidence for claims of suitability and verified billing terms for value claims. Confirm that subscriptions disclose their billing period and commitment when quoted, and do not imply API usage is included without evidence. Keep important limits beside recommendations and the date and example workload before the table. Structured row notes must preserve the evidence and conditions that affect a reader's decision.
 
 Check all proposed repository content for personal information, employer details, internal queries or documents, account identifiers, credentials and private usage records. Remove private details before writing. Use public sources and generic examples.
