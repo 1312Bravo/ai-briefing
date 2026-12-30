@@ -22,8 +22,22 @@ a {
 a:hover { text-decoration-color: currentColor; text-decoration-thickness: 1.5px; }
 a:focus-visible, button:focus-visible, summary:focus-visible,
 .table-scroll:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 4px;
+  outline: none;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .22em;
+}
+.table-scroll:focus-visible {
+  box-shadow: inset 0 2px 0 var(--muted), inset 0 -2px 0 var(--muted);
+}
+@media (forced-colors: active) {
+  a:focus-visible, button:focus-visible, summary:focus-visible, .table-scroll:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 .paper { max-width: 860px; min-height: 100vh; margin: auto; padding: 38px 56px 26px; background: var(--paper); }
 .masthead { text-align: center; border-top: 4px solid var(--ink); }
@@ -78,7 +92,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 }
 .issue-tabs a:hover, .issue-tabs a[aria-current] { color: var(--ink); }
 .issue-tabs a[aria-current] { border-bottom-color: var(--link); }
-.issue-tabs a:focus-visible { outline-offset: -4px; }
 .contents, .area-links, .task-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .contents a, .area-links a, .task-links a, .footer a { color: var(--ink); }
 .navigation-label {
@@ -130,7 +143,7 @@ h4 { font-size: 1.075rem; margin: 0 0 8px; }
   text-underline-offset: .2em;
 }
 .article-detail-body { padding-top: 12px; }
-.article-detail > summary:focus-visible { outline: none; text-decoration-thickness: 2px; color: var(--ink); }
+.article-detail > summary:focus-visible { text-decoration-thickness: 2px; color: var(--ink); }
 .area-intro { color: var(--muted); font-size: .95rem; margin-bottom: 20px; }
 p { margin: 0 0 11px; }
 .issue :is(p, li, blockquote) { max-width: 72ch; overflow-wrap: anywhere; }
@@ -250,7 +263,7 @@ p { margin: 0 0 11px; }
   background: transparent;
   border: 0;
   border-radius: 0;
-  padding: 8px 26px 8px 0;
+  padding: 8px 36px 8px 0;
 }
 .price-searches input:focus { outline: none; box-shadow: none; }
 .price-searches input::-webkit-search-cancel-button { -webkit-appearance: none; }
@@ -266,6 +279,8 @@ p { margin: 0 0 11px; }
   transform: translateY(-50%);
   border: 0;
   padding: 2px 6px;
+  min-width: 32px;
+  min-height: 32px;
   background: transparent;
   color: var(--muted);
   font: inherit;
@@ -291,17 +306,21 @@ p { margin: 0 0 11px; }
   font-size: .9rem;
 }
 .price-suggestions li { padding: 6px 10px; cursor: pointer; overflow-wrap: anywhere; }
+.price-suggestions li + li { margin-top: 0; }
+.article-section .price-suggestions { padding: 4px 0; }
 .price-suggestions li:hover, .price-suggestions li[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: .2em;
-  background: var(--canvas);
+  background: transparent;
 }
 .price-field[hidden], .price-clear[hidden], .price-suggestions[hidden] { display: none; }
 .price-searches:has([data-provider-search-label][hidden]) { grid-template-columns: minmax(0, 1fr); }
 .filter-menu { flex: 1 1 100%; }
 #news > .filter-menu { border-bottom: 1px solid var(--line); margin-bottom: 16px; }
 .filter-menu summary { cursor: pointer; color: var(--muted); font-size: .85rem; padding: 6px 0; overflow-wrap: anywhere; }
-.filter-menu > summary { font-weight: 500; }
+.filter-menu > summary { width: fit-content; max-width: 100%; font-weight: 500; }
 .filter-menu summary span { color: var(--ink); }
 .filter-options { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 2px 0 8px; }
 .filter-option { font: inherit; font-size: .85rem; color: var(--muted); background: transparent; border: 0; text-align: left; padding: 6px 2px; cursor: pointer; }
@@ -311,6 +330,24 @@ p { margin: 0 0 11px; }
 .guide-task-filters { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 8px; }
 .guide-task-filters button { font: inherit; font-size: .85rem; padding: 5px 0; background: transparent; border: 0; color: var(--muted); cursor: pointer; }
 .guide-task-filters button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.guide-task-filters button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.publication:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.price-clear:focus-visible { text-decoration: none; box-shadow: inset 0 -2px 0 var(--ink); }
+.issue-tabs a:focus-visible, .contents a:focus-visible, .area-links a:focus-visible,
+.task-links a:focus-visible, .filter-menu summary:focus-visible, .model-details summary:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .22em;
+}
 .model-guide { min-width: 748px; font-size: .85rem; }
 .model-guide tbody th[scope="row"] { font-weight: 600; }
 .model-guide th:nth-child(3), .model-guide th:nth-child(4) { width: 23%; }
@@ -337,6 +374,14 @@ thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)
   cursor: pointer;
 }
 .copy-button:hover { color: var(--ink); }
+@media (hover: hover) {
+  .filter-menu summary:hover, .model-details summary:hover, .copy-button:hover,
+  .price-clear:hover, .article-detail > summary:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
 .section-navigation, .issue-navigation {
   border-top: 1px solid var(--line);
   display: flex;
@@ -363,6 +408,15 @@ thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink)
   .contents, .area-links { column-gap: 14px; }
   .archive-list li { grid-template-columns: 1fr; }
   th, td { min-width: 90px; }
+}
+@media (max-width: 480px) {
+  .price-searches { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .price-suggestions li[aria-selected="true"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
