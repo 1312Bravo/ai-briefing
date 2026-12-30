@@ -18,6 +18,8 @@ Maintain a rolling list of major LLM developers for Pricing & value. Start with 
 
 For pricing coverage, cross-check each provider's model catalog and pricing against its deprecation or retirement documentation. Record lifecycle status and shutdown dates for older callable models. If no lifecycle page exists, check official release notes and model cards and note any uncertainty.
 
+Also check subscription product catalogs and access documentation. Include supported models found in either channel, deduplicate matching versions, and record product-specific access or retirement in Details. Do not infer subscription access from an API listing or an API rate from a subscription fee.
+
 Open official sources for releases, prices and specifications. Seek independent evaluations for performance claims. Record source links, publication dates, event dates when available, and verification dates. Distinguish vendor claims, measured benchmarks and your judgment. Mark missing or conflicting evidence.
 
 When retrieved versions of the same official page disagree, record the conflicting content and retrieval limits. Missing text in one extraction does not establish a product change. Seek dated evidence or retain attributed uncertainty, especially for access and pricing conditions.
