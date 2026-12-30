@@ -14,7 +14,7 @@
 
 - Keep dated Markdown reports in GitHub as the source for the site. The build uses the newest structurally valid report and keeps previous valid editions in Archive.
 - Group the issue into an overview, What's New by provider, and Current State by area of work. Include practical tasks such as planning, programming, analysis, modeling and design when relevant.
-- Use a standing cross-provider pricing reference with all publicly priced, supported general-purpose model versions, dated source links, and a short comparison when it helps readers choose. Include older callable versions and mark announced shutdown dates. Exclude retired or redirected aliases from actionable comparisons and group equivalent snapshots. Keep recommendations selective.
+- Use a standing cross-provider reference covering supported models documented in API catalogs or subscription products, with dated source links and a short comparison when it helps readers choose. Include older callable versions and mark channel-specific shutdown dates. Exclude retired or redirected aliases from actionable comparisons and group equivalent snapshots. Keep one row per model, put product access in Details, and show API rates only when verified. Keep recommendations selective.
 
 - Use newspaper-style section pages with a shared issue date and masthead. Provide Latest and Archive navigation.
 
