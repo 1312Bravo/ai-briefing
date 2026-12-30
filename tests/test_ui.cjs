@@ -81,6 +81,39 @@ test('price suggestions replace only the pipe-separated term at the caret', () =
   assert.equal(context.priceSearchSegment('|Claude', 0).term, '');
 });
 
+test('provider search and the pricing list share selection in both directions', () => {
+  const app = readFileSync(path.join(__dirname, '..', 'ui', 'app.js'), 'utf8');
+  const page = vm.createContext({ closePriceSuggestions() {}, updatePriceFilters() {} });
+  vm.runInContext(app.slice(app.indexOf('function priceSearchTerms'), app.indexOf('// Suggestions apply')), page);
+  vm.runInContext(app.slice(app.indexOf('function matchingPriceProviders'), app.indexOf("main.addEventListener('click'")), page);
+  const input = { value: 'OpenAI | Google' };
+  const clear = { hidden: false };
+  const options = ['', 'Google', 'OpenAI'].map(name => ({
+    dataset: { providerOption: name }, attributes: {},
+    setAttribute(key, value) { this.attributes[key] = value; },
+  }));
+  const field = { querySelector: selector => selector === '.price-clear' ? clear : input };
+  const selection = {};
+  const section = {
+    id: 'full-pricing', dataset: {},
+    querySelectorAll: () => options,
+    querySelector: selector => selector === '[data-provider-selection]' ? selection
+      : selector === '[data-provider-search-label]' ? field : input,
+  };
+  page.syncPriceProviderSearch(section);
+  assert.equal(options[1].attributes['aria-pressed'], 'true');
+  assert.equal(options[2].attributes['aria-pressed'], 'true');
+  page.toggleProvider(section, 'Google');
+  assert.equal(input.value, 'OpenAI');
+  assert.equal(options[1].attributes['aria-pressed'], 'false');
+  page.toggleProvider(section, 'Google');
+  assert.equal(input.value, 'OpenAI | Google');
+  input.value = '';
+  page.syncPriceProviderSearch(section);
+  assert.equal(options[0].attributes['aria-pressed'], 'true');
+  assert.equal(options[2].attributes['aria-pressed'], 'false');
+});
+
 test('legacy issues keep recommendations and copyable prompts', () => {
   const report = currentReport();
   delete report.areas;
