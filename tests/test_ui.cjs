@@ -62,6 +62,25 @@ test('current issues render every section independently of application state', (
   assert.ok(render(report, 'pricing').includes('data-price-row="Example provider"'));
 });
 
+test('pricing emphasizes models and exposes accessible search controls', () => {
+  const html = render(currentReport(), 'pricing');
+  assert.ok(html.includes('<td>Example provider</td><th scope="row">Example model</th>'));
+  assert.ok(html.includes('aria-controls="price-model-options"'));
+  assert.ok(html.includes('id="price-provider-options" role="listbox"'));
+  assert.ok(html.includes('aria-label="Clear model search"'));
+});
+
+test('price suggestions replace only the pipe-separated term at the caret', () => {
+  const app = readFileSync(path.join(__dirname, '..', 'ui', 'app.js'), 'utf8');
+  const helpers = app.slice(app.indexOf('function priceSearchSegment'), app.indexOf('function closePriceSuggestions'));
+  vm.runInContext(helpers, context);
+  const result = context.replacePriceSearchSegment('GPT | Cla | Gemini', 9, 'Claude Sonnet');
+  assert.equal(result.value, 'GPT | Claude Sonnet | Gemini');
+  assert.equal(result.caret, 19);
+  assert.equal(context.replacePriceSearchSegment('Open', 4, 'OpenAI').value, 'OpenAI');
+  assert.equal(context.priceSearchSegment('|Claude', 0).term, '');
+});
+
 test('legacy issues keep recommendations and copyable prompts', () => {
   const report = currentReport();
   delete report.areas;
