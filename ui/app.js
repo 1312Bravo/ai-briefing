@@ -116,7 +116,9 @@ function choosePriceSuggestion(input, name) {
   input.focus();
   input.setSelectionRange(result.caret, result.caret);
   closePriceSuggestions(input.closest('.price-field'));
-  updatePriceFilters(input.closest('.pricing-table'));
+  const table = input.closest('.pricing-table');
+  if (input.dataset.priceSearch === 'provider') syncPriceProviderSearch(table);
+  updatePriceFilters(table);
 }
 
 main.addEventListener('keydown', event => {
@@ -165,14 +167,12 @@ main.addEventListener('pointerdown', event => {
 
 function updatePriceFilters(table) {
   const rows = [...table.querySelectorAll('[data-price-row]')];
-  const selectedProviders = JSON.parse(table.dataset.selectedProviders || '[]');
   const providerTerms = priceSearchTerms(table.querySelector('[data-price-search="provider"]').value);
   const modelTerms = priceSearchTerms(table.querySelector('[data-price-search="model"]').value);
   const task = table.dataset.selectedTask || '';
   let count = 0;
   for (const row of rows) {
-    row.hidden = Boolean((selectedProviders.length && !selectedProviders.includes(row.dataset.priceRow))
-      || (providerTerms.length > 0 && !providerTerms.some(term =>
+    row.hidden = Boolean((providerTerms.length > 0 && !providerTerms.some(term =>
         row.dataset.priceRow.toLowerCase().includes(term)))
       || (modelTerms.length > 0 && !modelTerms.some(term =>
         (row.dataset.model || row.querySelector('tr').cells[1].textContent).toLowerCase().includes(term)))
@@ -186,13 +186,26 @@ function updatePriceFilters(table) {
 main.addEventListener('input', event => {
   if (event.target.matches('[data-price-search]')) {
     const table = event.target.closest('.pricing-table');
+    if (event.target.dataset.priceSearch === 'provider') syncPriceProviderSearch(table);
     updatePriceFilters(table);
     showPriceSuggestions(event.target);
   }
 });
 
-// Both news and pricing use the same multi-select provider menu.
-function setProviderSelection(section, selected) {
+function matchingPriceProviders(query, names) {
+  const terms = new Set(priceSearchTerms(query));
+  return new Set(names.filter(name => terms.has(name.toLowerCase())));
+}
+
+function syncPriceProviderSearch(section) {
+  const names = [...section.querySelectorAll('[data-provider-option]')]
+    .map(option => option.dataset.providerOption).filter(Boolean);
+  const query = section.querySelector('[data-price-search="provider"]').value;
+  setProviderSelection(section, matchingPriceProviders(query, names), true);
+}
+
+// The provider list and search share the same selection in pricing.
+function setProviderSelection(section, selected, fromSearch = false) {
   section.dataset.selectedProviders = JSON.stringify([...selected]);
   for (const option of section.querySelectorAll('[data-provider-option]')) {
     const name = option.dataset.providerOption;
@@ -207,12 +220,13 @@ function setProviderSelection(section, selected) {
     const names = [...selected].join(', ');
     document.querySelector('#announcement').textContent = names ? `Showing news for ${names}.` : 'Showing all providers.';
   } else {
-    section.querySelector('[data-provider-search-label]').hidden = selected.size > 0;
-    const providerField = section.querySelector('[data-provider-search-label]');
-    providerField.querySelector('[data-price-search]').value = '';
-    providerField.querySelector('.price-clear').hidden = true;
-    closePriceSuggestions(providerField);
-    updatePriceFilters(section);
+    if (!fromSearch) {
+      const providerField = section.querySelector('[data-provider-search-label]');
+      providerField.querySelector('[data-price-search]').value = [...selected].join(' | ');
+      providerField.querySelector('.price-clear').hidden = selected.size === 0;
+      closePriceSuggestions(providerField);
+    }
+    if (!fromSearch) updatePriceFilters(section);
   }
 }
 
@@ -243,7 +257,9 @@ main.addEventListener('click', async event => {
     input.value = '';
     input.focus();
     showPriceSuggestions(input);
-    updatePriceFilters(input.closest('.pricing-table'));
+    const table = input.closest('.pricing-table');
+    if (input.dataset.priceSearch === 'provider') syncPriceProviderSearch(table);
+    updatePriceFilters(table);
     return;
   }
   const taskButton = event.target.closest('[data-guide-task]');
